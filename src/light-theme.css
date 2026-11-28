@@ -1,155 +1,92 @@
-/* Raksha Atlas — complete light interface theme */
-:root{color-scheme:light;--muted:#657583;--line:rgba(25,48,67,.14);--panel:#fff;--teal:#167d83;--atlas-ink:#172b3b;--atlas-paper:#f4f7fa;--atlas-gold:#a96f26}
-html,body,#root{min-height:100%;background:#f4f7fa;color:#172b3b}
-body{background:#f4f7fa;color:#172b3b}
-.app-shell{background:linear-gradient(180deg,#fff 0,#f4f7fa 72%,#edf2f6 100%);color:#172b3b}
-main{color:#172b3b}
-.topbar{background:rgba(255,255,255,.94);border-bottom:1px solid #dbe3e9;box-shadow:0 3px 18px rgba(20,45,65,.045)}
-.brand,.footer .brand{color:#172b3b}
-.brand-mark{border-color:#167d83;color:#167d83}
-.brand span,.eyebrow,.section-kicker,.strip-label,.force-code,.row-meta,.update-top,.answer-label{color:#167d83}
-.topnav .nav-link{color:#617181}
-.nav-link.active,.nav-link:hover{color:#142c3d;border-color:#167d83}
-.icon-btn,.menu-btn{background:#fff;color:#435767;border-color:#d7e0e7}
-.hero h1,.section-heading h2,.programme-main h3,.insight-title h3,.update-card h3,.page-hero h1,.force-detail-panel h2{color:#172b3b}
-.hero h1 em,h2 em{color:#167d83}
-.hero-copy>p,.force-card p,.force-insight p,.programme-main p,.update-card p,.page-hero p,.equipment-note{color:#627383}
-.primary-btn{background:#167d83;border-color:#167d83;color:#fff}
-.primary-btn:hover{background:#116a70}
-.text-btn,.quiet-btn,.read-link,.insight-link{color:#536879}
-.radar-card{background:linear-gradient(140deg,#eaf3f5,#f8fbfc);border-color:#d7e2e8}
-.radar-grid{border-color:rgba(22,125,131,.3);background:repeating-radial-gradient(circle,transparent 0 40px,rgba(22,125,131,.16) 41px 42px),linear-gradient(90deg,transparent 49.8%,rgba(22,125,131,.18) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(22,125,131,.18) 50%,transparent 50.2%)}
-.radar-core{background:#fff;color:#167d83;border-color:#167d83}
-.radar-label,.radar-caption{color:#607782}
-.signal-strip{border-color:#dce4ea}
-.signal-strip>div{border-color:#dce4ea}
-.signal-strip strong{color:#172b3b}
-.signal-strip small{color:#167d83}
-.force-card,.update-card,.feature-card,.force-insight,.force-detail-panel,.timeline-card,.programme-row,.class-table-wrap,.reference-page,.data-state,.content-card{background:#fff;color:#172b3b;border-color:#dce4ea;box-shadow:0 5px 20px rgba(22,44,62,.035)}
-.force-card{color:#172b3b}
-.force-card:hover,.force-card.selected{background:#f2f8f9;border-color:var(--accent)}
-.force-card h3,.feature-card strong{color:#172b3b}
-.force-icon{background:#f4f8fa}
-.programme-list,.programme-row{border-color:#dce4ea}
-.programme-index,.row-meta span:last-child,.progress-label{color:#72818e}
-.progress-label strong{color:#263d4e}
-.progress-bar{background:#e5ebef}
-.force-insight{background:#f9fbfc}
-.insight-title h3{color:#172b3b}
-.insight-icon{color:#fff}
-.update-card{background:#fff}
-.update-top{color:#657583}
-.update-card h3{color:#172b3b}
-.footer{color:#637484;border-color:#dbe3e9}
-.footer .brand span{color:#167d83}
-.modal-backdrop{background:rgba(22,38,52,.42)}
-.chat-panel,.composer-panel{background:#fff;color:#172b3b;border-color:#d8e2e8;box-shadow:0 24px 80px rgba(20,40,56,.2)}
-.chat-header{border-color:#e1e8ed}
-.chat-header h2{color:#172b3b}
-.chat-empty{color:#167d83}
-.chat-empty p,.answer p{color:#536879}
-.suggestions button{background:#f7fafb;color:#43596a;border-color:#dce4ea}
-.answer{border-color:#167d83}
-.answer small{color:#71818d}
-.chat-input,.composer-panel input,.composer-panel textarea{border-color:#d8e2e8;background:#f8fafb;color:#172b3b}
-.chat-input input{color:#172b3b}
-.chat-input button{background:#167d83;color:#fff}
-.composer-panel>label{color:#536879}
-button,select,input,textarea{accent-color:#167d83}
-input,textarea,select{color:#172b3b}
-input::placeholder,textarea::placeholder{color:#8b99a4}
-.page-hero{background:linear-gradient(115deg,#fff,#edf4f7);border:1px solid #dce5eb}
-.page-hero h1{color:#172b3b}
-.page-hero h1 em{color:#167d83}
-.page-hero p{color:#607382}
-.section-heading h2{color:#172b3b}
-.inventory-toolbar,.inventory-filters,.catalog-tabs,.catalogue-filterbar,.catalogue-mode-switch{background:#fff;border-color:#dce4ea;color:#172b3b}
-.inventory-toolbar label,.inventory-filters label{color:#607382}
-.command-search,.catalogue-search{background:#fff;border-color:#dce4ea;color:#167d83}
-.command-search input,.catalogue-search input{color:#172b3b}
-select,.catalogue-select select{background:#fff;color:#172b3b;border-color:#d5dfe6}
-.class-table,.platform-register-table{background:#fff;color:#172b3b;border-color:#dce4ea}
-.class-table th{background:#edf3f6;color:#42596a;border-color:#dce4ea}
-.class-table td{color:#344a5a;border-color:#e5ebef}
-.class-table tr:nth-child(even){background:#f8fafb}
-.class-table a{color:#167d83}
-.timeline-track,.timeline-step,.timeline-step p{color:#526879}
-.feature-card{background:#fff;color:#172b3b;border-color:#dce4ea}
-.feature-card:hover{background:#f1f7f8;border-color:#167d83}
-.feature-card small{color:#667886}
-.watch-warning,.catalogue-error{background:#fff8f3;color:#92512f}
-.defence-catalogue{color:#172b3b}
-.catalogue-masthead{background:linear-gradient(115deg,#fff,#edf4f7);border-color:#dce5eb}
-.catalogue-masthead h1{color:#172b3b}
-.catalogue-eyebrow,.catalogue-masthead h1 em,.catalogue-section-heading h2 em{color:#a66c27}
-.catalogue-masthead-copy>p,.catalogue-section-heading>p{color:#5d7180}
-.catalogue-hero-panel{background:linear-gradient(145deg,#f7fafb,#e8f0f4);border-color:#d7e1e7}
-.catalogue-panel-top,.catalogue-hero-panel>p{color:#657986}
-.catalogue-emblem{color:#a66c27;border-color:#cda56c}
-.catalogue-hero-panel>strong{color:#172b3b}
-.catalogue-statline{background:#fff;border-color:#dce4ea}
-.catalogue-statline>div{border-color:#dce4ea}
-.catalogue-statline span,.catalogue-statline small{color:#647785}
-.catalogue-statline strong{color:#a66c27}
-.catalogue-service-card,.catalogue-platform-card,.catalogue-programme-card{background:#fff;color:#172b3b;border-color:#dce4ea;box-shadow:0 5px 22px rgba(24,48,65,.045)}
-.catalogue-service-card:hover,.catalogue-service-card.active{background:#f3f8f9;border-color:#b88a4e}
-.catalogue-service-card>strong,.platform-card-content h3,.catalogue-programme-card h3{color:#172b3b}
-.catalogue-service-card>small,.platform-card-content>p,.catalogue-programme-card>p{color:#637684}
-.catalogue-service-card svg,.service-card-count,.platform-category,.programme-card-top{color:#a66c27}
-.service-card-code{color:#82919b}
-.catalogue-mode-switch{background:#f4f7f9}
-.catalogue-mode-switch button{color:#536879}
-.catalogue-mode-switch button.active,.catalogue-hero-actions button.selected{background:#a66c27;color:#fff}
-.catalogue-filterbar{background:#fff}
-.catalogue-select{color:#5c7180;border-color:#e0e7ec}
-.catalogue-select select{background:#fff;color:#263d4e}
-.catalogue-filterbar>strong{color:#a66c27}
-.platform-card-visual{background:#edf3f6;border-color:#dce4ea}
-.platform-card-visual>img{opacity:1}
-.platform-card-placeholder{color:#a66c27}
-.platform-card-placeholder span{color:#657986}
-.platform-service,.platform-lifecycle{background:rgba(255,255,255,.94);border-color:#dce4ea;color:#344b5c}
-.platform-lifecycle{color:#8c6128}
-.platform-facts,.programme-card-facts{border-color:#e0e7ec}
-.platform-facts span,.programme-card-facts span{color:#73838f}
-.platform-facts strong,.programme-card-facts strong{color:#344a59}
-.platform-card-bottom{color:#667986}
-.platform-card-bottom a,.catalogue-programme-card>a{color:#167d83}
-.catalogue-verification{border-color:#dce4ea}
-.catalogue-verification.current{color:#18754c;border-color:#b9ddcb}
-.catalogue-verification.ordered{color:#95661e;border-color:#ead5a8}
-.catalogue-verification.planned{color:#416c9e;border-color:#c7d7e8}
-.catalogue-verification.reported{color:#70548c}
-.platform-more{color:#526879;border-color:#e1e8ed}
-.platform-more summary{color:#9b6826}
-.catalogue-empty,.catalogue-error{background:#fff;color:#5c7180;border-color:#d6e0e7}
-.catalogue-data-note{background:#fff9ef;border-color:#c69a5c}
-.catalogue-data-note strong{color:#916020}
-.catalogue-data-note p{color:#5e7180}
-.airshow-section{background:#fff;color:#172b3b;border-color:#dce4ea;box-shadow:0 10px 34px rgba(20,43,60,.07)}
-.airshow-topline{background:#f8fafb;border-color:#dce4ea;color:#617483}
-.airshow-topline i{background:#167d83;box-shadow:0 0 10px rgba(22,125,131,.3)}
-.airshow-copy{background:linear-gradient(140deg,#fff,#eef4f7)}
-.airshow-kicker,.airshow-copy h2 em,.airshow-index b{color:#a66c27}
-.airshow-copy h2,.airshow-detail h3{color:#172b3b}
-.airshow-copy p,.airshow-detail p{color:#5d7180}
-.airshow-copy>a{background:#a66c27;color:#fff}
-.airshow-index{color:#6b7d89}
-.airshow-stage{background:radial-gradient(ellipse at 55% 48%,rgba(196,215,226,.85),transparent 48%),linear-gradient(145deg,#eef4f7,#dce7ed 65%,#c9d8e1)}
-.stage-grid{opacity:.18;background-image:linear-gradient(rgba(48,75,94,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(48,75,94,.16) 1px,transparent 1px)}
-.stage-orbit{border-color:rgba(52,83,103,.2)}
-.stage-label{color:#263d4e}
-.stage-label span{color:#5d7180}
-.stage-rotate{background:rgba(255,255,255,.8);border-color:#b8c8d2;color:#294254}
-.airshow-tabs{border-color:#dce4ea}
-.airshow-tabs button{background:#f7fafb;color:#253b4b;border-color:#dce4ea}
-.airshow-tabs button.active{background:#edf4f6;box-shadow:inset 0 -3px #a66c27}
-.airshow-tabs button>span,.airshow-tabs button svg{color:#a66c27}
-.airshow-tabs button small{color:#6c7e8b}
-.airshow-status{color:#8e6125;border-color:#e5d0aa;background:#fffaf1}
-.airshow-specs>div{border-color:#e0e7ec}
-.airshow-specs span{color:#71818d}
-.airshow-specs b{color:#263d4e}
-.airshow-disclaimer{color:#73838f}
-.atlas-map,.map-panel,.map-container{background:#eef3f6;color:#263d4e}
-@media(max-width:760px){.topbar{background:#fff}.mobile-nav{background:#fff;border-color:#dce4ea}.mobile-nav .nav-link{color:#536879}}
+/* Aero India-inspired light visual system: lavender canvas, white surfaces, indigo controls */
+:root{color-scheme:light;--muted:#66718e;--line:#e5e3f0;--panel:#fff;--teal:#37358f;--atlas-ink:#202044;--atlas-paper:#f7f6fc;--atlas-gold:#b77b36}
+html,body,#root,body{background:#f7f6fc!important;color:#24243f}
+.app-shell{background:#f7f6fc!important;color:#24243f}
+.topbar{background:#fff!important;border-bottom:1px solid #e5e3f0!important;box-shadow:0 3px 14px rgba(43,42,104,.07)}
+.brand,.footer .brand{color:#24244f}.brand-mark{border-color:#37358f;color:#37358f}
+.brand span,.eyebrow,.section-kicker,.strip-label,.force-code,.row-meta,.update-top,.answer-label{color:#5553a2}
+.nav-link{color:#41415f}.nav-link.active,.nav-link:hover{color:#302f83;border-color:#45439a}
+.icon-btn,.menu-btn{background:#fff;color:#41415f;border-color:#e2e1ee}
+.hero h1,.section-heading h2,.programme-main h3,.insight-title h3,.update-card h3{color:#252545}
+.hero h1 em,h2 em{color:#45439a}
+.hero-copy>p,.force-card p,.force-insight p,.programme-main p,.page-hero p{color:#68718b}
+.primary-btn{background:#37358f;border-color:#37358f;color:#fff}.primary-btn:hover{background:#29276f}
+.text-btn,.quiet-btn,.read-link,.insight-link{color:#4c4b83}
+.radar-card{background:linear-gradient(140deg,#f0effb,#fff);border-color:#e2e1ee}
+.radar-grid{border-color:rgba(69,67,154,.24);background:repeating-radial-gradient(circle,transparent 0 40px,rgba(69,67,154,.12) 41px 42px),linear-gradient(90deg,transparent 49.8%,rgba(69,67,154,.15) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(69,67,154,.15) 50%,transparent 50.2%)}
+.radar-core{background:#fff;color:#45439a;border-color:#45439a}
+.radar-label,.radar-caption{color:#747995}
+.signal-strip{border-color:#e5e3f0}.signal-strip>div{border-color:#e5e3f0}.signal-strip strong{color:#29284f}.signal-strip small{color:#45439a}
+.force-card,.update-card,.force-insight,.feature-card,.content-card,.timeline-card,.class-table-wrap,.data-state{background:#fff!important;color:#292943;border-color:#e5e3f0;box-shadow:0 5px 22px rgba(45,43,105,.055)}
+.force-card{color:#292943}.force-card:hover,.force-card.selected{background:#f0effb!important;border-color:#aaa8dc}
+.force-card h3,.feature-card strong{color:#292943}.force-icon{background:#f6f5fc}
+.programme-list,.programme-row{border-color:#e5e3f0}.programme-index,.row-meta span:last-child,.progress-label{color:#747995}
+.progress-label strong{color:#34345d}.progress-bar{background:#e8e7f2}
+.force-insight{background:#fff!important}.insight-title h3{color:#292943}
+.update-card{background:#fff!important}.update-top{color:#747995}.update-card h3{color:#292943}
+.footer{color:#70738c;border-color:#e5e3f0}.footer .brand span{color:#45439a}
+.modal-backdrop{background:rgba(35,34,75,.35)}
+.chat-panel,.composer-panel{background:#fff;color:#292943;border-color:#e3e1ef;box-shadow:0 22px 70px rgba(36,35,90,.18)}
+.chat-header{border-color:#e7e5f0}.chat-header h2{color:#292943}.chat-empty{color:#45439a}.chat-empty p,.answer p{color:#555f7b}
+.suggestions button{background:#f8f7fc;color:#45456b;border-color:#e5e3f0}.answer{border-color:#45439a}.answer small{color:#7b8099}
+.chat-input,.composer-panel input,.composer-panel textarea{border-color:#e2e1ee;background:#faf9fe;color:#292943}
+.chat-input input{color:#292943}.chat-input button{background:#37358f;color:#fff}.composer-panel>label{color:#555f7b}
+.page-hero{background:linear-gradient(110deg,#fff,#f0effb);border:1px solid #e5e3f0}
+.page-hero h1{color:#292943}.page-hero h1 em{color:#45439a}
+.inventory-toolbar,.inventory-filters,.catalog-tabs,.catalogue-filterbar,.catalogue-mode-switch{background:#fff;border-color:#e5e3f0;color:#292943}
+.inventory-toolbar label,.inventory-filters label{color:#626b87}
+.command-search,.catalogue-search{background:#fff;border-color:#e5e3f0;color:#45439a}
+.command-search input,.catalogue-search input{color:#292943}
+select,.catalogue-select select{background:#fff;color:#34345d;border-color:#e1dfed}
+.class-table,.platform-register-table{background:#fff;color:#292943;border-color:#e5e3f0}
+.class-table th{background:#f0eff9;color:#45456f;border-color:#e5e3f0}
+.class-table td{color:#424866;border-color:#eae9f2}.class-table tr:nth-child(even){background:#faf9fd}.class-table a{color:#45439a}
+.feature-card:hover{background:#f5f4fc!important;border-color:#b7b5e0}.feature-card small{color:#707792}
+.catalogue-masthead{background:linear-gradient(115deg,#fff,#f0effb)!important;border-color:#e5e3f0}
+.catalogue-masthead h1{color:#292943}.catalogue-eyebrow,.catalogue-masthead h1 em,.catalogue-section-heading h2 em{color:#45439a}
+.catalogue-masthead-copy>p,.catalogue-section-heading>p{color:#626b87}
+.catalogue-hero-panel{background:linear-gradient(145deg,#fff,#f0effb);border-color:#e5e3f0}
+.catalogue-panel-top,.catalogue-hero-panel>p{color:#747995}.catalogue-emblem{color:#45439a;border-color:#aaa8dc}
+.catalogue-hero-panel>strong{color:#292943}.catalogue-statline{background:#fff;border-color:#e5e3f0}
+.catalogue-statline>div{border-color:#e5e3f0}.catalogue-statline span,.catalogue-statline small{color:#747995}
+.catalogue-statline strong{color:#37358f}
+.catalogue-service-card,.catalogue-platform-card,.catalogue-programme-card{background:#fff!important;color:#292943;border-color:#e5e3f0;box-shadow:0 5px 22px rgba(45,43,105,.055)}
+.catalogue-service-card:hover,.catalogue-service-card.active{background:#f4f3fc!important;border-color:#aaa8dc}
+.catalogue-service-card>strong,.platform-card-content h3,.catalogue-programme-card h3{color:#292943}
+.catalogue-service-card>small,.platform-card-content>p,.catalogue-programme-card>p{color:#68718b}
+.catalogue-service-card svg,.service-card-count,.platform-category,.programme-card-top{color:#45439a}
+.service-card-code{color:#8589a1}.catalogue-mode-switch{background:#f7f6fc}
+.catalogue-mode-switch button{color:#555f7b}.catalogue-mode-switch button.active,.catalogue-hero-actions button.selected{background:#37358f;color:#fff}
+.catalogue-filterbar{background:#fff}.catalogue-select{color:#626b87;border-color:#e7e5f0}
+.catalogue-select select{background:#fff;color:#34345d}.catalogue-filterbar>strong{color:#45439a}
+.platform-card-visual{background:#eef0f8;border-color:#e5e3f0}.platform-card-visual>img{opacity:1}
+.platform-card-placeholder{color:#45439a}.platform-card-placeholder span{color:#747995}
+.platform-service,.platform-lifecycle{background:rgba(255,255,255,.94);border-color:#e5e3f0;color:#45456b}
+.platform-lifecycle{color:#45439a}.platform-facts,.programme-card-facts{border-color:#e7e5f0}
+.platform-facts span,.programme-card-facts span{color:#777d96}.platform-facts strong,.programme-card-facts strong{color:#454a66}
+.platform-card-bottom{color:#747995}.platform-card-bottom a,.catalogue-programme-card>a{color:#45439a}
+.catalogue-verification{border-color:#e5e3f0}.catalogue-verification.current{color:#18754c;border-color:#b9ddcb}
+.catalogue-verification.ordered{color:#95661e;border-color:#ead5a8}.catalogue-verification.planned{color:#416c9e;border-color:#c7d7e8}
+.catalogue-verification.reported{color:#70548c}.platform-more{color:#555f7b;border-color:#e7e5f0}
+.platform-more summary{color:#45439a}.catalogue-empty,.catalogue-error{background:#fff;color:#626b87;border-color:#e0dfed}
+.catalogue-data-note{background:#f1f0fb;border-color:#7774bb}.catalogue-data-note strong{color:#45439a}
+.catalogue-data-note p{color:#626b87}
+.airshow-section{background:#fff!important;color:#292943;border-color:#e5e3f0;box-shadow:0 10px 34px rgba(45,43,105,.07)}
+.airshow-topline{background:#faf9fd;border-color:#e5e3f0;color:#626b87}
+.airshow-topline i{background:#45439a;box-shadow:0 0 10px rgba(69,67,154,.24)}
+.airshow-copy{background:linear-gradient(140deg,#fff,#f0effb)}
+.airshow-kicker,.airshow-copy h2 em,.airshow-index b{color:#45439a}
+.airshow-copy h2,.airshow-detail h3{color:#292943}.airshow-copy p,.airshow-detail p{color:#626b87}
+.airshow-copy>a{background:#37358f;color:#fff}.airshow-index{color:#747995}
+.airshow-stage{background:#eef0f8}
+.stage-grid{opacity:.15;background-image:linear-gradient(rgba(69,67,154,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(69,67,154,.12) 1px,transparent 1px)}
+.stage-orbit{border-color:rgba(69,67,154,.17)}.stage-label{color:#34345d}.stage-label span{color:#6b7190}
+.stage-rotate{background:rgba(255,255,255,.9);border-color:#d9d7eb;color:#37358f}
+.airshow-tabs{border-color:#e5e3f0}.airshow-tabs button{background:#f8f7fc;color:#34345d;border-color:#e5e3f0}
+.airshow-tabs button.active{background:#efeffa;box-shadow:inset 0 -3px #45439a}
+.airshow-tabs button>span,.airshow-tabs button svg{color:#45439a}.airshow-tabs button small{color:#777d96}
+.airshow-status{color:#45439a;border-color:#d9d7eb;background:#f7f6fc}
+.airshow-specs>div{border-color:#e7e5f0}.airshow-specs span{color:#777d96}.airshow-specs b{color:#34345d}
+.airshow-disclaimer{color:#777d96}
+.atlas-map,.map-panel,.map-container{background:#eef0f8;color:#34345d}
+@media(max-width:760px){.topbar{background:#fff}.mobile-nav{background:#fff;border-color:#e5e3f0}.mobile-nav .nav-link{color:#555f7b}}
