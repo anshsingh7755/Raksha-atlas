@@ -1667,13 +1667,6 @@ function App({
           }
         />
         <ForceCards />
-        {commandState === "loading" ? (
-          <p className="equipment-note">Loading public command records…</p>
-        ) : commandState === "error" ? (
-          <p className="equipment-note">Command directory is temporarily unavailable.</p>
-        ) : (
-          <CommandDirectory records={commandRecords} compact />
-        )}
       </section>
       <section className="content-section">
         <SectionTitle
@@ -1880,7 +1873,18 @@ function App({
       <main id="main-content" tabIndex={-1}>
         {activeView === "overview" && <Overview />}
         {activeView === "forces" && <Forces />}
-        {activeView === "atlas" && <TheatreAtlas />}
+        {activeView === "atlas" && (
+          <>
+            <TheatreAtlas />
+            <section className="content-section atlas-command-accordion">
+              <SectionTitle kicker="COMMAND STRUCTURE / REFERENCE" title={<>Command <em>directory</em></>} />
+              <details className="atlas-command-details">
+                <summary><span>Explore established and proposed command structures</span><ChevronRight size={18}/></summary>
+                {commandState === "loading" ? <p className="equipment-note">Loading public command records…</p> : commandState === "error" ? <p className="equipment-note">Command directory is temporarily unavailable.</p> : <CommandDirectory records={commandRecords} compact />}
+              </details>
+            </section>
+          </>
+        )}
         {activeView === "programmes" && <Programmes />}
         {activeView === "pipeline" && <Pipeline />}
         {activeView === "signals" && <Signals articles={articles} sources={sourceRegistry} onReview={() => navigate("sources")} />}
