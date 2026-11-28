@@ -4450,26 +4450,30 @@ html[data-theme="light"] main{min-height:65vh}
 }
 
 
-/* User-provided Raksha aerospace artwork — subtle full-site backdrop.
-   Place the supplied image at public/images/raksha-aerospace-bg.webp */
-html,body,#root{min-height:100%;background:#f4f6fb}
-body{position:relative;isolation:isolate}
+/* User-provided Raksha aerospace artwork — visible, restrained site-wide backdrop */
+html,body{min-height:100%;background:#f4f6fb}
+body{position:relative}
 body::before{
   content:"";
   position:fixed;
   inset:0;
-  z-index:-1;
+  z-index:0;
   pointer-events:none;
   background:
-    linear-gradient(110deg,rgba(244,247,253,.86),rgba(244,247,253,.93)),
+    linear-gradient(110deg,rgba(244,247,253,.62),rgba(244,247,253,.72)),
     url("/images/raksha-aerospace-bg.webp") center 18% / cover no-repeat;
-  opacity:1;
+}
+#root{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  background:transparent!important;
 }
 .app-shell{background:transparent!important}
 @media(max-width:700px){
   body::before{
     background:
-      linear-gradient(110deg,rgba(244,247,253,.9),rgba(244,247,253,.95)),
+      linear-gradient(110deg,rgba(244,247,253,.68),rgba(244,247,253,.76)),
       url("/images/raksha-aerospace-bg.webp") center top / auto 100vh no-repeat;
   }
 }
