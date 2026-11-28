@@ -1522,7 +1522,6 @@ function App({
 
   const navigationItems: Array<[View, string]> = [
     ["overview", "Overview"],
-    ["forces", "Commands"],
     ["atlas", "Theatre Atlas"],
     ["inventory", "Inventory"],
     ["programmes", "Programmes"],
@@ -1600,8 +1599,8 @@ function App({
             source and a confidence label.
           </p>
           <div className="hero-actions">
-            <button className="primary-btn" onClick={() => navigate("forces")}>
-              Explore commands <ArrowUpRight size={16} />
+            <button className="primary-btn" onClick={() => navigate("atlas")}>
+              Explore Theatre Atlas <ArrowUpRight size={16} />
             </button>
             <button className="text-btn" onClick={() => setChatOpen(true)}>
               <Bot size={16} /> Ask Atlas
@@ -1664,7 +1663,7 @@ function App({
           }
           action={
             <button className="quiet-btn" onClick={() => navigate("forces")}>
-              Open command directory <ChevronRight size={15} />
+              Open Theatre Atlas <ChevronRight size={15} />
             </button>
           }
         />
