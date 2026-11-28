@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import "./aircraft-showcase.css";
 
 type Aircraft = { id:string; name:string; className:string; role:string; status:string; description:string; specs:[string,string][]; silhouette:string };
@@ -32,7 +32,6 @@ function AircraftArt({variant}:{variant:string}) {
 
 export default function AircraftShowcase(){
  const [selected,setSelected]=useState("mk1a");
- const [angle,setAngle]=useState(0);
  const current=aircraft.find(a=>a.id===selected)??aircraft[0];
  return <section className="airshow-section" aria-labelledby="airshow-title">
   <div className="airshow-topline"><span><i/> RAKSHA ATLAS / AEROSPACE SHOWCASE</span><span>INDIGENOUS COMBAT AIRCRAFT PROGRAMMES · 01—03</span></div>
@@ -47,13 +46,12 @@ export default function AircraftShowcase(){
    <div className="airshow-stage">
     <div className="stage-grid"/><div className="stage-orbit orbit-one"/><div className="stage-orbit orbit-two"/>
     <div className="stage-label stage-label-top">HAL / ADA <span>PUBLIC PROGRAMME VISUAL</span></div>
-    <div className="aircraft-render" style={{transform:"perspective(1100px) rotateY("+angle+"deg) rotateX(5deg)"}}><AircraftArt variant={current.silhouette}/></div>
-    <div className="stage-label stage-label-bottom"><span>ILLUSTRATIVE VECTOR / NOT TO SCALE</span><b>{current.name}</b></div>
-    <button className="stage-rotate" onClick={()=>setAngle(a=>a===0?22:a===22?-22:0)} aria-label="Rotate aircraft view"><RotateCcw size={15}/> ROTATE VIEW</button>
+    <div className="aircraft-render"><AircraftArt variant={current.silhouette}/></div>
+    <div className="stage-label stage-label-bottom"><span>2D AIRCRAFT VISUAL / NOT TO SCALE</span><b>{current.name}</b></div>
    </div>
   </div>
   <div className="airshow-tabs" role="tablist" aria-label="Select aircraft programme">
-   {aircraft.map((item,i)=><button key={item.id} role="tab" aria-selected={selected===item.id} className={selected===item.id?"active":""} onClick={()=>{setSelected(item.id);setAngle(0)}}><span>0{i+1}</span><b>{item.name}</b><small>{item.className}</small><ArrowUpRight size={15}/></button>)}
+   {aircraft.map((item,i)=><button key={item.id} role="tab" aria-selected={selected===item.id} className={selected===item.id?"active":""} onClick={()=>setSelected(item.id)}><span>0{i+1}</span><b>{item.name}</b><small>{item.className}</small><ArrowUpRight size={15}/></button>)}
   </div>
   <div className="airshow-detail" id="aircraft-detail">
    <div><span className="airshow-kicker">PROGRAMME PROFILE / {current.id.toUpperCase()}</span><h3>{current.name}</h3><p>{current.description}</p><span className="airshow-status">{current.status}</span></div>
