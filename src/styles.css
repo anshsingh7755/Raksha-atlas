@@ -4215,3 +4215,55 @@ html[data-theme="light"] .atlas-search-filters button { color:var(--muted); }
     border-color: LinkText;
   }
 }
+
+
+/* Raksha Atlas readability and map-directory polish */
+html[data-theme="light"] {
+  --muted: #52627d;
+  --line: rgba(45, 68, 112, .18);
+  --ink: #172642;
+}
+html[data-theme="light"] :where(.hero-copy > p,.section-heading > p,.force-card p,
+.command-card p,.command-record small,.overview-status,.overview-quote small,
+.feature-card p,.equipment-note,.page-hero p) {
+  color: #43536f !important;
+}
+html[data-theme="light"] :where(.command-card,.force-card,.feature-card,.overview-status,
+.overview-quote,.force-detail-panel) {
+  color: #172642;
+  background: rgba(255,255,255,.82);
+  border-color: rgba(55,83,137,.2);
+  box-shadow: 0 10px 28px rgba(45,72,122,.07);
+}
+html[data-theme="light"] :where(.command-card h3,.command-record strong,.force-card h3,
+.feature-card strong,.overview-status strong) { color:#172642 !important; }
+html[data-theme="light"] :where(.command-record a,.command-card > a) { color:#3e58a8 !important; }
+html[data-theme="light"] .atlas-command-details { background:rgba(255,255,255,.86); border-color:rgba(55,83,137,.2); }
+html[data-theme="light"] .atlas-command-details > summary { color:#172642; }
+html[data-theme="light"] .defence-catalogue { color:#172642; }
+html[data-theme="light"] .catalogue-masthead,
+html[data-theme="light"] .catalogue-platform-card,
+html[data-theme="light"] .catalogue-programme-card,
+html[data-theme="light"] .catalogue-service-card {
+  background:linear-gradient(145deg,#142642,#1b3c61);
+  color:#f6f8ff;
+}
+html[data-theme="light"] .catalogue-masthead-copy > p,
+html[data-theme="light"] .catalogue-section-heading > p,
+html[data-theme="light"] .platform-card-content > p,
+html[data-theme="light"] .catalogue-programme-card > p,
+html[data-theme="light"] .catalogue-service-card > small { color:#d6e0f0; }
+html[data-theme="light"] .catalogue-statline { background:rgba(255,255,255,.86); }
+html[data-theme="light"] .catalogue-statline span,
+html[data-theme="light"] .catalogue-statline small { color:#52627d; }
+html[data-theme="light"] .catalogue-statline strong { color:#304f9d; }
+html[data-theme="light"] .catalogue-section-heading h2 { color:#172642; }
+html[data-theme="light"] .catalogue-filterbar { background:rgba(255,255,255,.9); }
+html[data-theme="light"] .catalogue-search input,
+html[data-theme="light"] .catalogue-select select { color:#172642; }
+html[data-theme="light"] .catalogue-search input::placeholder { color:#687895; }
+html[data-theme="light"] .catalogue-platform-card .platform-facts strong,
+html[data-theme="light"] .catalogue-platform-card .platform-card-content h3,
+html[data-theme="light"] .catalogue-programme-card h3 { color:#fff; }
+html[data-theme="light"] .catalogue-platform-card .platform-facts span,
+html[data-theme="light"] .catalogue-platform-card .platform-card-bottom { color:#d0dced; }
