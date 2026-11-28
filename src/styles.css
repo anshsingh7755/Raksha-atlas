@@ -4267,3 +4267,101 @@ html[data-theme="light"] .catalogue-platform-card .platform-card-content h3,
 html[data-theme="light"] .catalogue-programme-card h3 { color:#fff; }
 html[data-theme="light"] .catalogue-platform-card .platform-facts span,
 html[data-theme="light"] .catalogue-platform-card .platform-card-bottom { color:#d0dced; }
+
+
+
+/* RAKSHA ATLAS — high-contrast national defence visual system */
+html[data-theme="light"] .defence-catalogue{
+  width:100%;max-width:100%;min-width:0;overflow:hidden;
+  color:#14233f!important;
+  font-family:"DM Sans",Arial,sans-serif;
+}
+html[data-theme="light"] .defence-catalogue :where(p,small,span,label,strong,summary,select,input){
+  text-shadow:none;
+}
+html[data-theme="light"] .defence-catalogue :where(.catalogue-masthead-copy>p,.catalogue-section-heading>p,.platform-card-content>p,.catalogue-programme-card>p,.catalogue-data-note p,.catalogue-service-card>small){
+  color:#34445f!important;opacity:1!important;
+}
+html[data-theme="light"] .defence-catalogue :where(.catalogue-statline span,.catalogue-statline small,.platform-facts span,.programme-card-facts span,.platform-card-bottom,.platform-more,.catalogue-select){
+  color:#465875!important;opacity:1!important;
+}
+html[data-theme="light"] .defence-catalogue :where(.platform-facts strong,.programme-card-facts strong,.catalogue-service-card>strong,.platform-card-content h3,.catalogue-programme-card h3){
+  color:#14233f!important;opacity:1!important;
+}
+html[data-theme="light"] .defence-catalogue .catalogue-masthead{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  background:linear-gradient(112deg,#101d38 0%,#192f59 62%,#7d1d2d 100%)!important;
+  border:1px solid rgba(21,42,79,.22);
+  border-radius:22px 22px 6px 6px;
+  box-shadow:0 18px 48px rgba(24,39,75,.18);
+}
+html[data-theme="light"] .defence-catalogue .catalogue-masthead h1{color:#fff!important;font-size:clamp(48px,6vw,82px);line-height:1.02}
+html[data-theme="light"] .defence-catalogue .catalogue-masthead h1 em{color:#f0bd72!important}
+html[data-theme="light"] .defence-catalogue .catalogue-masthead-copy>p{color:#e2e9f5!important;font-size:16px;line-height:1.75}
+html[data-theme="light"] .defence-catalogue .catalogue-hero-panel{background:rgba(7,19,43,.44);border-color:rgba(255,255,255,.25)}
+html[data-theme="light"] .defence-catalogue .catalogue-hero-panel>strong{color:#fff}
+html[data-theme="light"] .defence-catalogue .catalogue-hero-panel>p{color:#e0e8f4}
+html[data-theme="light"] .defence-catalogue .catalogue-statline{
+  border-top:4px solid #b32636;
+  border-bottom:4px solid #1d3970;
+  background:linear-gradient(90deg,#fff 0 33.1%,#f2f5fb 33.1% 66.5%,#fff 66.5%)!important;
+}
+html[data-theme="light"] .defence-catalogue .catalogue-statline strong{font-size:30px;color:#253f83!important}
+html[data-theme="light"] .defence-catalogue .catalogue-section-heading h2{color:#14233f!important;font-size:clamp(30px,3.5vw,42px)}
+html[data-theme="light"] .defence-catalogue .catalogue-eyebrow{color:#3c509a!important;font-size:11px;font-weight:700}
+html[data-theme="light"] .defence-catalogue .catalogue-service-card{
+  background:linear-gradient(145deg,#fff,#edf2fb)!important;
+  border:1px solid rgba(36,60,110,.2)!important;
+  border-top:4px solid #263f7b!important;
+  border-radius:12px;
+  color:#14233f!important;
+  box-shadow:0 10px 26px rgba(27,49,92,.08);
+}
+html[data-theme="light"] .defence-catalogue .catalogue-service-card.active{border-top-color:#bd2637!important;box-shadow:0 12px 30px rgba(27,49,92,.15)}
+html[data-theme="light"] .defence-catalogue .catalogue-filterbar{
+  background:#fff!important;border:1px solid rgba(35,58,105,.22);border-left:5px solid #243f7d;
+  border-radius:12px;box-shadow:0 9px 25px rgba(27,49,92,.08);
+}
+html[data-theme="light"] .defence-catalogue .catalogue-search input{color:#14233f!important;font-size:15px}
+html[data-theme="light"] .defence-catalogue .catalogue-search input::placeholder{color:#66758e!important;opacity:1}
+html[data-theme="light"] .defence-catalogue .catalogue-select select{color:#14233f!important;background:#f3f6fc!important;font-size:13px}
+html[data-theme="light"] .defence-catalogue .catalogue-filterbar>strong{color:#273f83!important;font-size:12px}
+html[data-theme="light"] .defence-catalogue .catalogue-mode-switch{background:#e9eef8!important;border-radius:9px}
+html[data-theme="light"] .defence-catalogue .catalogue-mode-switch button{color:#35445e!important;font-size:11px}
+html[data-theme="light"] .defence-catalogue .catalogue-mode-switch button.active{background:#263f7d!important;color:#fff!important}
+html[data-theme="light"] .defence-catalogue .catalogue-platform-card,
+html[data-theme="light"] .defence-catalogue .catalogue-programme-card{
+  background:#fff!important;border:1px solid rgba(31,53,99,.2)!important;
+  border-radius:13px;box-shadow:0 12px 30px rgba(27,49,92,.09);
+}
+html[data-theme="light"] .defence-catalogue .platform-card-visual{height:220px;background:#dce5f3!important}
+html[data-theme="light"] .defence-catalogue .platform-card-visual>img{opacity:1!important;filter:none!important}
+html[data-theme="light"] .defence-catalogue .platform-card-content{background:#fff!important}
+html[data-theme="light"] .defence-catalogue .platform-card-content h3{font-size:25px;line-height:1.16;font-weight:700;margin:8px 0 12px}
+html[data-theme="light"] .defence-catalogue .platform-card-content>p{font-size:14px;line-height:1.7;min-height:78px}
+html[data-theme="light"] .defence-catalogue .platform-category{font-size:10px;font-weight:700;color:#394e96!important}
+html[data-theme="light"] .defence-catalogue .platform-facts{border-color:rgba(31,53,99,.2)}
+html[data-theme="light"] .defence-catalogue .platform-facts strong{font-size:13px;font-weight:700}
+html[data-theme="light"] .defence-catalogue .platform-facts span{font-size:10px;font-weight:700}
+html[data-theme="light"] .defence-catalogue .platform-more{border-color:rgba(31,53,99,.2);font-size:13px}
+html[data-theme="light"] .defence-catalogue .platform-more summary{font-size:12px;font-weight:700;color:#263f7d!important}
+html[data-theme="light"] .defence-catalogue .platform-more p,
+html[data-theme="light"] .defence-catalogue .platform-more>div span{color:#34445f!important;line-height:1.65}
+html[data-theme="light"] .defence-catalogue .catalogue-data-note{background:#edf2fb;border-left:5px solid #b32636}
+html[data-theme="light"] .defence-catalogue .catalogue-data-note strong{color:#243f7d!important;font-size:12px}
+html[data-theme="light"] .defence-catalogue .catalogue-data-note p{font-size:13px;line-height:1.75}
+html[data-theme="light"] .defence-catalogue .catalogue-aerospace-feature{border-top:5px solid #b32636;border-bottom:5px solid #1d3970}
+html[data-theme="light"] .defence-catalogue .catalogue-aerospace-feature:after{content:"";display:block;height:5px;margin:20px -26px -26px;background:linear-gradient(90deg,#e98b32 0 33.33%,#fff 33.33% 66.66%,#16834b 66.66%)}
+.defence-catalogue .catalogue-masthead,.defence-catalogue .catalogue-statline,.defence-catalogue .catalogue-card-grid,.defence-catalogue .catalogue-service-grid{min-width:0}
+.defence-catalogue .catalogue-masthead>*{min-width:0}
+.defence-catalogue .catalogue-card-grid{align-items:stretch}
+.defence-catalogue .platform-card-content{min-width:0}
+.defence-catalogue .platform-card-content h3,.defence-catalogue .platform-card-content p{overflow-wrap:anywhere}
+@media(max-width:900px){
+ html[data-theme="light"] .defence-catalogue .catalogue-masthead{grid-template-columns:1fr}
+ html[data-theme="light"] .defence-catalogue .catalogue-hero-panel{min-height:220px}
+}
+@media(max-width:600px){
+ html[data-theme="light"] .defence-catalogue .catalogue-masthead h1{font-size:44px}
+ html[data-theme="light"] .defence-catalogue .platform-card-visual{height:190px}
+}
