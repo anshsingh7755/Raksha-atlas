@@ -4382,3 +4382,69 @@ html[data-theme="light"] .defence-catalogue :where(.catalogue-eyebrow,.catalogue
 }
 html[data-theme="light"] .defence-catalogue .catalogue-masthead h1{font-weight:700!important}
 html[data-theme="light"] .defence-catalogue .platform-card-content h3{font-weight:700!important}
+
+
+/* Site-wide shell: a consistent dark defence masthead and footer in light mode */
+html[data-theme="light"] .topbar{
+  position:sticky;top:0;z-index:50;
+  min-height:76px;
+  background:linear-gradient(100deg,#101c36 0%,#172e55 72%,#263e70 100%)!important;
+  border-bottom:3px solid transparent!important;
+  border-image:linear-gradient(90deg,#e98b32 0 33.33%,#fff 33.33% 66.66%,#16834b 66.66%) 1;
+  box-shadow:0 8px 24px rgba(9,22,45,.2);
+}
+html[data-theme="light"] .topbar .brand,
+html[data-theme="light"] .topbar .brand strong{color:#fff!important}
+html[data-theme="light"] .topbar .brand span{color:#f0bd72!important}
+html[data-theme="light"] .topbar .brand-mark{border-color:#e7b76d!important;color:#f4c47b!important}
+html[data-theme="light"] .topbar .nav-link,
+html[data-theme="light"] .topbar .text-btn,
+html[data-theme="light"] .topbar .quiet-btn{color:#dbe5f5!important}
+html[data-theme="light"] .topbar .nav-link.active,
+html[data-theme="light"] .topbar .nav-link:hover{color:#fff!important;border-bottom-color:#e9ad5e!important}
+html[data-theme="light"] .topbar .icon-btn,
+html[data-theme="light"] .topbar .menu-btn{
+  color:#fff!important;background:rgba(255,255,255,.09)!important;
+  border:1px solid rgba(255,255,255,.24)!important;border-radius:8px;
+}
+html[data-theme="light"] .mobile-nav{
+  background:#142644!important;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 18px 42px rgba(6,18,39,.32);
+}
+html[data-theme="light"] .mobile-nav .nav-link{color:#e3eaf6!important}
+html[data-theme="light"] .mobile-nav .nav-link.active{background:rgba(255,255,255,.1)!important;color:#ffd18b!important}
+html[data-theme="light"] .command-strip{
+  min-height:34px;
+  color:#d5deed!important;
+  background:#0c172c!important;
+  border-bottom:1px solid rgba(255,255,255,.13)!important;
+}
+html[data-theme="light"] .command-strip strong{color:#f2c47e!important}
+html[data-theme="light"] .command-strip .strip-status{background:#55c6a1;box-shadow:0 0 10px rgba(85,198,161,.6)}
+html[data-theme="light"] .footer{
+  position:relative;max-width:none;
+  margin:50px 0 0;padding:34px max(6vw,calc((100vw - 1240px)/2));
+  color:#d1dced!important;
+  background:linear-gradient(105deg,#0e1a32,#172e54 75%,#243e70)!important;
+  border-top:4px solid transparent!important;
+  border-image:linear-gradient(90deg,#e98b32 0 33.33%,#fff 33.33% 66.66%,#16834b 66.66%) 1;
+  box-shadow:0 -12px 34px rgba(16,34,67,.08);
+}
+html[data-theme="light"] .footer .brand,
+html[data-theme="light"] .footer .brand strong{color:#fff!important}
+html[data-theme="light"] .footer .brand span{color:#f0bd72!important}
+html[data-theme="light"] .footer .brand-mark{border-color:#e7b76d!important;color:#f0bd72!important}
+html[data-theme="light"] .footer p{color:#d1dced!important;font-size:11px;line-height:1.6}
+html[data-theme="light"] .footer:after{
+  content:"PUBLIC INFORMATION  •  OPEN-SOURCE DEFENCE ATLAS  •  INDIA";
+  display:block;position:absolute;left:0;right:0;bottom:0;
+  padding:8px 20px;text-align:center;
+  color:#9eacc3;background:rgba(4,12,26,.32);
+  font:9px "DM Mono";letter-spacing:.14em;
+}
+html[data-theme="light"] .app-shell{background:transparent}
+html[data-theme="light"] main{min-height:65vh}
+@media(max-width:800px){
+ html[data-theme="light"] .topbar{background:#142644!important}
+ html[data-theme="light"] .footer{padding:28px 22px 48px;gap:18px}
+}
