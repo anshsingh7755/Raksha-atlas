@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Crosshair, Maximize2, RotateCcw } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, RotateCcw } from "lucide-react";
 import "./aircraft-showcase.css";
 
 type Aircraft = { id:string; name:string; className:string; role:string; status:string; description:string; specs:[string,string][]; silhouette:string };
