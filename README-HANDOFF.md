@@ -72,6 +72,8 @@ Application database baseline: 6 documents and 4 components.
 The importer `scripts/import-defence-database.mjs` was updated for duplicate IDs in the source article data. The import/reconciliation work completed and exact duplicate rows were reconciled. Do not rerun imports or delete source JSON, backups or PostgreSQL volumes without a specific reason.
 
 ## Significant implementation changes recorded in the local project work
+- 29 Nov 2026 — Replaced the raw inventory/reference-table view with a service-first Army, Navy and Air Force equipment catalogue; added card-based inventory and procurement views with filters, source links and lifecycle distinctions. Articles remain separate. UI change committed as `f5775251fb289b3f684fd2d6ed05ab03dbf63e4f`.
+
 - `server/db/store.mjs`: separate Defence and Application PostgreSQL pools; application schema loading and status support.
 - `scripts/import-defence-database.mjs`: deterministic handling of duplicate article IDs.
 - `docker-compose.yml`: PostgreSQL, API, AI and web services; optional migration/monitoring/cache profiles; canonical database connection configuration.
