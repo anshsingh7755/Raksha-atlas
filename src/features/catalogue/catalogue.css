@@ -74,3 +74,84 @@
 @media(max-width:1000px){.catalogue-card-grid,.catalogue-procurement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalogue-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.catalogue-masthead{grid-template-columns:1fr;padding:28px 20px}.catalogue-hero-panel{min-height:235px}.catalogue-statline{grid-template-columns:repeat(2,1fr)}.catalogue-statline>div:nth-child(2){border-right:0}.catalogue-statline>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.catalogue-section-heading{align-items:flex-start;flex-direction:column}.catalogue-filterbar{align-items:stretch}.catalogue-select{border-left:0;border-top:1px solid var(--line);padding:8px 0}.catalogue-select select{flex:1;max-width:none}.catalogue-filterbar>strong{margin-left:0}}
 @media(max-width:520px){.catalogue-card-grid,.catalogue-procurement-grid,.catalogue-service-grid{grid-template-columns:1fr}.catalogue-results-heading{gap:14px}.catalogue-mode-switch{width:100%}.catalogue-mode-switch button{flex:1;padding:9px 5px}.catalogue-masthead h1{font-size:43px}}
+
+
+/* Catalogue contrast, hierarchy and aerospace feature wall */
+html[data-theme="light"] .defence-catalogue{
+  color:#172642!important;
+  --catalogue-ink:#172642;
+  --catalogue-body:#34445f;
+  --catalogue-muted:#52627d;
+  --catalogue-line:rgba(42,65,108,.19);
+}
+html[data-theme="light"] .catalogue-section-heading h2,
+html[data-theme="light"] .catalogue-masthead h1,
+html[data-theme="light"] .platform-card-content h3,
+html[data-theme="light"] .catalogue-programme-card h3{color:#172642!important}
+html[data-theme="light"] .catalogue-section-heading>p,
+html[data-theme="light"] .catalogue-masthead-copy>p,
+html[data-theme="light"] .platform-card-content>p,
+html[data-theme="light"] .catalogue-programme-card>p,
+html[data-theme="light"] .catalogue-data-note p{color:#34445f!important}
+html[data-theme="light"] .catalogue-statline,
+html[data-theme="light"] .catalogue-filterbar,
+html[data-theme="light"] .catalogue-service-card,
+html[data-theme="light"] .catalogue-platform-card,
+html[data-theme="light"] .catalogue-programme-card{
+  background:#fff!important;
+  border-color:rgba(42,65,108,.19)!important;
+  box-shadow:0 8px 24px rgba(33,55,94,.07);
+}
+html[data-theme="light"] .catalogue-statline span,
+html[data-theme="light"] .catalogue-statline small,
+html[data-theme="light"] .catalogue-service-card>small,
+html[data-theme="light"] .platform-facts span,
+html[data-theme="light"] .programme-card-facts span,
+html[data-theme="light"] .platform-card-bottom,
+html[data-theme="light"] .platform-more{color:#52627d!important}
+html[data-theme="light"] .catalogue-statline strong{color:#304f9d!important}
+html[data-theme="light"] .catalogue-service-card{color:#172642!important}
+html[data-theme="light"] .catalogue-service-card>strong{color:#172642!important}
+html[data-theme="light"] .catalogue-service-card svg,
+html[data-theme="light"] .service-card-count{color:#394da1!important}
+html[data-theme="light"] .catalogue-mode-switch{background:#e8edf7!important;border-color:rgba(42,65,108,.2)}
+html[data-theme="light"] .catalogue-mode-switch button{color:#34445f}
+html[data-theme="light"] .catalogue-mode-switch button.active{background:#35469b;color:#fff}
+html[data-theme="light"] .catalogue-search{color:#35469b}
+html[data-theme="light"] .catalogue-search input{color:#172642!important;font-size:14px}
+html[data-theme="light"] .catalogue-search input::placeholder{color:#65738d!important;opacity:1}
+html[data-theme="light"] .catalogue-select{color:#52627d;border-color:rgba(42,65,108,.19)}
+html[data-theme="light"] .catalogue-select select{background:#f5f7fc;color:#172642!important;font-size:12px}
+html[data-theme="light"] .catalogue-filterbar>strong{color:#35469b}
+html[data-theme="light"] .platform-card-visual{background:#dfe6f2}
+html[data-theme="light"] .platform-card-placeholder{color:#35469b}
+html[data-theme="light"] .platform-card-placeholder span{color:#43536f}
+html[data-theme="light"] .platform-card-content{background:#fff}
+html[data-theme="light"] .platform-card-content h3{font-size:23px;line-height:1.18;margin:8px 0 11px}
+html[data-theme="light"] .platform-card-content>p{font-size:13px;line-height:1.65;min-height:66px}
+html[data-theme="light"] .platform-facts{border-color:rgba(42,65,108,.16)}
+html[data-theme="light"] .platform-facts strong,
+html[data-theme="light"] .programme-card-facts strong{color:#243653!important;font:600 12px "DM Sans"}
+html[data-theme="light"] .platform-more summary{color:#35469b;font-size:11px}
+html[data-theme="light"] .platform-more p,
+html[data-theme="light"] .platform-more>div span{color:#34445f}
+html[data-theme="light"] .catalogue-verification{background:#f5f7fb}
+html[data-theme="light"] .catalogue-data-note{background:#eef2fc;border-left-color:#e1a64e}
+html[data-theme="light"] .catalogue-data-note strong{color:#35469b}
+html[data-theme="light"] .catalogue-empty{color:#34445f;border-color:rgba(42,65,108,.3)}
+.catalogue-aerospace-feature{margin:0 0 54px;padding:26px;border:1px solid rgba(42,65,108,.16);border-radius:18px;background:linear-gradient(145deg,#f7f9ff,#e9eef9);box-shadow:0 12px 34px rgba(33,55,94,.07)}
+.aerospace-feature-heading{display:grid;grid-template-columns:1fr minmax(220px,360px);align-items:end;gap:10px 24px;margin-bottom:18px}
+.aerospace-feature-heading .catalogue-eyebrow{grid-column:1/-1;color:#4758a6}
+.aerospace-feature-heading h2{margin:0;color:#172642;font:600 clamp(25px,3vw,36px)/1.1 "Space Grotesk";letter-spacing:-.04em}
+.aerospace-feature-heading h2 em{font-style:normal;color:#4658ad}
+.aerospace-feature-heading p{margin:0;color:#52627d;font-size:12px;line-height:1.6}
+.aerospace-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.aerospace-feature-card{position:relative;display:flex;min-height:260px;flex-direction:column;justify-content:end;gap:6px;overflow:hidden;padding:18px;border-radius:12px;color:white;text-decoration:none;background:#14243d;isolation:isolate}
+.aerospace-feature-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,15,30,.03) 10%,rgba(6,15,30,.88) 100%)}
+.aerospace-feature-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+.aerospace-feature-card:hover img{transform:scale(1.045)}
+.aerospace-feature-meta{font:700 9px "DM Mono";letter-spacing:.1em;color:#f3c77d}
+.aerospace-feature-card strong{font:700 30px "Space Grotesk";letter-spacing:.02em;color:#fff}
+.aerospace-feature-card small{font-size:11px;color:#e2e8f4}
+@media(max-width:800px){.aerospace-feature-heading{grid-template-columns:1fr}.aerospace-feature-grid{grid-template-columns:1fr}.aerospace-feature-card{min-height:220px}}
+@media(max-width:520px){.catalogue-aerospace-feature{padding:16px}.platform-card-content h3{font-size:21px}}
