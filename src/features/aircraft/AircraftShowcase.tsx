@@ -12,7 +12,7 @@ const aircraft:Aircraft[] = [
 
 
 export default function AircraftShowcase(){
- const [selected,setSelected]=useState("mk1a");
+ const [selected,setSelected]=useState("amca");
  const current=aircraft.find(a=>a.id===selected)??aircraft[0];
  return <section className="airshow-section" aria-labelledby="airshow-title">
   <div className="airshow-topline"><span><i/> RAKSHA ATLAS / AEROSPACE SHOWCASE</span><span>INDIGENOUS COMBAT AIRCRAFT PROGRAMMES · 01—03</span></div>
