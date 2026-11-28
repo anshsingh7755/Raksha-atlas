@@ -4365,3 +4365,20 @@ html[data-theme="light"] .defence-catalogue .catalogue-aerospace-feature:after{c
  html[data-theme="light"] .defence-catalogue .catalogue-masthead h1{font-size:44px}
  html[data-theme="light"] .defence-catalogue .platform-card-visual{height:190px}
 }
+
+
+/* Crisp typography: high-DPI rendering and consistent sans display faces */
+html[data-theme="light"] .defence-catalogue{font-family:"DM Sans",Arial,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-theme="light"] .defence-catalogue :where(h1,h2,h3,.catalogue-statline strong,.catalogue-service-card>strong){
+  font-family:"Space Grotesk","Arial",sans-serif!important;
+  font-optical-sizing:auto;
+  text-rendering:geometricPrecision;
+}
+html[data-theme="light"] .defence-catalogue :where(p,small,button,input,select,label,strong,summary){
+  font-family:"DM Sans",Arial,sans-serif;
+}
+html[data-theme="light"] .defence-catalogue :where(.catalogue-eyebrow,.catalogue-statline span,.catalogue-statline small,.platform-category,.platform-service,.platform-lifecycle,.platform-facts span,.platform-card-bottom,.catalogue-verification,.catalogue-select>span){
+  font-family:"DM Mono",Consolas,monospace!important;
+}
+html[data-theme="light"] .defence-catalogue .catalogue-masthead h1{font-weight:700!important}
+html[data-theme="light"] .defence-catalogue .platform-card-content h3{font-weight:700!important}
