@@ -90,6 +90,28 @@ export default function DefenceCatalogue() {
       </div>
     </div>
 
+    <section className="catalogue-aerospace-feature" aria-label="Featured Indian aerospace programmes">
+      <div className="aerospace-feature-heading">
+        <span className="catalogue-eyebrow">FEATURED / INDIGENOUS AEROSPACE</span>
+        <h2>India’s next chapter <em>takes flight.</em></h2>
+        <p>Explore current platforms and future programme concepts. Images are illustrative and do not imply operational service.</p>
+      </div>
+      <div className="aerospace-feature-grid">
+        <a className="aerospace-feature-card tejas-feature" href="https://www.ddpmod.gov.in/en/resources/products/lca-tejas" target="_blank" rel="noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/HAL_Tejas_%28LA-5018%29_of_Squadron_18_Flying_Bullets.jpg/1280px-HAL_Tejas_%28LA-5018%29_of_Squadron_18_Flying_Bullets.jpg" alt="HAL Tejas light combat aircraft in flight" loading="lazy"/>
+          <span className="aerospace-feature-meta">IN SERVICE / LIGHT COMBAT AIRCRAFT</span><strong>TEJAS</strong><small>Explore official platform details ↗</small>
+        </a>
+        <a className="aerospace-feature-card amca-feature" href="https://www.drdo.gov.in/" target="_blank" rel="noreferrer">
+          <img src="https://static.langimg.com/nbt/thumb/121518500/advanced-medium-combat-aircraft.jpg?height=1200&imgsize=169622&resizemode=75&width=1920" alt="AMCA programme aircraft concept display" loading="lazy"/>
+          <span className="aerospace-feature-meta">DEVELOPMENT PROGRAMME / STEALTH FIGHTER</span><strong>AMCA</strong><small>Programme concept imagery · DRDO ↗</small>
+        </a>
+        <a className="aerospace-feature-card imrh-feature" href="https://www.safran-group.com/pressroom/safran-hal-vont-creer-coentreprise-concevoir-produire-inde-moteurs-helicoptere-nouvelle-generation-2023-07-14" target="_blank" rel="noreferrer">
+          <img src="https://www.safran-group.com/sites/default/files/crops/highlight_news/public/node/2177529/2023-02/IMRH%C2%A9HAL.jpg?itok=BXw1Uyt6" alt="HAL Indian Multi Role Helicopter programme concept" loading="lazy"/>
+          <span className="aerospace-feature-meta">DEVELOPMENT PROGRAMME / MULTI-ROLE HELICOPTER</span><strong>IMRH</strong><small>HAL concept image · Safran ↗</small>
+        </a>
+      </div>
+    </section>
+
     <div className="catalogue-statline">
       <div><span>CATALOGUE RECORDS</span><strong>{loading ? "—" : inventory.length.toLocaleString("en-IN")}</strong><small>Equipment entries</small></div>
       <div><span>ACQUISITION TRACKER</span><strong>{loading ? "—" : procurement.length.toLocaleString("en-IN")}</strong><small>Procurement entries</small></div>
