@@ -44,6 +44,7 @@ import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
 import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
 import AircraftShowcase from "./features/aircraft/AircraftShowcase";
+import DefenceVisualWall from "./features/visuals/DefenceVisualWall";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -1634,6 +1635,7 @@ function App({
         </div>
       </section>
       <AircraftShowcase />
+      <DefenceVisualWall />
       <section className="overview-metrics">
         <div>
           <span>PROGRAMMES TRACKED</span>
