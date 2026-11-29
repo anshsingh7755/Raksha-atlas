@@ -245,3 +245,46 @@ Next:
 5. Preserve `.env`, source JSON, backups and PostgreSQL volumes.
 6. Whenever code, configuration or structure changes, add one concise dated line here and commit the updated handoff.
 7. Record only tests actually run and their real results.
+
+
+## Telegram intelligence intake — status update (30 November 2026)
+
+**Purpose:** Telegram is an input channel for user-submitted defence intelligence, not a conversational assistant.
+
+### Intended workflow
+1. Receive a text claim, URL, X post, screenshot or document from the owner's Telegram account.
+2. Preserve the original submission, received timestamp, message metadata and attachment.
+3. Extract candidate facts and identify affected equipment, programmes, organisations, events and dates.
+4. Match candidates against existing Raksha Atlas records and prepare proposed news, programme and timeline changes.
+5. Preserve source URLs, publication dates, attribution and confidence. Claims without corroboration remain explicitly unverified.
+6. Require owner approval before changing canonical website records or publishing updates.
+7. Apply approved changes through a controlled database/API or GitHub change path, with an audit trail.
+
+### Current implementation evidence
+- A local Telegram intake bot exists under `apps/telegram-intel/`; its local files have not yet been confirmed committed to this branch.
+- A test text submission was saved to `apps/telegram-intel/data/inbox/` as an individual JSON record.
+- The saved test record shows `processing_status: analysed`, model `openai/gpt-oss-120b`, `analysis_error: null`, and `source_status: unverified`.
+- The current local bot sent an AI analysis reply, which is **not the required product behavior**. Reconfigure it as a silent/background intake service; do not send analysis reports to Telegram.
+- The Telegram polling log reported `Conflict: terminated by other getUpdates request`. This indicates another instance is polling with the same bot token. Run only one polling instance at a time.
+- FastAPI/Groq model routing was previously tested successfully on local port 8001. This does not prove that approved updates are connected to the live website database.
+
+### Not yet implemented / not yet verified
+- Silent intake behavior (no AI analysis reply to Telegram).
+- Robust source/article extraction and OCR for screenshots/documents.
+- Structured entity matching against the canonical defence database.
+- Draft generation for news, programme records and timelines.
+- Owner approval/rejection workflow and immutable approval-to-draft binding.
+- Safe application of approved changes to the website database, including audit history and rollback.
+- Hosted 24/7 deployment and single-instance polling/worker orchestration.
+- End-to-end validation that an approved Telegram submission changes the intended website records.
+
+### Next implementation sequence
+1. Stop duplicate bot processes and confirm only one poller is active.
+2. Inspect the actual database schema, API write paths and local Telegram bot code before changing integration behavior.
+3. Change Telegram handling to persist submissions silently; process them in a background worker.
+4. Generate structured, source-attributed proposals linked to existing programme/equipment IDs; never treat an unsupported claim as confirmed.
+5. Add owner approval/rejection, then apply approved changes through the existing canonical API/database path with audit logging.
+6. Test one sample end-to-end: intake → stored source → proposed news/programme/timeline updates → approval → database verification → website verification.
+7. Only then deploy the service for laptop-independent operation.
+
+**Safety rule:** a Telegram message is an intelligence lead, not proof. Preserve the original wording and provenance; distinguish official confirmation, attributed reporting, estimates and unverified claims. Never silently replace existing canonical facts.
