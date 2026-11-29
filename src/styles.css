@@ -4509,3 +4509,60 @@ html[data-theme="light"] .app-shell main{
     background-attachment:scroll!important;
   }
 }
+
+
+/* Global light-theme contrast pass: eliminate pale text on pale surfaces */
+html[data-theme="light"] body,
+html[data-theme="light"] .app-shell,
+html[data-theme="light"] main{
+  color:#172642!important;
+}
+html[data-theme="light"] main :where(p,li,dd,dt,label,small,figcaption,.muted,.section-intro,.programme-summary){
+  color:#40516e;
+  opacity:1;
+}
+html[data-theme="light"] main :where(h1,h2,h3,h4,h5,strong,b,summary){
+  color:#14213b;
+  opacity:1;
+}
+html[data-theme="light"] main :where(.eyebrow,.section-kicker,.row-meta,.update-top,.answer-label,.force-code,.strip-label){
+  color:#344f9b!important;
+  opacity:1!important;
+  font-weight:700;
+}
+html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,.document-card,.insight-card,.timeline-card,.programme-card,.inventory-card,.force-card){
+  color:#172642!important;
+}
+html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,.document-card,.insight-card,.timeline-card) :where(h1,h2,h3,h4,strong,b){
+  color:#14213b!important;
+  opacity:1!important;
+}
+html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,.document-card,.insight-card,.timeline-card) :where(p,small,li,.muted,.summary,.excerpt){
+  color:#40516e!important;
+  opacity:1!important;
+}
+html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,.document-card,.insight-card,.timeline-card) a{
+  color:#284b9b!important;
+  font-weight:700;
+}
+html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,.document-card,.insight-card,.timeline-card) :where(.badge,.tag,.status,.pill){
+  color:#173b70!important;
+  background:#e6efff!important;
+  border-color:#b9cbed!important;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea{
+  color:#172642!important;
+  background:#fff!important;
+  border-color:#9aaaca!important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder{color:#66758e!important;opacity:1!important}
+html[data-theme="light"] table :where(th,td){color:#263753!important;opacity:1!important}
+html[data-theme="light"] table th{background:#e8eef9!important;color:#203d78!important}
+html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,.document-card,.insight-card,.timeline-card){
+  background:rgba(255,255,255,.96)!important;
+  border-color:rgba(38,62,112,.2)!important;
+  box-shadow:0 12px 30px rgba(20,39,78,.10)!important;
+}
