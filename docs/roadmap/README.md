@@ -1,7 +1,33 @@
+## How to use this roadmap
+
+This is the project's long-term delivery record. It is intentionally more detailed than the root README because it keeps the phase-by-phase work, decisions, dependencies and acceptance checks.
+
+A phase can have code committed while still having runtime validation or production activation pending. Read each status carefully. **Implemented**, **tested**, **deployed** and **approved for cutover** are different states.
+
+For every phase, use the runbook as a checklist, record the exact commands and results, and do not mark a gate complete until evidence exists. The current active application remains the Vite/React frontend and Node.js API unless a later cutover is explicitly approved.
+
 # Raksha Atlas — Delivery Roadmap
 
-**Branch:** `work/step-1-foundation`  
-**Purpose:** Complete the user-facing website first, then move once to the target architecture without rebuilding features twice.
+**Purpose:** Record delivery phases, implementation status, acceptance criteria and migration decisions.
+
+> **Project stage update — 29 November 2026:** The active product remains the root Vite/React + Node.js application. Phase 0 website completion and visual refinement are active. Recent committed work includes the dark-blue visual direction, overview/hero refinements, service-first equipment catalogue presentation, Theatre Atlas state/UT selection, simplified India claimed-extent reference geometry (PoK/Gilgit-Baltistan and Aksai Chin), region-name aliases, regional public command references and a command-structure directory. The latest confirmed GitHub branch HEAD at the time of this update is `2fef0993f52aed9b7f13503f6cf28681c0ff6305`; see the root [README-HANDOFF.md](../../README-HANDOFF.md) for commit references and current validation gaps.
+
+The Theatre Atlas geometry is third-party simplified reference data, not a Survey of India-certified boundary dataset. Browser screenshots have been reviewed, but the user has not yet supplied a successful post-fix full Docker build result. Map cartography, page-wide contrast/theme consistency, command-reference completeness and responsive behavior remain validation/refinement tasks. Do not describe them as production-approved.
+
+Phase 1–10 plans below preserve the migration sequence. Implemented code, passing automated tests, deployed services and approved cutover are separate states. Environment-dependent checks remain pending until rerun.
+
+## Roadmap terms in simple language
+
+| Term | Meaning |
+|---|---|
+| Phase | A large stage of project work. |
+| Sub-phase | A smaller group of tasks inside a phase. |
+| Deliverable | The code, document or capability the work should produce. |
+| Acceptance criteria | The checks that must pass before the work is accepted. |
+| Parity | The new version behaves like the old version for the same feature. |
+| Cutover | Switching real application traffic to the replacement service. |
+| Rollback | Returning to the previous working version if the new one fails. |
+| Pending validation | The work exists, but the required test has not yet been completed. |
 
 ## 1. Product and engineering principles
 
@@ -340,3 +366,12 @@ For each technology, use the same learning loop:
 | 8.10 | Documentation and acceptance | Phase 8 runbook and Phase 10 operational gates recorded |
 
 **Release boundary:** Source freshness is a timestamp indicator, not an availability guarantee or evidence score. Active feed configuration is not proof of a successful fetch. No alerts, new schedules, automatic review decisions or production cutover are enabled. Runtime checks against actual source systems, data reconciliation, outage recovery and dashboard responsive testing remain Phase 10 acceptance items.
+
+
+## New product requirement — automated intelligence monitoring
+
+A separate requirements plan has been added: [Automated Defence Intelligence Monitoring](../intelligence/AUTOMATED-INTELLIGENCE-MONITORING.md).
+
+It defines the requested 08:00–09:00 IST morning collection, 10:00 IST refresh, hourly collection, cross-source event grouping, official/reported/unverified/rumour/disputed evidence labels, programme lifecycle tracking, mobile owner controls and laptop-independent hosted execution.
+
+**Roadmap status:** Proposed; not implemented or validated. The existing Node scheduler is process-dependent, so hosted execution is a prerequisite. Deliver this in small stages (source registry, hosted worker, event grouping, evidence model, mobile dashboard, optional AI) without replacing the active frontend/backend. Do not mark these tasks complete until the acceptance checks in the requirements document have evidence.

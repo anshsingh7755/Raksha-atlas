@@ -5,11 +5,9 @@ import {
   ArrowUpRight,
   Bell,
   Menu,
-  Moon,
-  Search,
+    Search,
   Shield,
-  Sun,
-} from "lucide-react";
+  } from "lucide-react";
 import AtlasNavigation from "./AtlasNavigation";
 import AccessibleDialog from "./AccessibleDialog";
 
@@ -41,8 +39,6 @@ type AtlasHeaderProps = {
   activeView: View;
   navigationItems: Array<[View, string]>;
   navigate: (view: View) => void;
-  theme: string;
-  setTheme: (theme: "dark" | "light") => void;
   menuOpen: boolean;
   setMenuOpen: Dispatch<SetStateAction<boolean>>;
   globalSearchOpen: boolean;
@@ -62,8 +58,6 @@ export default function AtlasHeader({
   activeView,
   navigationItems,
   navigate,
-  theme,
-  setTheme,
   menuOpen,
   setMenuOpen,
   globalSearchOpen,
@@ -114,14 +108,6 @@ export default function AtlasHeader({
             aria-label="Search Raksha Atlas"
           >
             <Search size={16} /><span>Search Atlas</span><kbd>⌘ K</kbd>
-          </button>
-          <button
-            className="icon-btn theme-toggle"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={theme === "dark" ? "Light mode" : "Dark mode"}
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          >
-            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <button className="icon-btn" aria-label="Open PIB releases" onClick={() => navigate("pib")}>
             <Bell size={17} />
