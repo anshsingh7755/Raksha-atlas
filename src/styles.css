@@ -5437,3 +5437,31 @@ main#main-content table td{background:rgba(7,26,61,.96)!important;color:#eaf1ff!
  .catalogue-statline{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .catalogue-section-heading{align-items:flex-start!important;flex-direction:column!important}
 }
+
+
+/* Route-specific hero and selected-state contrast fixes */
+.page-section{width:100%!important;max-width:none!important;color:#f3f7ff!important}
+.page-hero{
+  width:100%!important;max-width:none!important;min-height:190px!important;
+  padding:34px clamp(20px,4vw,64px)!important;margin:24px 0 34px!important;
+  border:1px solid rgba(144,184,245,.3)!important;border-radius:12px!important;
+  background:linear-gradient(100deg,rgba(4,17,44,.97),rgba(11,37,85,.88)),url("/images/raksha-hero.webp") center 45%/cover no-repeat!important;
+  color:#f4f7ff!important;
+}
+.page-hero :where(h1,h2,strong){color:#fff!important}
+.page-hero :where(p,span){color:#d0def4!important}
+.page-hero h1{font-size:clamp(38px,5vw,62px)!important;line-height:1.04!important}
+.page-hero h1 em{color:#8eb8ff!important}
+.force-card.selected,.force-card:hover{
+  background:linear-gradient(145deg,rgba(25,61,126,.98),rgba(7,25,61,.98))!important;
+  border-color:var(--accent)!important;
+}
+.catalogue-service-card.active,.catalogue-service-card:hover{
+  background:linear-gradient(145deg,rgba(30,70,143,.98),rgba(7,26,64,.98))!important;
+  border-color:#efb65d!important;
+}
+.command-card,.command-grid .command-card{background:linear-gradient(145deg,rgba(17,45,94,.97),rgba(5,19,47,.99))!important;color:#f4f7ff!important}
+.command-card :where(h3,strong){color:#fff!important}
+.command-card :where(p,small,span){color:#cbdaf0!important}
+.atlas-command-details[open]{background:rgba(6,21,50,.96)!important}
+.atlas-command-details>summary{color:#f3f7ff!important}
