@@ -49,7 +49,8 @@ export default function TheatreAtlas(){
  const [places,setPlaces]=useState<Place[]>(fallbackPlaces);
  const [layer,setLayer]=useState(layers[0]);const [query,setQuery]=useState("");const [selected,setSelected]=useState("anc");const [mapError,setMapError]=useState("");const [mapReady,setMapReady]=useState(false);
  const [registerAsOf,setRegisterAsOf]=useState<string|null>(null);
- const [registerPolicy,setRegisterPolicy]=useState("");\n const [selectedRegion,setSelectedRegion]=useState("Gujarat");
+ const [registerPolicy,setRegisterPolicy]=useState("");
+ const [selectedRegion,setSelectedRegion]=useState("Gujarat");
  useEffect(()=>{
   const savedQuery=sessionStorage.getItem("raksha-search-query");
   const target=sessionStorage.getItem("raksha-search-target");
