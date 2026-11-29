@@ -34,12 +34,22 @@ const fallbackPlaces:Place[] = [
  {id:"bagram",name:"Bagram Air Base",country:"Afghanistan",kind:"External reference / not an Indian facility",status:"Not an Indian base",detail:"Shown only as an excluded external reference. It is not listed as an Indian overseas base.",source:"https://factcheck.afp.com/doc.afp.com.39VY2ZP",sourceLabel:"AFP Fact Check",lat:34.94,lng:69.26,group:"partner"}
 ];
 const layers=["All locations","Indian commands","Indian infrastructure","Partner access, ports & exclusions"];
+
+type RegionCommand={service:string;command:string;headquarters:string;note:string;source:string};
+const regionCommands:Record<string,RegionCommand[]>={
+"Gujarat":[{service:"AIR FORCE",command:"South Western Air Command",headquarters:"Gandhinagar",note:"Regional IAF command headquarters located in Gujarat.",source:"https://www.cavalier.in/defence-gk/indian-air-force/commands/operational"},{service:"NAVY",command:"Western Naval Command",headquarters:"Mumbai",note:"The Navy lists Gujarat formations under its western organisation.",source:"https://innavy.appentus.com/content/organisation-western-naval-command-mumbai"},{service:"ARMY",command:"Southern Command",headquarters:"Pune",note:"Public command-structure reference; no unit-level deployment is implied.",source:"https://testbook.com/defence/commands-in-indian-army"}],
+"Rajasthan":[{service:"AIR FORCE",command:"South Western Air Command",headquarters:"Gandhinagar",note:"Broad regional reference; operational boundaries are not state borders.",source:"https://www.cavalier.in/defence-gk/indian-air-force/commands/operational"},{service:"ARMY",command:"South Western Command",headquarters:"Jaipur",note:"Public command headquarters reference.",source:"https://testbook.com/defence/commands-in-indian-army"}],
+"Maharashtra":[{service:"NAVY",command:"Western Naval Command",headquarters:"Mumbai",note:"Western Naval Command headquarters.",source:"https://www.joinindiannavy.gov.in/"},{service:"ARMY",command:"Southern Command",headquarters:"Pune",note:"Southern Command headquarters.",source:"https://testbook.com/defence/commands-in-indian-army"}],
+"Uttar Pradesh":[{service:"ARMY",command:"Central Command",headquarters:"Lucknow",note:"Central Command headquarters.",source:"https://indianarmy.nic.in/"}],
+"Andaman and Nicobar Islands":[{service:"JOINT",command:"Andaman & Nicobar Command",headquarters:"Port Blair",note:"India’s only geographically organised tri-service command.",source:"https://www.indiannavy.nic.in/"}]
+};
+const normaliseRegion=(value:string)=>value.replace(/\\s+/g," ").trim();
 const markerIcon=(L:any,group:string,active:boolean)=>L.divIcon({className:"raksha-map-marker-wrap",html:`<span class="raksha-map-marker ${group} ${active?"active":""}"></span>`,iconSize:[24,24],iconAnchor:[12,12]});
 export default function TheatreAtlas(){
  const [places,setPlaces]=useState<Place[]>(fallbackPlaces);
  const [layer,setLayer]=useState(layers[0]);const [query,setQuery]=useState("");const [selected,setSelected]=useState("anc");const [mapError,setMapError]=useState("");const [mapReady,setMapReady]=useState(false);
  const [registerAsOf,setRegisterAsOf]=useState<string|null>(null);
- const [registerPolicy,setRegisterPolicy]=useState("");
+ const [registerPolicy,setRegisterPolicy]=useState("");\n const [selectedRegion,setSelectedRegion]=useState("Gujarat");
  useEffect(()=>{
   const savedQuery=sessionStorage.getItem("raksha-search-query");
   const target=sessionStorage.getItem("raksha-search-target");
@@ -62,7 +72,7 @@ export default function TheatreAtlas(){
   }).catch(()=>{if(active)setMapError("Using bundled fallback records because the location register could not be loaded");});
   return()=>{active=false;};
  },[]);
- const mapNode=useRef<HTMLDivElement|null>(null);const mapRef=useRef<LeafletMap|null>(null);const markerRefs=useRef<Record<string,any>>({});
+ const mapNode=useRef<HTMLDivElement|null>(null);const mapRef=useRef<LeafletMap|null>(null);const markerRefs=useRef<Record<string,any>>({});const regionLayerRef=useRef<any>(null);
  const visible=useMemo(()=>places.filter(p=>(layer==="All locations"||(layer==="Indian commands"&&p.id==="anc")||(layer==="Indian infrastructure"&&p.group==="india"&&p.id!=="anc")||(layer==="Partner access, ports & exclusions"&&p.group==="partner"))&&[p.name,p.country,p.kind,p.status].join(" ").toLowerCase().includes(query.toLowerCase())),[layer,query]);
  const active=places.find(p=>p.id===selected);
  useEffect(()=>{
@@ -73,8 +83,9 @@ export default function TheatreAtlas(){
    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',crossOrigin:true}).addTo(mapInstance);
    mapRef.current=mapInstance;setMapReady(true);
    requestAnimationFrame(()=>mapInstance.invalidateSize());
+   fetch("https://raw.githubusercontent.com/geohacker/india/master/state/india_state.geojson").then(response=>{if(!response.ok)throw new Error("State boundaries unavailable");return response.json();}).then(data=>{if(disposed||!mapRef.current)return;const regionLayer=L.geoJSON(data,{style:()=>({color:"#8fb7f5",weight:1.15,opacity:.78,fillColor:"#2456a8",fillOpacity:.07}),onEachFeature:(feature:any,layer:any)=>{const props=feature.properties||{};const name=normaliseRegion(String(props.NAME_1||props.st_nm||props.ST_NM||props.name||props.NAME||""));if(!name)return;layer.bindTooltip(name,{sticky:true,direction:"top"});layer.on("mouseover",()=>layer.setStyle({weight:2.4,color:"#f1bd68",fillColor:"#3c79dc",fillOpacity:.25}));layer.on("mouseout",()=>regionLayer.resetStyle(layer));layer.on("click",()=>{setSelectedRegion(name);mapRef.current?.fitBounds(layer.getBounds(),{padding:[36,36],maxZoom:6});});}}).addTo(mapRef.current);regionLayerRef.current=regionLayer;}).catch(()=>{});
   }).catch(e=>{if(!disposed)setMapError(e instanceof Error?e.message:"Unable to load map");});
-  return()=>{disposed=true;if(mapRef.current){mapRef.current.remove();mapRef.current=null;}markerRefs.current={};setMapReady(false);};
+  return()=>{disposed=true;if(mapRef.current){mapRef.current.remove();mapRef.current=null;}markerRefs.current={};regionLayerRef.current=null;setMapReady(false);};
  },[]);
  useEffect(()=>{
   const map=mapRef.current;if(!map||!window.L)return;
@@ -96,14 +107,14 @@ export default function TheatreAtlas(){
   </div>
   <div className="theatre-atlas-grid">
    <div className="theatre-map-card">
-    <div className="theatre-map-legend"><span><i className="india-dot"/> India / command</span><span><i className="partner-dot"/> Partner / access</span><span className="map-live-indicator">LIVE BASEMAP</span></div>
+    <div className="theatre-map-legend"><span><i className="india-dot"/> Indian public command / location</span><span><i className="partner-dot"/> Partner / access</span><span className="map-live-indicator">SELECT A STATE</span></div>
     <div className="theatre-live-map" ref={mapNode} aria-label="Interactive map of India and the Indian Ocean region"/>
     {mapError&&<div className="theatre-map-error"><Info size={14}/>{mapError}. Check your internet connection and refresh this page.</div>}
     <div className="theatre-map-controls"><button onClick={()=>mapRef.current?.setView([5,76],4,{animate:true})}><LocateFixed size={14}/> Reset view</button><button onClick={()=>mapRef.current?.zoomIn()} aria-label="Zoom in">+</button><button onClick={()=>mapRef.current?.zoomOut()} aria-label="Zoom out">−</button></div>
-    <p className="theatre-map-disclaimer"><Info size={13}/> Live street/terrain basemap from OpenStreetMap. Markers use public city/region locations and are not navigational or installation-level coordinates.</p>
+    <p className="theatre-map-disclaimer"><Info size={13}/> Select a state to view publicly documented service-command headquarters associated with that region. State outlines are illustrative; operational command boundaries do not necessarily follow state borders. For India’s external boundary, follow the Survey of India official boundary map. Markers are approximate public city/region locations.</p>
    </div>
    <aside className="theatre-place-panel">
-    <div className="theatre-place-list">{visible.map(p=><button key={p.id} className={selected===p.id?"selected":""} onClick={()=>focus(p)}><span className={p.group==="india"?"place-symbol india":"place-symbol partner"}>{p.group==="india"?<Shield size={14}/>:<Anchor size={14}/>}</span><span><strong>{p.name}</strong><small>{p.country} · {p.kind}</small></span></button>)}</div>
+    <div className="theatre-region-profile"><span className="section-kicker">REGIONAL COMMAND REFERENCE</span><h3>{selectedRegion}</h3><p>Publicly documented command headquarters associated with this state/region. This is a reference association, not a live deployment or exact operational-area map.</p>{(regionCommands[selectedRegion]||[]).length?regionCommands[selectedRegion].map((item,index)=><article className="theatre-region-command" key={item.service+index}><small>{item.service}</small><strong>{item.command}</strong><span>HQ · {item.headquarters}</span><p>{item.note}</p><a href={item.source} target="_blank" rel="noreferrer">Reference source <ArrowUpRight size={12}/></a></article>):<p className="theatre-region-empty">No state-specific command mapping is published in this reference yet. Select another state or use the established command markers.</p>}</div><div className="theatre-place-list">{visible.map(p=><button key={p.id} className={selected===p.id?"selected":""} onClick={()=>focus(p)}><span className={p.group==="india"?"place-symbol india":"place-symbol partner"}>{p.group==="india"?<Shield size={14}/>:<Anchor size={14}/>}</span><span><strong>{p.name}</strong><small>{p.country} · {p.kind}</small></span></button>)}</div>
     {active&&<div className="theatre-place-detail"><button className="theatre-detail-close" onClick={()=>setSelected("")} aria-label="Close detail"><X size={14}/></button><span className="section-kicker">LOCATION PROFILE</span><h3>{active.name}</h3><p className="place-status">{active.status}</p><p>{active.detail}</p><p className="place-status">Evidence: {(active.evidenceStatus||"source-linked").replace(/_/g," ")} · {active.coordinatePrecision?.replace(/_/g," ")||"approximate public marker"}{active.lastReviewed?` · reviewed ${active.lastReviewed}`:""}</p><a href={active.source} target="_blank" rel="noreferrer">Source: {active.sourceLabel} <ArrowUpRight size={13}/></a></div>}
    </aside>
   </div>
