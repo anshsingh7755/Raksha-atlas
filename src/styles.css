@@ -4476,3 +4476,36 @@ body{margin:0}
     background-attachment:scroll!important;
   }
 }
+
+
+/* DEFAULT GLOBAL RAKSHA BACKDROP — keep the aircraft artwork behind every route */
+html[data-theme="light"] body,
+html[data-theme="light"] #root{
+  min-height:100%;
+  background:#eef2fa!important;
+}
+html[data-theme="light"] .app-shell{
+  min-height:100vh;
+  background-color:#eef2fa!important;
+  background-image:
+    linear-gradient(115deg,rgba(241,245,253,.84),rgba(241,245,253,.76)),
+    url("/images/raksha-aerospace-bg.webp")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  background-blend-mode:normal;
+}
+html[data-theme="light"] .app-shell main{
+  background:transparent!important;
+}
+@media(max-width:800px){
+  html[data-theme="light"] .app-shell{
+    background-image:
+      linear-gradient(115deg,rgba(241,245,253,.88),rgba(241,245,253,.82)),
+      url("/images/raksha-aerospace-bg.webp")!important;
+    background-position:center top!important;
+    background-size:auto 100vh!important;
+    background-attachment:scroll!important;
+  }
+}
