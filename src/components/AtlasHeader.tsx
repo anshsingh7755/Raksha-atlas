@@ -39,7 +39,6 @@ type AtlasHeaderProps = {
   activeView: View;
   navigationItems: Array<[View, string]>;
   navigate: (view: View) => void;
-  theme: string;
   menuOpen: boolean;
   setMenuOpen: Dispatch<SetStateAction<boolean>>;
   globalSearchOpen: boolean;
@@ -59,7 +58,6 @@ export default function AtlasHeader({
   activeView,
   navigationItems,
   navigate,
-  theme,
   menuOpen,
   setMenuOpen,
   globalSearchOpen,
