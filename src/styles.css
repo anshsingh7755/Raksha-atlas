@@ -4719,3 +4719,147 @@ footer,.footer,.site-footer{
  .overview-metrics{grid-template-columns:1fr 1fr}
  .overview-metrics>div{padding:14px}
 }
+
+
+/* FINAL APPROVED NAVY THEME — override legacy light-theme rules on every route */
+html[data-theme="light"],html[data-theme="light"] body,html[data-theme="light"] #root{
+  color-scheme:dark!important;background:#061735!important;color:#f4f7ff!important;
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 80% 12%,rgba(31,91,190,.24),transparent 48%),
+    linear-gradient(180deg,#071a3d 0%,#081b3b 48%,#06142d 100%)!important;
+}
+html[data-theme="light"] .app-shell{
+  min-height:100vh!important;color:#f4f7ff!important;
+  background:
+    radial-gradient(ellipse at 75% 8%,rgba(42,105,211,.18),transparent 42%),
+    linear-gradient(180deg,rgba(5,19,47,.97),rgba(6,22,52,.97))!important;
+}
+html[data-theme="light"] main{
+  color:#f4f7ff!important;background:transparent!important;
+}
+html[data-theme="light"] .topbar{
+  background:linear-gradient(100deg,#03132f 0%,#0b2a61 100%)!important;
+  border-bottom:1px solid rgba(144,190,255,.3)!important;
+}
+html[data-theme="light"] .command-strip{
+  background:#07152e!important;color:#d7e5ff!important;
+}
+html[data-theme="light"] .footer{
+  background:linear-gradient(100deg,#03132f,#0b2a61)!important;color:#dbe8ff!important;
+  border-top:1px solid rgba(144,190,255,.3)!important;
+}
+html[data-theme="light"] .hero.overview-hero{
+  min-height:540px!important;padding:48px 0 42px!important;
+  grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;
+}
+html[data-theme="light"] .hero.overview-hero:before{
+  inset:0 -8vw!important;
+  background:
+    linear-gradient(90deg,rgba(3,18,52,.99) 0%,rgba(5,28,78,.94) 38%,rgba(7,38,100,.50) 72%,rgba(6,25,65,.28) 100%),
+    url("/images/raksha-aerospace-bg.webp") right center/auto 100% no-repeat,
+    linear-gradient(110deg,#06183b,#123d91)!important;
+}
+html[data-theme="light"] .hero.overview-hero h1{color:#fff!important}
+html[data-theme="light"] .hero.overview-hero h1 em{
+  background:linear-gradient(90deg,#fff 0%,#65a7ff 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+html[data-theme="light"] .hero.overview-hero .eyebrow{color:#a9ccff!important}
+html[data-theme="light"] .hero.overview-hero .hero-copy>p{color:#e5efff!important}
+html[data-theme="light"] .overview-status,
+html[data-theme="light"] .overview-quote{
+  color:#f7faff!important;background:rgba(12,43,99,.78)!important;
+  border:1px solid rgba(165,201,255,.38)!important;
+}
+html[data-theme="light"] .overview-status strong,
+html[data-theme="light"] .overview-quote span{color:#fff!important}
+html[data-theme="light"] .overview-status small,
+html[data-theme="light"] .overview-quote small{color:#d9e8ff!important}
+html[data-theme="light"] .overview-metrics{
+  background:linear-gradient(110deg,rgba(16,55,119,.95),rgba(31,82,157,.88))!important;
+  border:1px solid rgba(160,197,255,.36)!important;
+}
+html[data-theme="light"] .overview-metrics span{color:#c9ddff!important}
+html[data-theme="light"] .overview-metrics strong{color:#fff!important}
+html[data-theme="light"] .app-shell main :where(h1,h2,h3,h4,h5,strong,b,summary){
+  color:#f6f8ff!important;opacity:1!important;
+}
+html[data-theme="light"] .app-shell main :where(p,li,dd,dt,label,small,figcaption,.muted,.section-intro,.programme-summary,.equipment-note){
+  color:#d0def3!important;opacity:1!important;
+}
+html[data-theme="light"] .app-shell main :where(.eyebrow,.section-kicker,.row-meta,.update-top,.answer-label,.force-code,.strip-label){
+  color:#9fc5ff!important;opacity:1!important;font-weight:700!important;
+}
+html[data-theme="light"] :where(
+ .signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,
+ .document-card,.insight-card,.timeline-card,.programme-card,.inventory-card,
+ .force-card,.feature-card,.force-detail-panel,.equipment-panel,.catalog-controls,
+ .catalog-summary div,.pipeline-grid article,.source-callout,.programme-modal,
+ .publisher-source-directory,.stat-card
+){
+  color:#f4f7ff!important;
+  background:linear-gradient(145deg,rgba(13,42,91,.97),rgba(5,22,53,.97))!important;
+  border:1px solid rgba(132,177,241,.34)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html[data-theme="light"] :where(
+ .signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,
+ .document-card,.insight-card,.timeline-card,.programme-card,.inventory-card,
+ .force-card,.feature-card,.force-detail-panel,.equipment-panel,.catalog-controls,
+ .catalog-summary div,.pipeline-grid article,.source-callout,.programme-modal,
+ .publisher-source-directory,.stat-card
+) :where(h1,h2,h3,h4,strong,b){color:#fff!important}
+html[data-theme="light"] :where(
+ .signal-card,.update-card,.article-card,.article-item,.source-card,.brief-card,
+ .document-card,.insight-card,.timeline-card,.programme-card,.inventory-card,
+ .force-card,.feature-card,.force-detail-panel,.equipment-panel,.catalog-controls,
+ .catalog-summary div,.pipeline-grid article,.source-callout,.programme-modal,
+ .publisher-source-directory,.stat-card
+) :where(p,small,li,.muted,.summary,.excerpt){color:#d1e0f7!important;opacity:1!important}
+html[data-theme="light"] .app-shell main :where(a,.quiet-btn,.read-link,.insight-link){color:#9dc5ff!important}
+html[data-theme="light"] .app-shell main input,
+html[data-theme="light"] .app-shell main select,
+html[data-theme="light"] .app-shell main textarea{
+  color:#15294c!important;background:#f8fbff!important;border:1px solid #8eaddb!important;
+}
+html[data-theme="light"] .app-shell main input::placeholder,
+html[data-theme="light"] .app-shell main textarea::placeholder{color:#657b9d!important}
+html[data-theme="light"] .app-shell main table th{background:#153c78!important;color:#fff!important}
+html[data-theme="light"] .app-shell main table td{background:rgba(7,27,62,.72)!important;color:#e7efff!important}
+html[data-theme="light"] .defence-catalogue,
+html[data-theme="light"] .defence-catalogue .catalogue-masthead,
+html[data-theme="light"] .defence-catalogue .catalogue-statline{
+  color:#f5f8ff!important;background:transparent!important;
+}
+html[data-theme="light"] .defence-catalogue .catalogue-platform-card,
+html[data-theme="light"] .defence-catalogue .catalogue-programme-card,
+html[data-theme="light"] .defence-catalogue .platform-card-content{
+  background:linear-gradient(145deg,#102e62,#071b3c)!important;
+  border-color:rgba(142,184,245,.34)!important;color:#fff!important;
+}
+html[data-theme="light"] .defence-catalogue .platform-card-content :where(h3,strong){color:#fff!important}
+html[data-theme="light"] .defence-catalogue .platform-card-content :where(p,small,span){color:#d4e2f8!important}
+html[data-theme="light"] .defence-catalogue .catalogue-data-note{
+  background:#102c5b!important;color:#eaf2ff!important;
+}
+html[data-theme="light"] .defence-catalogue .catalogue-data-note :where(strong,p){color:#eaf2ff!important}
+@media(max-width:900px){
+ html[data-theme="light"] .hero.overview-hero{grid-template-columns:1fr!important;min-height:auto!important}
+ html[data-theme="light"] .hero.overview-hero:before{
+   background:
+    linear-gradient(90deg,rgba(3,18,52,.96),rgba(5,29,79,.72)),
+    url("/images/raksha-aerospace-bg.webp") right center/auto 100% no-repeat,
+    #071a3b!important;
+ }
+}
+@media(max-width:600px){
+ html[data-theme="light"] .hero.overview-hero:before{
+   background:
+    linear-gradient(90deg,rgba(3,18,52,.96),rgba(5,29,79,.78)),
+    url("/images/raksha-aerospace-bg.webp") right center/auto 100% no-repeat,
+    #071a3b!important;
+ }
+}
