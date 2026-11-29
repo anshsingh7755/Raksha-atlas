@@ -5615,3 +5615,26 @@ body{
 @media(prefers-reduced-motion:reduce){
   .app-shell:before{transform:none!important}
 }
+
+
+/* THEATRE ATLAS — selectable state-to-command reference */
+.theatre-region-profile{
+  margin:14px 0;padding:18px;border:1px solid rgba(137,177,238,.32);
+  border-radius:12px;background:linear-gradient(145deg,rgba(17,48,101,.92),rgba(5,20,49,.96));
+  color:#f4f7ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+}
+.theatre-region-profile h3{margin:7px 0 5px;color:#fff!important;font-size:24px}
+.theatre-region-profile>p{color:#cbdaf0!important;font-size:12px;line-height:1.55}
+.theatre-region-command{display:grid;gap:5px;margin-top:10px;padding:12px;border:1px solid rgba(145,185,245,.23);border-radius:8px;background:rgba(255,255,255,.045)}
+.theatre-region-command small{color:#f0bd6c!important;font-size:9px;font-weight:800;letter-spacing:.12em}
+.theatre-region-command strong{color:#fff!important;font-size:14px}
+.theatre-region-command span,.theatre-region-command p{color:#d3e0f5!important;font-size:11px;line-height:1.45;margin:0}
+.theatre-region-command a{display:inline-flex;align-items:center;gap:4px;color:#9fc4ff!important;font-size:11px}
+.theatre-region-empty{padding:10px;border-radius:8px;background:rgba(255,255,255,.04)}
+.theatre-live-map{background:#0a1d3d!important}
+.theatre-map-card,.theatre-place-panel{background:linear-gradient(145deg,#102b5c,#071832)!important;border:1px solid rgba(145,185,245,.3)!important}
+.theatre-map-disclaimer{color:#c6d7ef!important}
+.leaflet-tooltip{background:#071832!important;color:#f4f7ff!important;border:1px solid rgba(145,185,245,.5)!important;box-shadow:0 4px 18px rgba(0,0,0,.35)!important}
+.leaflet-tooltip:before{border-top-color:#071832!important}
+.leaflet-control-zoom a{background:#102b5c!important;color:#fff!important;border-color:rgba(145,185,245,.35)!important}
+@media(max-width:900px){.theatre-region-profile{margin:12px 0}}
