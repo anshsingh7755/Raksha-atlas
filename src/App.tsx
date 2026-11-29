@@ -43,8 +43,6 @@ import Documents from "./features/documents/Documents";
 import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
 import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
-import AircraftShowcase from "./features/aircraft/AircraftShowcase";
-import DefenceVisualWall from "./features/visuals/DefenceVisualWall";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -1633,25 +1631,71 @@ function App({
           </div>
         </div>
       </section>
-      <AircraftShowcase />
-      <DefenceVisualWall />
-      <section className="overview-metrics">
+      <section className="overview-metrics" aria-label="India defence at a glance">
         <div>
-          <span>PROGRAMMES TRACKED</span>
-          <strong>{ledgerCounts.programmes}</strong>
+          <span>ACTIVE MILITARY AIRCRAFT</span>
+          <strong>2,183</strong>
+          <small>All services · includes tankers</small>
         </div>
         <div>
-          <span>SOURCES REGISTERED</span>
-          <strong>{ledgerCounts.sources}</strong>
+          <span>NAVAL ASSETS</span>
+          <strong>343</strong>
+          <small>Ships, submarines & patrol craft</small>
         </div>
         <div>
-          <span>NEWS DISCOVERY</span>
-          <strong>HOURLY</strong>
+          <span>GLOBAL MILITARY RANK</span>
+          <strong>#04</strong>
+          <small>Global Firepower 2026 · 145 nations</small>
         </div>
-        <div>
-          <span>REFERENCE SYNC</span>
-          <strong>04:00 IST</strong>
-        </div>
+      </section>
+      <section className="overview-dashboard-grid">
+        <section className="overview-equipment-panel">
+          <div className="overview-panel-heading">
+            <div>
+              <span className="section-kicker"><i /> DEFENCE INVENTORY</span>
+              <h2>Explore the equipment register</h2>
+              <p>Aircraft, naval platforms, armoured vehicles and missile systems with detailed specifications, status and source information.</p>
+            </div>
+            <button className="quiet-btn" onClick={() => navigate("inventory")}>Full register <ChevronRight size={15}/></button>
+          </div>
+          <div className="overview-equipment-grid">
+            <button className="overview-equipment-card aircraft" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Aircraft</strong><small>Combat · transport · helicopters</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+            <button className="overview-equipment-card naval" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Naval platforms</strong><small>Carriers · submarines · warships</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+            <button className="overview-equipment-card armour" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Armoured vehicles</strong><small>Tanks · IFVs · artillery</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+            <button className="overview-equipment-card missiles" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Missile systems</strong><small>Strategic · air defence · cruise</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+          </div>
+        </section>
+        <aside className="overview-leads-panel">
+          <div className="overview-leads-heading">
+            <span className="section-kicker">LATEST PUBLIC LEADS</span>
+            <button className="quiet-btn" onClick={() => navigate("signals")}>View all leads <ChevronRight size={14}/></button>
+          </div>
+          {articles.filter((article) => article.reviewState !== "rejected").slice(0,3).map((article) => (
+            <button className="overview-lead-item" key={article.id} onClick={() => navigate("signals")}>
+              <span className={"verification-chip " + article.verificationStatus}>{article.verificationStatus.replace(/_/g," ")}</span>
+              <small>{article.reviewState.replace(/_/g," ")}</small>
+              <strong>{article.title}</strong>
+              <span className="overview-lead-open">Open lead <ArrowUpRight size={12}/></span>
+            </button>
+          ))}
+          {articles.length === 0 && <p className="overview-leads-empty">No public leads have been collected yet.</p>}
+        </aside>
       </section>
       <section className="content-section">
         <SectionTitle
@@ -1727,7 +1771,6 @@ function App({
           </button>
         ))}
       </div>
-      <SignalCard onOpen={() => navigate("signals")} />
     </>
   );
   const Forces = () => {
