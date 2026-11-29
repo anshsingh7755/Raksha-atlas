@@ -1247,10 +1247,7 @@ function App({
   const [composerError, setComposerError] = useState("");
   const [composerSaving, setComposerSaving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    const saved = localStorage.getItem("raksha-theme");
-    return saved === "light" ? "light" : "dark";
-  });
+  const theme: "dark" = "dark";
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState("");
   const [globalSearchResults, setGlobalSearchResults] = useState<Array<{section:string;view:View;id:string;title:string;summary:string}>>([]);
@@ -1289,9 +1286,10 @@ function App({
       });
   }, []);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("raksha-theme", theme);
-  }, [theme]);
+    document.documentElement.dataset.theme = "dark";
+    document.documentElement.style.colorScheme = "dark";
+    localStorage.setItem("raksha-theme", "dark");
+  }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -1524,7 +1522,6 @@ function App({
       navigationItems={navigationItems}
       navigate={navigate}
       theme={theme}
-      setTheme={setTheme}
       menuOpen={menuOpen}
       setMenuOpen={setMenuOpen}
       globalSearchOpen={globalSearchOpen}
