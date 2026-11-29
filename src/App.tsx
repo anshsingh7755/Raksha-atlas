@@ -1591,31 +1591,6 @@ function App({
             </button>
           </div>
         </div>
-        <div className="overview-side">
-          <div className="overview-status">
-            <span
-              className={apiState === "online" ? "status-pip" : "status-pip offline"}
-            />{" "}
-            API{" "}
-            <strong>
-              {apiState === "online" ? "CONNECTED" : apiState.toUpperCase()}
-            </strong>
-            <small>
-              {lastRefresh
-                ? `Last refresh ${new Date(lastRefresh).toLocaleString("en-IN")}`
-                : "No refresh recorded yet"}
-            </small>
-          </div>
-          <div className="overview-quote">
-            <Shield size={22} />
-            <span>
-              PUBLIC SOURCES
-              <br />
-              TRACEABLE CLAIMS
-            </span>
-            <small>Official releases and attributed reporting stay distinct.</small>
-          </div>
-        </div>
       </section>
       <section className="overview-metrics" aria-label="India defence at a glance">
         <div>
@@ -1640,29 +1615,29 @@ function App({
             <div>
               <span className="section-kicker"><i /> DEFENCE INVENTORY</span>
               <h2>Explore the equipment register</h2>
-              <p>Aircraft, naval platforms, armoured vehicles and missile systems with detailed specifications, status and source information.</p>
+              <p>Explore the Indian Air Force fleet, Navy warships, Army land systems and missile capabilities. Open any category to inspect platform details, service status and cited sources.</p>
             </div>
             <button className="quiet-btn" onClick={() => navigate("inventory")}>Full register <ChevronRight size={15}/></button>
           </div>
           <div className="overview-equipment-grid">
             <button className="overview-equipment-card aircraft" onClick={() => navigate("inventory")}>
               <span className="overview-equipment-image" />
-              <span className="overview-equipment-caption"><strong>Aircraft</strong><small>Combat · transport · helicopters</small></span>
+              <span className="overview-equipment-caption"><strong>Aircraft</strong><small>Air Force · fighters · transport · helicopters</small></span>
               <ArrowUpRight size={17}/>
             </button>
             <button className="overview-equipment-card naval" onClick={() => navigate("inventory")}>
               <span className="overview-equipment-image" />
-              <span className="overview-equipment-caption"><strong>Naval platforms</strong><small>Carriers · submarines · warships</small></span>
+              <span className="overview-equipment-caption"><strong>Naval platforms</strong><small>Navy · carriers · destroyers · submarines</small></span>
               <ArrowUpRight size={17}/>
             </button>
             <button className="overview-equipment-card armour" onClick={() => navigate("inventory")}>
               <span className="overview-equipment-image" />
-              <span className="overview-equipment-caption"><strong>Armoured vehicles</strong><small>Tanks · IFVs · artillery</small></span>
+              <span className="overview-equipment-caption"><strong>Armoured vehicles</strong><small>Army · tanks · infantry · artillery</small></span>
               <ArrowUpRight size={17}/>
             </button>
             <button className="overview-equipment-card missiles" onClick={() => navigate("inventory")}>
               <span className="overview-equipment-image" />
-              <span className="overview-equipment-caption"><strong>Missile systems</strong><small>Strategic · air defence · cruise</small></span>
+              <span className="overview-equipment-caption"><strong>Missile systems</strong><small>Strategic · cruise · air defence</small></span>
               <ArrowUpRight size={17}/>
             </button>
           </div>
