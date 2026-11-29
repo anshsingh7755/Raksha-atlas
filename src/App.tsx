@@ -1585,6 +1585,7 @@ function App({
         <div className="hero-copy">
           <div className="eyebrow">
             <span className="live-dot" /> INDIAN DEFENCE FORCES / OPEN-SOURCE ATLAS
+            <span className="overview-rank">GLOBAL FIREPOWER · #04 / 145</span>
           </div>
           <h1>
             A clear view of
@@ -1633,19 +1634,19 @@ function App({
       </section>
       <section className="overview-metrics" aria-label="India defence at a glance">
         <div>
-          <span>ACTIVE MILITARY AIRCRAFT</span>
+          <span>MILITARY AIRCRAFT</span>
           <strong>2,183</strong>
-          <small>All services · includes tankers</small>
+          <small>All services · includes tankers · FlightGlobal 2026</small>
         </div>
         <div>
-          <span>NAVAL ASSETS</span>
-          <strong>343</strong>
-          <small>Ships, submarines & patrol craft</small>
+          <span>NAVY FORCE LEVEL</span>
+          <strong>140</strong>
+          <small>Ships & submarines · Govt. data, Sep 2025</small>
         </div>
         <div>
-          <span>GLOBAL MILITARY RANK</span>
-          <strong>#04</strong>
-          <small>Global Firepower 2026 · 145 nations</small>
+          <span>ARMY PERSONNEL IN POSITION</span>
+          <strong>1.14M</strong>
+          <small>Held strength · Oct 2024 parliamentary data</small>
         </div>
       </section>
       <section className="overview-dashboard-grid">
