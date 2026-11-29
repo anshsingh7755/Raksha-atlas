@@ -1247,7 +1247,6 @@ function App({
   const [composerError, setComposerError] = useState("");
   const [composerSaving, setComposerSaving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const theme: "dark" = "dark";
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState("");
   const [globalSearchResults, setGlobalSearchResults] = useState<Array<{section:string;view:View;id:string;title:string;summary:string}>>([]);
@@ -1521,7 +1520,6 @@ function App({
       activeView={activeView}
       navigationItems={navigationItems}
       navigate={navigate}
-      theme={theme}
       menuOpen={menuOpen}
       setMenuOpen={setMenuOpen}
       globalSearchOpen={globalSearchOpen}
