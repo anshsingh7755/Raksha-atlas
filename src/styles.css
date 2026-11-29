@@ -5638,3 +5638,37 @@ body{
 .leaflet-tooltip:before{border-top-color:#071832!important}
 .leaflet-control-zoom a{background:#102b5c!important;color:#fff!important;border-color:rgba(145,185,245,.35)!important}
 @media(max-width:900px){.theatre-region-profile{margin:12px 0}}
+
+
+/* India-first Theatre Atlas cartography and command directory */
+.theatre-live-map{background:#e8eef6!important;min-height:620px!important;border-radius:0 0 12px 12px;overflow:hidden}
+.theatre-map-card{overflow:hidden}
+.theatre-map-legend{background:linear-gradient(90deg,#102653,#183b75)!important;color:#eaf2ff!important}
+.theatre-map-legend span{color:#eaf2ff!important}
+.theatre-map-disclaimer{color:#cbdaf0!important;line-height:1.65}
+.theatre-map-disclaimer a{color:#f3c36f!important;text-decoration:underline;text-underline-offset:3px}
+.raksha-map-marker{display:block;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#d8a84f;box-shadow:0 0 0 4px rgba(216,168,79,.24),0 2px 10px rgba(0,0,0,.45)}
+.raksha-map-marker.partner{background:#65b8b0;box-shadow:0 0 0 4px rgba(101,184,176,.2),0 2px 10px rgba(0,0,0,.4)}
+.raksha-map-marker.active{width:17px;height:17px;margin:-2px;border-color:#fff;background:#f0b957;box-shadow:0 0 0 6px rgba(240,185,87,.28),0 0 20px rgba(240,185,87,.8)}
+.leaflet-tooltip{font:600 12px "DM Sans",sans-serif!important;background:#0b1d3c!important;color:#f5f8ff!important;border:1px solid rgba(239,190,105,.55)!important;border-radius:6px!important;padding:6px 9px!important}
+.leaflet-tooltip:before{border-top-color:#0b1d3c!important}
+.leaflet-control-zoom a{background:#102653!important;color:#f5f8ff!important;border-color:rgba(145,185,245,.35)!important}
+.theatre-map-controls button{background:#102653!important;color:#f4f7ff!important;border:1px solid rgba(145,185,245,.35)!important}
+.command-structure-directory{margin:56px 0 34px;padding:30px;border:1px solid rgba(135,171,226,.22);border-radius:16px;background:linear-gradient(145deg,rgba(13,34,73,.97),rgba(5,17,42,.98));box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.command-structure-directory .section-heading{margin:0 0 24px}
+.command-structure-directory .section-heading h2{color:#f5f7fc!important}
+.command-structure-directory .section-heading h2 em{color:#8eb9fa!important;font-style:normal}
+.command-structure-directory .section-heading p{color:#c6d5ec!important;max-width:760px}
+.command-structure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.command-structure-card{padding:20px;border:1px solid rgba(142,180,238,.26);border-radius:12px;background:linear-gradient(145deg,rgba(28,57,105,.78),rgba(8,26,58,.88));color:#f3f6fc;min-width:0}
+.command-structure-card header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(164,194,239,.2)}
+.command-structure-card header span{font:700 11px "DM Mono",monospace;letter-spacing:.12em;color:#f3c36f}
+.command-structure-card header small{color:#b9cbea;font-size:10px;text-align:right}
+.command-structure-list{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:8px 0 14px}
+.command-structure-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(164,194,239,.12);font-size:12px}
+.command-structure-row strong{color:#f4f7ff;font-weight:600}
+.command-structure-row span{color:#b9cbea;text-align:right;white-space:nowrap}
+.command-chain{margin:14px 0 8px;padding:11px 12px;border-left:2px solid #e8b65e;background:rgba(255,255,255,.045);color:#e1ebfa;font-size:11px;line-height:1.65}
+.command-structure-detail{margin:0;color:#c1d0e6;font-size:12px;line-height:1.7}
+.command-structure-source{margin:18px 0 0;color:#9fb4d4;font-size:10px;line-height:1.6}
+@media(max-width:900px){.command-structure-grid{grid-template-columns:1fr}.command-structure-directory{padding:18px}.command-structure-list{grid-template-columns:1fr}.theatre-live-map{min-height:480px!important}}
