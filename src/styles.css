@@ -5287,3 +5287,148 @@ body{background:linear-gradient(180deg,#061735 0%,#071a3b 48%,#040e22 100%)!impo
  .overview-metrics>div:last-child{border-bottom:0!important}
  .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* RAKSHA ATLAS — reference-matched full-width home and permanent navy shell */
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] #root{
+  min-height:100%;background:#06132d!important;color:#f4f7ff!important;color-scheme:dark!important;
+}
+html[data-theme="dark"] body{
+  margin:0!important;
+  background:linear-gradient(180deg,#06132d 0%,#071a3a 56%,#040e20 100%)!important;
+}
+html[data-theme="dark"] .app-shell{
+  min-height:100vh!important;
+  background:linear-gradient(180deg,#06132d 0%,#071a3a 56%,#040e20 100%)!important;
+  background-image:none!important;
+  color:#f4f7ff!important;
+}
+html[data-theme="dark"] .topbar{
+  position:sticky!important;top:0!important;z-index:100!important;
+  min-height:64px!important;padding:0 clamp(18px,6vw,104px)!important;
+  background:linear-gradient(105deg,#06142f 0%,#102b5b 60%,#17366e 100%)!important;
+  border:0!important;border-bottom:1px solid rgba(164,197,247,.3)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.32)!important;
+}
+html[data-theme="dark"] .topbar:after{
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
+  background:linear-gradient(90deg,#e99a3d 0 33.33%,#f5f7fb 33.33% 66.66%,#16844d 66.66% 100%);
+}
+html[data-theme="dark"] .topbar .brand,
+html[data-theme="dark"] .topbar .brand strong{color:#fff!important}
+html[data-theme="dark"] .topbar .brand span{color:#f3c477!important}
+html[data-theme="dark"] .topbar .brand-mark{color:#f4c06b!important;border-color:#e9b45d!important;background:rgba(255,255,255,.06)!important}
+html[data-theme="dark"] .topbar .nav-link{color:#e3ecfb!important;opacity:1!important}
+html[data-theme="dark"] .topbar .nav-link.active,
+html[data-theme="dark"] .topbar .nav-link:hover{color:#fff!important;border-bottom-color:#f0aa4b!important}
+html[data-theme="dark"] .topbar .global-search-trigger,
+html[data-theme="dark"] .topbar .icon-btn,
+html[data-theme="dark"] .topbar .menu-btn{color:#f4f7ff!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(176,204,248,.3)!important}
+html[data-theme="dark"] .command-strip{
+  min-height:29px!important;padding:5px clamp(18px,6vw,104px)!important;
+  background:#061126!important;color:#dbe8ff!important;border-bottom:1px solid rgba(145,185,245,.22)!important;
+}
+html[data-theme="dark"] main#main-content{
+  width:100%!important;max-width:none!important;
+  margin:0!important;padding:0 12px 76px!important;
+  box-sizing:border-box!important;background:transparent!important;
+}
+html[data-theme="dark"] .hero.overview-hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-items:center!important;min-height:clamp(440px,48vw,610px)!important;
+  margin:0!important;padding:52px clamp(24px,7.2vw,124px) 44px!important;
+}
+html[data-theme="dark"] .hero.overview-hero:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  inset:0!important;border:0!important;
+  background:
+    linear-gradient(90deg,rgba(3,17,48,.98) 0%,rgba(4,24,65,.94) 31%,rgba(5,31,82,.68) 52%,rgba(5,25,67,.12) 100%),
+    url("/images/raksha-hero.webp") center 48%/cover no-repeat,
+    linear-gradient(110deg,#06183b,#174da9 62%,#071a42)!important;
+}
+html[data-theme="dark"] .hero.overview-hero .hero-copy{max-width:660px!important;width:100%!important}
+html[data-theme="dark"] .hero.overview-hero .eyebrow{color:#c0d7ff!important}
+html[data-theme="dark"] .hero.overview-hero h1{
+  max-width:680px!important;color:#fff!important;
+  font-size:clamp(48px,6.4vw,88px)!important;line-height:.96!important;
+  letter-spacing:-.045em!important;text-shadow:0 4px 26px rgba(0,0,0,.42)!important;
+}
+html[data-theme="dark"] .hero.overview-hero h1 em{
+  background:linear-gradient(90deg,#fff 0%,#8bb9ff 92%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+html[data-theme="dark"] .hero.overview-hero .hero-copy>p{
+  max-width:540px!important;color:#edf4ff!important;font-size:16px!important;line-height:1.65!important;
+}
+html[data-theme="dark"] .hero.overview-hero .primary-btn{
+  color:#fff!important;background:linear-gradient(135deg,#3e78ee,#244fbe)!important;
+  border:1px solid rgba(180,207,255,.5)!important;border-radius:999px!important;
+  box-shadow:0 8px 24px rgba(24,78,203,.32)!important;
+}
+html[data-theme="dark"] .hero.overview-hero .text-btn{color:#fff!important}
+html[data-theme="dark"] .overview-side{display:none!important}
+html[data-theme="dark"] .overview-metrics{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  margin:0 7.2vw 16px!important;
+  border:1px solid rgba(158,194,250,.42)!important;border-radius:10px!important;
+  background:linear-gradient(110deg,rgba(18,52,112,.95),rgba(38,77,143,.9))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.26)!important;
+}
+html[data-theme="dark"] .overview-metrics>div{padding:17px 22px!important;border-right:1px solid rgba(211,228,255,.22)!important}
+html[data-theme="dark"] .overview-metrics>div:last-child{border-right:0!important}
+html[data-theme="dark"] .overview-metrics span{color:#cbdcff!important;font-weight:800!important}
+html[data-theme="dark"] .overview-metrics strong{color:#fff!important;font-size:clamp(24px,2.5vw,34px)!important}
+html[data-theme="dark"] .overview-metrics small{color:#dce8fb!important}
+html[data-theme="dark"] .overview-dashboard-grid{
+  display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(300px,.9fr)!important;
+  gap:14px!important;margin:0 7.2vw 36px!important;
+}
+html[data-theme="dark"] .overview-equipment-panel,
+html[data-theme="dark"] .overview-leads-panel{
+  min-width:0!important;padding:18px!important;
+  background:linear-gradient(145deg,rgba(13,42,91,.96),rgba(5,20,49,.98))!important;
+  border:1px solid rgba(143,184,246,.42)!important;border-radius:10px!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.25)!important;
+}
+html[data-theme="dark"] .overview-panel-heading h2{color:#fff!important;font-size:21px!important}
+html[data-theme="dark"] .overview-panel-heading p{color:#d7e4f8!important}
+html[data-theme="dark"] .overview-equipment-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+html[data-theme="dark"] .overview-equipment-card{
+  min-width:0!important;min-height:150px!important;overflow:hidden!important;
+  border:1px solid rgba(164,197,247,.46)!important;border-radius:8px!important;
+  background:rgba(255,255,255,.05)!important;
+}
+html[data-theme="dark"] .overview-equipment-caption strong{color:#fff!important;font-size:14px!important}
+html[data-theme="dark"] .overview-equipment-caption small{color:#dce8fa!important}
+html[data-theme="dark"] .overview-lead-item{
+  background:linear-gradient(145deg,#f7faff,#e7effb)!important;
+  border:1px solid #c7d8f1!important;border-radius:7px!important;
+}
+html[data-theme="dark"] .overview-lead-item>strong{color:#122b52!important}
+html[data-theme="dark"] .overview-lead-item>small{color:#5c7294!important}
+html[data-theme="dark"] .overview-lead-open{color:#28549a!important}
+html[data-theme="dark"] main :where(h1,h2,h3,h4,h5,h6,strong,b,summary,th){color:#f7f9ff!important;opacity:1!important}
+html[data-theme="dark"] main :where(p,li,dd,dt,label,small,figcaption,.muted,.section-intro,.row-meta,.summary,.excerpt){color:#cbdaf0!important;opacity:1!important}
+html[data-theme="dark"] main :where(input,select,textarea){color:#f4f7ff!important;background:#081d43!important;border:1px solid rgba(142,184,245,.48)!important}
+html[data-theme="dark"] main :where(input,textarea)::placeholder{color:#a9bddb!important}
+html[data-theme="dark"] main table th{background:#12366f!important;color:#fff!important}
+html[data-theme="dark"] main table td{background:rgba(7,26,61,.96)!important;color:#eaf1ff!important}
+html[data-theme="dark"] .footer{background:linear-gradient(105deg,#03132f,#0b2a61)!important;color:#e7efff!important;border-top:1px solid rgba(145,188,255,.3)!important}
+@media(max-width:900px){
+ html[data-theme="dark"] .hero.overview-hero{min-height:480px!important;padding:42px 28px!important}
+ html[data-theme="dark"] .hero.overview-hero:before{background:linear-gradient(90deg,rgba(3,17,48,.97),rgba(5,27,76,.78)),url("/images/raksha-hero.webp") 65% center/cover no-repeat,#071a3b!important}
+ html[data-theme="dark"] .overview-dashboard-grid{grid-template-columns:1fr!important;margin-inline:3vw!important}
+ html[data-theme="dark"] .overview-metrics{margin-inline:3vw!important}
+ html[data-theme="dark"] .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ html[data-theme="dark"] main#main-content{padding:0 8px 48px!important}
+ html[data-theme="dark"] .hero.overview-hero{min-height:450px!important;padding:34px 20px!important}
+ html[data-theme="dark"] .hero.overview-hero h1{font-size:clamp(42px,12vw,62px)!important}
+ html[data-theme="dark"] .overview-metrics{grid-template-columns:1fr!important;margin-inline:14px!important}
+ html[data-theme="dark"] .overview-metrics>div{border-right:0!important;border-bottom:1px solid rgba(211,228,255,.2)!important}
+ html[data-theme="dark"] .overview-metrics>div:last-child{border-bottom:0!important}
+ html[data-theme="dark"] .overview-dashboard-grid{margin-inline:14px!important}
+ html[data-theme="dark"] .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
