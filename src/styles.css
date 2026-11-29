@@ -4863,3 +4863,141 @@ html[data-theme="light"] .defence-catalogue .catalogue-data-note :where(strong,p
     #071a3b!important;
  }
 }
+
+
+/* OVERVIEW — editorial equipment dashboard, aligned to the approved navy reference */
+.overview-rank{
+  display:inline-flex;align-items:center;margin-left:16px;padding:5px 9px;
+  border:1px solid rgba(255,190,83,.5);border-radius:3px;
+  color:#ffd18a!important;background:rgba(255,177,49,.10);
+  font:700 9px "DM Mono";letter-spacing:.08em;vertical-align:middle;
+}
+.overview-metrics{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0 0 16px!important;padding:0!important;
+  border:1px solid rgba(162,197,255,.34)!important;border-radius:13px;
+  background:linear-gradient(105deg,rgba(19,54,112,.94),rgba(42,83,150,.83))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.22);overflow:hidden;
+}
+.overview-metrics>div{
+  min-width:0;padding:18px 24px!important;
+  border-right:1px solid rgba(208,225,255,.24)!important;
+}
+.overview-metrics>div:last-child{border-right:0!important}
+.overview-metrics span{
+  display:block;color:#c8dcff!important;font:700 10px "DM Mono";
+  letter-spacing:.09em;margin-bottom:6px;
+}
+.overview-metrics strong{
+  display:block;color:#fff!important;font:700 clamp(25px,3vw,36px) "Space Grotesk";
+  line-height:1.05;
+}
+.overview-metrics small{
+  display:block;margin-top:5px;color:#d7e5fa!important;
+  font-size:10px;line-height:1.4;
+}
+.overview-dashboard-grid{
+  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,.9fr);
+  gap:14px;margin:0 0 58px;align-items:stretch;
+}
+.overview-equipment-panel,.overview-leads-panel{
+  min-width:0;padding:22px 24px;
+  border:1px solid rgba(142,184,245,.34);border-radius:12px;
+  background:linear-gradient(145deg,rgba(14,42,91,.94),rgba(5,22,53,.95));
+  box-shadow:0 14px 36px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.overview-panel-heading{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+  margin-bottom:17px;
+}
+.overview-panel-heading .section-kicker{display:flex;align-items:center;gap:9px}
+.overview-panel-heading .section-kicker i{
+  width:8px;height:8px;display:inline-block;border-radius:50%;background:#ffb744;
+  box-shadow:0 0 12px rgba(255,183,68,.45)
+}
+.overview-panel-heading h2{
+  margin:8px 0 6px;color:#fff!important;
+  font:700 clamp(20px,2vw,25px)/1.15 "Space Grotesk";
+  letter-spacing:-.025em;
+}
+.overview-panel-heading p{
+  max-width:620px;margin:0;color:#d4e1f5!important;font-size:13px;line-height:1.55;
+}
+.overview-panel-heading .quiet-btn{white-space:nowrap;color:#dceaff!important}
+.overview-equipment-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+.overview-equipment-card{
+  position:relative;min-width:0;min-height:142px;padding:0;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;text-align:left;
+  color:#fff!important;border:1px solid rgba(159,192,244,.35);border-radius:8px;
+  background:#0a2149;cursor:pointer;isolation:isolate;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.overview-equipment-card:hover{
+  transform:translateY(-3px);border-color:#ffc15c;
+  box-shadow:0 12px 26px rgba(0,0,0,.32);
+}
+.overview-equipment-image{
+  position:absolute;z-index:-2;inset:0;
+  background-position:center;background-size:cover;
+  transition:transform .35s ease;
+}
+.overview-equipment-card:hover .overview-equipment-image{transform:scale(1.045)}
+.overview-equipment-card:after{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(180deg,rgba(3,13,31,.02) 15%,rgba(4,17,40,.28) 48%,rgba(3,15,37,.96) 100%);
+}
+.overview-equipment-card.aircraft .overview-equipment-image{
+  background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_(LA-5018)_of_Squadron_18_Flying_Bullets.jpg?width=1280");
+}
+.overview-equipment-card.naval .overview-equipment-image{
+  background-image:url("https://laststandonzombieisland.com/wp-content/uploads/2024/01/indian-navy-destroyer-ins-kolkata-steams-during-malabar-2020.u.s.-navy-photo-by-drace-wilson.jpg?h=900&w=1200");
+}
+.overview-equipment-card.armour .overview-equipment-image{
+  background-image:url("https://www.defensenews.com/resizer/v2/M2FRXJJ74NHO7JVKACO3X47F6E.jpg?auth=b0daa412a7013f3eaa59734bf7d8347ca5000ab2ca8864e9b513767440515e68&height=900&width=1200");
+}
+.overview-equipment-card.missiles .overview-equipment-image{
+  background-image:url("https://www.globalsecurity.org/military/world/india/images/pinaka-image08.jpg");
+}
+.overview-equipment-caption{display:flex;flex-direction:column;gap:4px;padding:12px 13px 14px}
+.overview-equipment-caption strong{font:700 14px "Space Grotesk";color:#fff!important}
+.overview-equipment-caption small{font-size:10px;line-height:1.35;color:#e0eaff!important}
+.overview-equipment-card>svg{
+  position:absolute;right:12px;bottom:14px;color:#fff;
+}
+.overview-leads-panel{padding:18px;display:flex;flex-direction:column;gap:9px}
+.overview-leads-heading{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;
+}
+.overview-leads-heading .quiet-btn{white-space:nowrap;color:#dceaff!important;font-size:9px}
+.overview-lead-item{
+  width:100%;min-width:0;padding:10px 11px;display:grid;grid-template-columns:1fr auto;
+  gap:6px 8px;text-align:left;border:1px solid rgba(27,57,102,.18);border-radius:7px;
+  background:linear-gradient(145deg,#f7faff,#eaf1fc);color:#14294e!important;cursor:pointer;
+}
+.overview-lead-item .verification-chip{justify-self:start;grid-column:1}
+.overview-lead-item>small{grid-column:2;grid-row:1;color:#607493!important;font-size:9px}
+.overview-lead-item>strong{
+  grid-column:1/-1;color:#162b4d!important;font-size:11px;line-height:1.35;font-weight:700;
+}
+.overview-lead-open{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:4px;
+  color:#31589a!important;font-size:9px;font-weight:700;
+}
+.overview-leads-empty{color:#d5e3f8!important;font-size:12px}
+@media(max-width:1050px){
+ .overview-dashboard-grid{grid-template-columns:1fr}
+ .overview-equipment-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .overview-metrics{grid-template-columns:1fr!important}
+ .overview-metrics>div{border-right:0!important;border-bottom:1px solid rgba(208,225,255,.2)!important}
+ .overview-metrics>div:last-child{border-bottom:0!important}
+ .overview-panel-heading{display:block}
+ .overview-panel-heading .quiet-btn{margin-top:12px}
+ .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-equipment-card{min-height:132px}
+ .overview-rank{margin:8px 0 0;display:table}
+ .overview-dashboard-grid{margin-bottom:40px}
+}
