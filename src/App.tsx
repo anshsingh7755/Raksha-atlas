@@ -1578,9 +1578,7 @@ function App({
             <em>India's forces.</em>
           </h1>
           <p>
-            Explore the services, their commands, public inventory, procurement
-            programmes and the reporting behind each record. Every claim carries a
-            source and a confidence label.
+            Explore the Indian Air Force, Navy and Army — their aircraft, warships, land systems, missile capabilities, programmes and equipment.
           </p>
           <div className="hero-actions">
             <button className="primary-btn" onClick={() => navigate("atlas")}>
@@ -1615,7 +1613,7 @@ function App({
             <div>
               <span className="section-kicker"><i /> DEFENCE INVENTORY</span>
               <h2>Explore the equipment register</h2>
-              <p>Explore the Indian Air Force fleet, Navy warships, Army land systems and missile capabilities. Open any category to inspect platform details, service status and cited sources.</p>
+              <p>Aircraft, warships, armoured vehicles and missile systems — explore India's defence inventory by service.</p>
             </div>
             <button className="quiet-btn" onClick={() => navigate("inventory")}>Full register <ChevronRight size={15}/></button>
           </div>
