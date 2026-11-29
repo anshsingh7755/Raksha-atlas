@@ -5539,3 +5539,79 @@ header.topbar .global-search-trigger,header.topbar .icon-btn{background:rgba(255
  .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .overview-equipment-panel,.overview-leads-panel{padding:15px!important}
 }
+
+
+/* GLOBAL FIXED CANVAS — one continuous Raksha background on every route */
+html,body,#root{
+  min-height:100%!important;
+  background:#06132d!important;
+  color:#f3f7ff!important;
+  color-scheme:dark!important;
+}
+html{background:#06132d!important}
+body{
+  position:relative!important;
+  min-height:100vh!important;
+  overflow-x:hidden!important;
+  background:#06132d!important;
+}
+#root{position:relative!important;isolation:isolate!important}
+.app-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  min-height:100vh!important;
+  overflow:visible!important;
+  background:transparent!important;
+  color:#f3f7ff!important;
+}
+/* This layer stays attached to the viewport while page content scrolls */
+.app-shell:before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(180deg,rgba(4,16,42,.91) 0%,rgba(5,20,49,.94) 48%,rgba(3,13,34,.97) 100%),
+    url("/images/raksha-hero.webp") center center/cover no-repeat!important;
+  transform:translateZ(0)!important;
+}
+.app-shell main,
+#main-content{
+  position:relative!important;
+  z-index:0!important;
+  background:transparent!important;
+  color:#f3f7ff!important;
+}
+/* Prevent route wrappers from painting the old pale page background */
+#main-content,
+#main-content>.page-section,
+#main-content>.content-section,
+#main-content>.overview-dashboard-grid,
+#main-content>.feature-grid,
+#main-content>.overview-metrics,
+#main-content>section,
+#main-content>article{
+  background-color:transparent!important;
+}
+#main-content .page-section,
+#main-content .content-section{
+  color:#f3f7ff!important;
+}
+#main-content .section-heading :where(h1,h2,h3),
+#main-content .page-section :where(h1,h2,h3,h4,strong){
+  color:#f7f9ff!important;
+}
+#main-content .section-heading :where(p,small),
+#main-content .page-section :where(p,li,small,label){
+  color:#cbdaf0!important;
+}
+/* Keep the home hero's stronger aircraft artwork, while the fixed canvas remains behind it */
+.hero.overview-hero:before{
+  background:
+    linear-gradient(90deg,rgba(3,15,43,.98) 0%,rgba(4,22,61,.92) 31%,rgba(5,27,75,.48) 59%,rgba(5,20,54,.08) 100%),
+    url("/images/raksha-hero.webp") center 44%/cover no-repeat!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .app-shell:before{transform:none!important}
+}
