@@ -5001,3 +5001,23 @@ html[data-theme="light"] .defence-catalogue .catalogue-data-note :where(strong,p
  .overview-rank{margin:8px 0 0;display:table}
  .overview-dashboard-grid{margin-bottom:40px}
 }
+
+
+/* Use a real, credited aircraft photograph as the overview backdrop */
+html[data-theme="light"] body{
+  background:linear-gradient(180deg,#061735,#081d43 52%,#06142d)!important;
+}
+html[data-theme="light"] .hero.overview-hero:before{
+  background:
+    linear-gradient(90deg,rgba(3,18,52,.98) 0%,rgba(5,28,78,.91) 37%,rgba(7,38,100,.40) 70%,rgba(6,25,65,.30) 100%),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_(LA-5018)_of_Squadron_18_Flying_Bullets.jpg?width=1920") right 42%/cover no-repeat,
+    linear-gradient(110deg,#06183b,#123d91)!important;
+}
+@media(max-width:900px){
+ html[data-theme="light"] .hero.overview-hero:before{
+  background:
+    linear-gradient(90deg,rgba(3,18,52,.97),rgba(5,29,79,.72)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_(LA-5018)_of_Squadron_18_Flying_Bullets.jpg?width=1400") center/cover no-repeat,
+    #071a3b!important;
+ }
+}
