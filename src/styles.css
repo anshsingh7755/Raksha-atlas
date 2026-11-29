@@ -4566,3 +4566,156 @@ html[data-theme="light"] :where(.signal-card,.update-card,.article-card,.article
   border-color:rgba(38,62,112,.2)!important;
   box-shadow:0 12px 30px rgba(20,39,78,.10)!important;
 }
+
+
+/* RAKSHA ATLAS — cinematic desktop theme pass based on approved reference */
+:root{
+  --atlas-navy:#061735;
+  --atlas-navy-2:#0a2452;
+  --atlas-blue:#1755d7;
+  --atlas-cyan:#77baff;
+  --atlas-saffron:#ffb21a;
+  --atlas-green:#138b55;
+}
+html,body,#root{min-height:100%;background:#071a3b}
+body{
+  color:#f5f8ff;
+  background:
+    linear-gradient(180deg,rgba(4,16,43,.92) 0%,rgba(6,24,62,.86) 38%,rgba(5,20,48,.96) 100%),
+    url("/images/raksha-aerospace-bg.webp") center top/cover fixed no-repeat,
+    linear-gradient(135deg,#071a3b,#123d91 55%,#071a3b);
+  background-attachment:fixed;
+}
+.app-shell{
+  background:transparent!important;
+  color:#f5f8ff;
+}
+.topbar{
+  position:sticky;top:0;z-index:100;
+  min-height:72px;height:auto;
+  background:linear-gradient(100deg,rgba(3,17,46,.98),rgba(13,42,94,.97))!important;
+  border-bottom:1px solid rgba(126,177,255,.34)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.topbar:after{
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
+  background:linear-gradient(90deg,#ff9f1c 0 33.33%,#f7f9ff 33.33% 66.66%,#138b55 66.66%);
+}
+.brand-mark{border-color:#ffbd45!important;color:#ffbd45!important}
+.brand strong,.brand span{color:#fff!important}
+.brand span{color:#ffd27a!important}
+.nav-link,.text-btn,.quiet-btn,.read-link,.insight-link{color:#e7efff!important}
+.nav-link.active,.nav-link:hover{color:#fff!important;border-bottom-color:#ffb21a!important}
+main{
+  position:relative;z-index:1;
+  max-width:1500px!important;
+  padding:0 clamp(22px,5.8vw,96px) 90px!important;
+}
+.hero.overview-hero{
+  position:relative;isolation:isolate;
+  min-height:500px;
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+  gap:4vw;
+  padding:52px 0 38px;
+}
+.hero.overview-hero:before{
+  content:"";position:absolute;z-index:-1;inset:0 -8vw;
+  background:
+    linear-gradient(90deg,rgba(4,20,58,.97) 0%,rgba(5,29,83,.88) 35%,rgba(9,46,117,.30) 72%,rgba(7,28,73,.55) 100%),
+    url("/images/raksha-aerospace-bg.webp") center 43%/cover no-repeat,
+    linear-gradient(115deg,#061a48,#1458d5 60%,#071a42);
+  border-bottom:1px solid rgba(132,181,255,.22);
+}
+.hero.overview-hero .eyebrow,.hero.overview-hero .section-kicker{
+  color:#a9caff!important;font-weight:700
+}
+.hero.overview-hero h1{
+  max-width:690px;color:#fff!important;
+  font-size:clamp(54px,6.3vw,92px)!important;
+  line-height:.94!important;letter-spacing:-.055em!important;
+  text-transform:uppercase;
+  text-shadow:0 4px 28px rgba(0,0,0,.28);
+}
+.hero.overview-hero h1 em{
+  color:#77baff!important;
+  background:linear-gradient(90deg,#fff 0%,#91c5ff 80%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero.overview-hero .hero-copy>p{
+  color:#edf4ff!important;max-width:550px;font-size:16px;line-height:1.65;
+  text-shadow:0 1px 12px rgba(0,0,0,.3)
+}
+.hero.overview-hero .primary-btn{
+  color:#081a3d!important;background:linear-gradient(135deg,#ffc247,#ff9d13)!important;
+  border:1px solid #ffd16d!important;border-radius:999px;
+  box-shadow:0 8px 24px rgba(255,166,30,.22);font-weight:800
+}
+.hero.overview-hero .text-btn{color:#fff!important}
+.overview-status,.overview-quote{
+  background:linear-gradient(135deg,rgba(37,83,157,.72),rgba(7,27,69,.68))!important;
+  border:1px solid rgba(177,207,255,.4)!important;
+  color:#f3f7ff!important;box-shadow:0 18px 45px rgba(0,0,0,.2);
+  backdrop-filter:blur(16px)
+}
+.overview-status strong,.overview-quote span{color:#fff!important}
+.overview-status small,.overview-quote small{color:#dce9ff!important}
+.overview-quote svg{color:#ffbf4d}
+.overview-metrics{
+  position:relative;margin:0 0 28px!important;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border:1px solid rgba(162,197,255,.34)!important;border-radius:14px;
+  background:linear-gradient(110deg,rgba(17,54,116,.82),rgba(46,91,160,.68))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.2);overflow:hidden
+}
+.overview-metrics>div{padding:20px 22px;border-right:1px solid rgba(208,225,255,.24)!important}
+.overview-metrics span{color:#c6dcff!important;font-size:10px!important;font-weight:700}
+.overview-metrics strong{color:#fff!important;font-size:clamp(19px,2vw,28px)!important}
+.content-section{position:relative}
+.section-heading h2,.section-heading h2 em{color:#fff!important}
+.section-heading h2 em{color:#83baff!important}
+.section-kicker,.eyebrow,.force-code,.row-meta,.update-top,.answer-label{color:#a9caff!important}
+.force-grid{gap:14px}
+.force-card,.feature-card,.force-detail-panel,.timeline-card,.inventory-card,.update-card,
+.pipeline-grid article,.equipment-panel,.source-callout,.catalog-controls,.catalog-summary div,
+.signal-card,.source-card,.article-card,.programme-card,.stat-card,.insight-card{
+  background:linear-gradient(145deg,rgba(13,39,86,.90),rgba(5,22,54,.90))!important;
+  border:1px solid rgba(142,184,245,.30)!important;
+  color:#f4f7ff!important;box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  backdrop-filter:blur(14px) saturate(125%)
+}
+.force-card h3,.feature-card strong,.signal-card h2,.signal-card h3,.article-card h2,
+.article-card h3,.inventory-card h3,.programme-card h3{color:#fff!important}
+.force-card p,.feature-card small,.signal-card p,.article-card p,.inventory-card p,
+.programme-card p,.equipment-note,.section-intro,.muted,.programme-summary{
+  color:#d5e3f8!important;opacity:1!important
+}
+.force-card:hover,.feature-card:hover,.inventory-card:hover,.programme-card:hover,
+.signal-card:hover,.source-card:hover,.article-card:hover{
+  border-color:rgba(255,184,55,.72)!important;transform:translateY(-3px);
+  box-shadow:0 20px 42px rgba(0,0,0,.32),0 0 24px rgba(51,126,255,.18)!important
+}
+.primary-btn,.glass-btn{font-weight:750}
+input,select,textarea{
+  color:#13284b!important;background:rgba(248,251,255,.98)!important;
+  border:1px solid #9bb8e6!important
+}
+input::placeholder,textarea::placeholder{color:#637794!important;opacity:1!important}
+table th{background:#15396f!important;color:#fff!important}
+table td{color:#e8f0ff!important}
+a{color:#9ecaff}
+footer,.footer,.site-footer{
+  background:linear-gradient(100deg,#04132f,#0a2859)!important;
+  color:#eaf2ff!important;border-top:1px solid rgba(141,184,245,.35)!important
+}
+@media(max-width:900px){
+ .hero.overview-hero{grid-template-columns:1fr;min-height:auto;padding:40px 0}
+ .overview-side{grid-template-columns:1fr 1fr}
+ .overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ main{padding-inline:18px!important}
+ .hero.overview-hero h1{font-size:clamp(43px,13vw,68px)!important}
+ .overview-side{grid-template-columns:1fr}
+ .overview-metrics{grid-template-columns:1fr 1fr}
+ .overview-metrics>div{padding:14px}
+}
