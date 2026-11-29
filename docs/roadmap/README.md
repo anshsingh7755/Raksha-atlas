@@ -10,7 +10,11 @@ For every phase, use the runbook as a checklist, record the exact commands and r
 
 **Purpose:** Record delivery phases, implementation status, acceptance criteria and migration decisions.
 
-> **Project stage update — 25 November 2026:** The project owner confirms that the initial website is deployed and its existing functionality is working. The current task is documentation and repository organization only; new feature development follows after that cleanup. Phase tables below preserve the technical implementation history and acceptance notes recorded during earlier work. Treat environment-dependent checks as pending until they are rerun, not as proof that the live deployment is broken.
+> **Project stage update — 29 November 2026:** The active product remains the root Vite/React + Node.js application. Phase 0 website completion and visual refinement are active. Recent committed work includes the dark-blue visual direction, overview/hero refinements, service-first equipment catalogue presentation, Theatre Atlas state/UT selection, simplified India claimed-extent reference geometry (PoK/Gilgit-Baltistan and Aksai Chin), region-name aliases, regional public command references and a command-structure directory. The latest confirmed GitHub branch HEAD at the time of this update is `2fef0993f52aed9b7f13503f6cf28681c0ff6305`; see the root [README-HANDOFF.md](../../README-HANDOFF.md) for commit references and current validation gaps.
+
+The Theatre Atlas geometry is third-party simplified reference data, not a Survey of India-certified boundary dataset. Browser screenshots have been reviewed, but the user has not yet supplied a successful post-fix full Docker build result. Map cartography, page-wide contrast/theme consistency, command-reference completeness and responsive behavior remain validation/refinement tasks. Do not describe them as production-approved.
+
+Phase 1–10 plans below preserve the migration sequence. Implemented code, passing automated tests, deployed services and approved cutover are separate states. Environment-dependent checks remain pending until rerun.
 
 ## Roadmap terms in simple language
 
