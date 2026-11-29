@@ -5289,146 +5289,151 @@ body{background:linear-gradient(180deg,#061735 0%,#071a3b 48%,#040e22 100%)!impo
 }
 
 
-/* RAKSHA ATLAS — reference-matched full-width home and permanent navy shell */
-html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] #root{
-  min-height:100%;background:#06132d!important;color:#f4f7ff!important;color-scheme:dark!important;
-}
-html[data-theme="dark"] body{
-  margin:0!important;
-  background:linear-gradient(180deg,#06132d 0%,#071a3a 56%,#040e20 100%)!important;
-}
-html[data-theme="dark"] .app-shell{
-  min-height:100vh!important;
-  background:linear-gradient(180deg,#06132d 0%,#071a3a 56%,#040e20 100%)!important;
-  background-image:none!important;
-  color:#f4f7ff!important;
-}
-html[data-theme="dark"] .topbar{
-  position:sticky!important;top:0!important;z-index:100!important;
-  min-height:64px!important;padding:0 clamp(18px,6vw,104px)!important;
-  background:linear-gradient(105deg,#06142f 0%,#102b5b 60%,#17366e 100%)!important;
-  border:0!important;border-bottom:1px solid rgba(164,197,247,.3)!important;
-  box-shadow:0 8px 28px rgba(0,0,0,.32)!important;
-}
-html[data-theme="dark"] .topbar:after{
-  content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
-  background:linear-gradient(90deg,#e99a3d 0 33.33%,#f5f7fb 33.33% 66.66%,#16844d 66.66% 100%);
-}
-html[data-theme="dark"] .topbar .brand,
-html[data-theme="dark"] .topbar .brand strong{color:#fff!important}
-html[data-theme="dark"] .topbar .brand span{color:#f3c477!important}
-html[data-theme="dark"] .topbar .brand-mark{color:#f4c06b!important;border-color:#e9b45d!important;background:rgba(255,255,255,.06)!important}
-html[data-theme="dark"] .topbar .nav-link{color:#e3ecfb!important;opacity:1!important}
-html[data-theme="dark"] .topbar .nav-link.active,
-html[data-theme="dark"] .topbar .nav-link:hover{color:#fff!important;border-bottom-color:#f0aa4b!important}
-html[data-theme="dark"] .topbar .global-search-trigger,
-html[data-theme="dark"] .topbar .icon-btn,
-html[data-theme="dark"] .topbar .menu-btn{color:#f4f7ff!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(176,204,248,.3)!important}
-html[data-theme="dark"] .command-strip{
-  min-height:29px!important;padding:5px clamp(18px,6vw,104px)!important;
-  background:#061126!important;color:#dbe8ff!important;border-bottom:1px solid rgba(145,185,245,.22)!important;
-}
-html[data-theme="dark"] main#main-content{
-  width:100%!important;max-width:none!important;
-  margin:0!important;padding:0 12px 76px!important;
-  box-sizing:border-box!important;background:transparent!important;
-}
-html[data-theme="dark"] .hero.overview-hero{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  align-items:center!important;min-height:clamp(440px,48vw,610px)!important;
-  margin:0!important;padding:52px clamp(24px,7.2vw,124px) 44px!important;
-}
-html[data-theme="dark"] .hero.overview-hero:before{
-  content:""!important;position:absolute!important;z-index:-1!important;
-  inset:0!important;border:0!important;
+
+
+/* RAKSHA ATLAS / GLOBAL DESIGN SYSTEM — consistent dark navy on every route */
+:root,html,body,#root{min-height:100%;background:#06132d!important;color:#f2f6ff!important;color-scheme:dark!important}
+html,body{margin:0!important;min-width:320px!important}
+body{background:#06132d!important}
+.app-shell{
+  min-height:100vh!important;position:relative!important;isolation:isolate!important;
+  overflow:clip!important;color:#f2f6ff!important;
   background:
-    linear-gradient(90deg,rgba(3,17,48,.98) 0%,rgba(4,24,65,.94) 31%,rgba(5,31,82,.68) 52%,rgba(5,25,67,.12) 100%),
-    url("/images/raksha-hero.webp") center 48%/cover no-repeat,
-    linear-gradient(110deg,#06183b,#174da9 62%,#071a42)!important;
+    linear-gradient(180deg,rgba(4,15,38,.94) 0%,rgba(5,18,44,.96) 52%,rgba(4,13,31,.985) 100%),
+    url("/images/raksha-hero.webp") center top/cover fixed no-repeat!important;
 }
-html[data-theme="dark"] .hero.overview-hero .hero-copy{max-width:660px!important;width:100%!important}
-html[data-theme="dark"] .hero.overview-hero .eyebrow{color:#c0d7ff!important}
-html[data-theme="dark"] .hero.overview-hero h1{
-  max-width:680px!important;color:#fff!important;
-  font-size:clamp(48px,6.4vw,88px)!important;line-height:.96!important;
-  letter-spacing:-.045em!important;text-shadow:0 4px 26px rgba(0,0,0,.42)!important;
+.app-shell main{max-width:none!important;width:100%!important;margin:0!important;padding:0 clamp(12px,3.2vw,54px) 84px!important;background:transparent!important}
+.app-shell main :where(h1,h2,h3,h4,h5,h6,strong,b,summary,th){color:#f5f8ff!important;opacity:1!important}
+.app-shell main :where(p,li,dd,dt,label,small,figcaption,.muted,.section-intro,.row-meta,.summary,.excerpt){color:#c5d5ed!important;opacity:1!important}
+.app-shell main :where(.eyebrow,.section-kicker,.section-label,.row-meta,.force-code,.strip-label){color:#9fc1f5!important;opacity:1!important}
+.app-shell main :where(a,.quiet-btn,.read-link,.insight-link){color:#a9caff}
+.app-shell main :where(input,select,textarea){color:#f3f7ff!important;background:#0a2048!important;border:1px solid rgba(145,184,241,.4)!important}
+.app-shell main :where(input,textarea)::placeholder{color:#9db2d2!important}
+.app-shell main :where(button){color:#edf4ff}
+.topbar{
+  position:sticky!important;top:0!important;z-index:100!important;height:68px!important;
+  padding:0 clamp(18px,5vw,84px)!important;
+  background:linear-gradient(105deg,rgba(4,17,42,.98),rgba(16,43,91,.97))!important;
+  border:0!important;border-bottom:1px solid rgba(151,190,247,.28)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.3)!important;backdrop-filter:blur(18px)!important;
 }
-html[data-theme="dark"] .hero.overview-hero h1 em{
-  background:linear-gradient(90deg,#fff 0%,#8bb9ff 92%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#e9a34d 0 33.33%,#f3f6fa 33.33% 66.66%,#188650 66.66% 100%)}
+.topbar .brand,.topbar .brand strong,.topbar .nav-link{color:#f3f7ff!important;opacity:1!important}
+.topbar .brand span{color:#f0bd6c!important}
+.topbar .brand-mark{color:#f2bd6b!important;border-color:#e6ad55!important;background:rgba(255,255,255,.06)!important}
+.topbar .nav-link.active,.topbar .nav-link:hover{color:#fff!important;border-bottom-color:#efad4e!important}
+.topbar .global-search-trigger,.topbar .icon-btn,.topbar .menu-btn{color:#f3f7ff!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(176,204,248,.3)!important}
+.command-strip{background:rgba(4,14,34,.98)!important;color:#dce8fb!important;border-bottom:1px solid rgba(145,185,245,.22)!important}
+.command-strip strong{color:#f0c278!important}
+.hero.overview-hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:center!important;
+  min-height:clamp(440px,48vw,610px)!important;margin:0!important;
+  padding:52px clamp(24px,7vw,120px) 44px!important;
 }
-html[data-theme="dark"] .hero.overview-hero .hero-copy>p{
-  max-width:540px!important;color:#edf4ff!important;font-size:16px!important;line-height:1.65!important;
+.hero.overview-hero:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;border:0!important;
+  background:linear-gradient(90deg,rgba(3,17,48,.97) 0%,rgba(4,24,65,.91) 32%,rgba(5,31,82,.55) 58%,rgba(5,25,67,.08) 100%),url("/images/raksha-hero.webp") center 48%/cover no-repeat!important;
 }
-html[data-theme="dark"] .hero.overview-hero .primary-btn{
-  color:#fff!important;background:linear-gradient(135deg,#3e78ee,#244fbe)!important;
-  border:1px solid rgba(180,207,255,.5)!important;border-radius:999px!important;
-  box-shadow:0 8px 24px rgba(24,78,203,.32)!important;
+.hero.overview-hero .hero-copy{max-width:660px!important;width:100%!important}
+.hero.overview-hero .eyebrow{color:#c0d7ff!important}
+.hero.overview-hero h1{max-width:680px!important;color:#fff!important;font-size:clamp(48px,6.4vw,88px)!important;line-height:.96!important;text-shadow:0 4px 26px rgba(0,0,0,.42)!important}
+.hero.overview-hero h1 em{background:linear-gradient(90deg,#fff,#8bb9ff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.hero.overview-hero .hero-copy>p{max-width:540px!important;color:#edf4ff!important;font-size:16px!important;line-height:1.65!important}
+.hero.overview-hero .primary-btn{color:#fff!important;background:linear-gradient(135deg,#3e78ee,#244fbe)!important;border:1px solid rgba(180,207,255,.5)!important;border-radius:999px!important}
+.hero.overview-hero .text-btn{color:#fff!important}
+.overview-metrics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0 clamp(14px,7vw,120px) 16px!important;border:1px solid rgba(158,194,250,.42)!important;border-radius:10px!important;background:linear-gradient(110deg,rgba(18,52,112,.96),rgba(38,77,143,.91))!important;box-shadow:0 14px 34px rgba(0,0,0,.26)!important}
+.overview-metrics>div{padding:17px 22px!important;border-right:1px solid rgba(211,228,255,.22)!important}
+.overview-metrics>div:last-child{border:0!important}
+.overview-metrics span,.overview-metrics small{color:#d4e2fa!important}
+.overview-metrics strong{color:#fff!important}
+.overview-dashboard-grid{display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(300px,.9fr)!important;gap:14px!important;margin:0 clamp(14px,7vw,120px) 38px!important}
+.overview-equipment-panel,.overview-leads-panel,.overview-metrics,.overview-equipment-card,.overview-lead-item{backdrop-filter:blur(16px)!important}
+.overview-equipment-panel,.overview-leads-panel{background:linear-gradient(145deg,rgba(13,42,91,.96),rgba(5,20,49,.98))!important;border:1px solid rgba(143,184,246,.42)!important;border-radius:10px!important}
+.overview-equipment-panel h2,.overview-equipment-panel strong{color:#fff!important}
+.overview-equipment-panel p,.overview-equipment-panel small{color:#d5e2f6!important}
+.overview-lead-item{background:linear-gradient(145deg,#f7faff,#e7effb)!important}
+.overview-lead-item>strong{color:#122b52!important}.overview-lead-item>small{color:#5c7294!important}.overview-lead-open{color:#28549a!important}
+
+/* Repair pale/white component surfaces that escaped the original dark theme */
+main#main-content :where(
+ .catalogue-masthead,.catalogue-hero-panel,.catalogue-service-card,.catalogue-filterbar,
+ .catalogue-statline,.catalogue-mode-switch,.catalogue-platform-card,.catalogue-programme-card,
+ .catalogue-results,.command-card,.atlas-command-details,.command-record-list,
+ .programme-hero,.programmes-hero,.programme-masthead,.programme-intro,.programme-card,
+ .programme-panel,.programme-summary,.pipeline-card,.pipeline-panel,
+ .force-card,.force-detail-panel,.force-insight,.feature-card,.signal-card,
+ .article-card,.article-item,.source-card,.source-item,.brief-card,.document-card,
+ .timeline-card,.timeline-item,.equipment-panel,.equipment-card,.equipment-directory,
+ .catalog-controls,.catalog-summary,.stat-card,.data-panel,.directory-card
+){
+  color:#edf4ff!important;
+  background:linear-gradient(145deg,rgba(17,45,94,.96),rgba(5,19,47,.98))!important;
+  border-color:rgba(139,180,241,.34)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055)!important;
 }
-html[data-theme="dark"] .hero.overview-hero .text-btn{color:#fff!important}
-html[data-theme="dark"] .overview-side{display:none!important}
-html[data-theme="dark"] .overview-metrics{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  margin:0 7.2vw 16px!important;
-  border:1px solid rgba(158,194,250,.42)!important;border-radius:10px!important;
-  background:linear-gradient(110deg,rgba(18,52,112,.95),rgba(38,77,143,.9))!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.26)!important;
-}
-html[data-theme="dark"] .overview-metrics>div{padding:17px 22px!important;border-right:1px solid rgba(211,228,255,.22)!important}
-html[data-theme="dark"] .overview-metrics>div:last-child{border-right:0!important}
-html[data-theme="dark"] .overview-metrics span{color:#cbdcff!important;font-weight:800!important}
-html[data-theme="dark"] .overview-metrics strong{color:#fff!important;font-size:clamp(24px,2.5vw,34px)!important}
-html[data-theme="dark"] .overview-metrics small{color:#dce8fb!important}
-html[data-theme="dark"] .overview-dashboard-grid{
-  display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(300px,.9fr)!important;
-  gap:14px!important;margin:0 7.2vw 36px!important;
-}
-html[data-theme="dark"] .overview-equipment-panel,
-html[data-theme="dark"] .overview-leads-panel{
-  min-width:0!important;padding:18px!important;
-  background:linear-gradient(145deg,rgba(13,42,91,.96),rgba(5,20,49,.98))!important;
-  border:1px solid rgba(143,184,246,.42)!important;border-radius:10px!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.25)!important;
-}
-html[data-theme="dark"] .overview-panel-heading h2{color:#fff!important;font-size:21px!important}
-html[data-theme="dark"] .overview-panel-heading p{color:#d7e4f8!important}
-html[data-theme="dark"] .overview-equipment-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
-html[data-theme="dark"] .overview-equipment-card{
-  min-width:0!important;min-height:150px!important;overflow:hidden!important;
-  border:1px solid rgba(164,197,247,.46)!important;border-radius:8px!important;
-  background:rgba(255,255,255,.05)!important;
-}
-html[data-theme="dark"] .overview-equipment-caption strong{color:#fff!important;font-size:14px!important}
-html[data-theme="dark"] .overview-equipment-caption small{color:#dce8fa!important}
-html[data-theme="dark"] .overview-lead-item{
-  background:linear-gradient(145deg,#f7faff,#e7effb)!important;
-  border:1px solid #c7d8f1!important;border-radius:7px!important;
-}
-html[data-theme="dark"] .overview-lead-item>strong{color:#122b52!important}
-html[data-theme="dark"] .overview-lead-item>small{color:#5c7294!important}
-html[data-theme="dark"] .overview-lead-open{color:#28549a!important}
-html[data-theme="dark"] main :where(h1,h2,h3,h4,h5,h6,strong,b,summary,th){color:#f7f9ff!important;opacity:1!important}
-html[data-theme="dark"] main :where(p,li,dd,dt,label,small,figcaption,.muted,.section-intro,.row-meta,.summary,.excerpt){color:#cbdaf0!important;opacity:1!important}
-html[data-theme="dark"] main :where(input,select,textarea){color:#f4f7ff!important;background:#081d43!important;border:1px solid rgba(142,184,245,.48)!important}
-html[data-theme="dark"] main :where(input,textarea)::placeholder{color:#a9bddb!important}
-html[data-theme="dark"] main table th{background:#12366f!important;color:#fff!important}
-html[data-theme="dark"] main table td{background:rgba(7,26,61,.96)!important;color:#eaf1ff!important}
-html[data-theme="dark"] .footer{background:linear-gradient(105deg,#03132f,#0b2a61)!important;color:#e7efff!important;border-top:1px solid rgba(145,188,255,.3)!important}
+main#main-content :where(
+ .catalogue-masthead,.catalogue-hero-panel,.catalogue-service-card,.catalogue-filterbar,
+ .catalogue-statline,.catalogue-platform-card,.catalogue-programme-card,.command-card,
+ .atlas-command-details,.programme-hero,.programmes-hero,.programme-masthead,
+ .programme-intro,.programme-card,.pipeline-card,.pipeline-panel,.force-card,
+ .force-detail-panel,.force-insight,.feature-card,.signal-card,.article-card,.article-item,
+ .source-card,.source-item,.brief-card,.document-card,.timeline-card,.timeline-item
+) :where(h1,h2,h3,h4,strong,b,summary){color:#f7f9ff!important}
+main#main-content :where(
+ .catalogue-masthead,.catalogue-hero-panel,.catalogue-service-card,.catalogue-filterbar,
+ .catalogue-statline,.catalogue-platform-card,.catalogue-programme-card,.command-card,
+ .atlas-command-details,.programme-hero,.programmes-hero,.programme-masthead,
+ .programme-intro,.programme-card,.pipeline-card,.pipeline-panel,.force-card,
+ .force-detail-panel,.force-insight,.feature-card,.signal-card,.article-card,.article-item,
+ .source-card,.source-item,.brief-card,.document-card,.timeline-card,.timeline-item
+) :where(p,small,li,label,span){color:#cbdaf0!important;opacity:1!important}
+.catalogue-masthead{min-height:380px!important;border-radius:14px!important;background:linear-gradient(90deg,rgba(4,17,44,.97),rgba(7,30,72,.9)),url("/images/raksha-hero.webp") center/cover no-repeat!important}
+.catalogue-masthead h1{color:#fff!important}
+.catalogue-masthead h1 em{color:#91baff!important}
+.catalogue-hero-panel{background:rgba(5,19,48,.72)!important}
+.catalogue-service-card{min-height:176px!important;border-radius:14px!important}
+.catalogue-service-card>strong{color:#fff!important}
+.catalogue-service-card>small{color:#cbdaf0!important}
+.catalogue-service-card svg{color:#a9caff!important}
+.catalogue-service-card.active,.catalogue-service-card:hover{border-color:#efb65d!important}
+.catalogue-hero-actions button.selected{background:#315fca!important;border-color:#6d9bff!important;color:#fff!important}
+.catalogue-filterbar{background:rgba(9,29,66,.94)!important;border-radius:10px!important}
+.catalogue-filterbar select,.catalogue-filterbar input{background:#0a2048!important;color:#f3f7ff!important}
+.catalogue-platform-card,.catalogue-programme-card{background:linear-gradient(160deg,#102c5d,#071a3b)!important}
+.platform-card-content h3,.catalogue-programme-card h3{color:#fff!important}
+.platform-card-content>p,.catalogue-programme-card>p{color:#c5d5ed!important}
+.command-card{border-radius:12px!important;padding:22px!important}
+.command-card h3,.command-record strong{color:#fff!important}
+.command-record{border-color:rgba(160,194,246,.22)!important}
+.command-record small,.command-record p{color:#c5d5ed!important}
+.command-record a{color:#9fc4ff!important}
+.atlas-command-details{border-radius:12px!important;padding:16px!important}
+main#main-content table{border-color:rgba(145,185,245,.25)!important}
+main#main-content table th{background:#12366f!important;color:#fff!important}
+main#main-content table td{background:rgba(7,26,61,.96)!important;color:#eaf1ff!important}
+.footer{background:linear-gradient(105deg,#03132f,#0b2a61)!important;color:#e7efff!important;border-top:1px solid rgba(145,188,255,.3)!important}
+.footer :where(h2,h3,h4,strong){color:#fff!important}.footer :where(p,small,a,li){color:#d0def3!important}
 @media(max-width:900px){
- html[data-theme="dark"] .hero.overview-hero{min-height:480px!important;padding:42px 28px!important}
- html[data-theme="dark"] .hero.overview-hero:before{background:linear-gradient(90deg,rgba(3,17,48,.97),rgba(5,27,76,.78)),url("/images/raksha-hero.webp") 65% center/cover no-repeat,#071a3b!important}
- html[data-theme="dark"] .overview-dashboard-grid{grid-template-columns:1fr!important;margin-inline:3vw!important}
- html[data-theme="dark"] .overview-metrics{margin-inline:3vw!important}
- html[data-theme="dark"] .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .hero.overview-hero{min-height:480px!important;padding:42px 28px!important}
+ .hero.overview-hero:before{background:linear-gradient(90deg,rgba(3,17,48,.97),rgba(5,27,76,.78)),url("/images/raksha-hero.webp") 65% center/cover no-repeat!important}
+ .overview-dashboard-grid{grid-template-columns:1fr!important;margin-inline:3vw!important}
+ .overview-metrics{margin-inline:3vw!important}
+ .catalogue-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .catalogue-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:600px){
- html[data-theme="dark"] main#main-content{padding:0 8px 48px!important}
- html[data-theme="dark"] .hero.overview-hero{min-height:450px!important;padding:34px 20px!important}
- html[data-theme="dark"] .hero.overview-hero h1{font-size:clamp(42px,12vw,62px)!important}
- html[data-theme="dark"] .overview-metrics{grid-template-columns:1fr!important;margin-inline:14px!important}
- html[data-theme="dark"] .overview-metrics>div{border-right:0!important;border-bottom:1px solid rgba(211,228,255,.2)!important}
- html[data-theme="dark"] .overview-metrics>div:last-child{border-bottom:0!important}
- html[data-theme="dark"] .overview-dashboard-grid{margin-inline:14px!important}
- html[data-theme="dark"] .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .app-shell main{padding:0 10px 48px!important}
+ .hero.overview-hero{min-height:450px!important;padding:34px 20px!important}
+ .hero.overview-hero h1{font-size:clamp(42px,12vw,62px)!important}
+ .overview-metrics{grid-template-columns:1fr!important;margin-inline:14px!important}
+ .overview-metrics>div{border-right:0!important;border-bottom:1px solid rgba(211,228,255,.2)!important}
+ .overview-metrics>div:last-child{border-bottom:0!important}
+ .overview-dashboard-grid{margin-inline:14px!important}
+ .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .catalogue-service-grid,.catalogue-card-grid{grid-template-columns:1fr!important}
+ .catalogue-masthead{grid-template-columns:1fr!important;padding:26px 20px!important}
+ .catalogue-hero-panel{min-height:220px!important}
+ .catalogue-statline{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .catalogue-section-heading{align-items:flex-start!important;flex-direction:column!important}
 }
