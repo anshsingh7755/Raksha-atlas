@@ -1,4 +1,125 @@
-# Defence — Living Project Handoff
+# Raksha Atlas — Living Project Handoff
+
+> **Last documentation update: 29 November 2026**  
+> **Repository:** `anshsingh7755/Raksha-atlas`  
+> **Active branch:** `work/vercel-api-adaptation`  
+> **Latest confirmed GitHub HEAD at handoff preparation:** `2fef0993f52aed9b7f13503f6cf28681c0ff6305`  
+> **Purpose of this file:** the authoritative restart point for a new ChatGPT conversation. Read this file, then inspect the actual Git branch/status before editing code.
+
+## Current position — 29 November 2026
+
+The project is in **Phase 0 product completion / visual refinement**, while Phases 1–10 remain the controlled longer-term migration and production roadmap. The current active application is still the root **React + TypeScript + Vite frontend** with the **Node.js API**. The Next.js and Spring Boot implementations are migration candidates/scaffolds; they have not replaced the active Vite/Node request path.
+
+### Work completed in the latest UI / Theatre Atlas iteration
+
+- Standardised the intended product visual direction around the supplied Raksha Atlas reference: dark navy/royal-blue surfaces, high-contrast light typography, restrained gold accents, glass-like panels and an aviation-led hero background.
+- Updated the home/overview hero to use the supplied high-resolution Indian fighter-aircraft image as the background and refined the hero composition, headline, navigation and supporting sections.
+- Added service-first equipment catalogue presentation for aircraft, naval platforms, armoured vehicles and missile systems, replacing generic database-counter messaging with meaningful capability-led descriptions in the design direction.
+- Continued dark-blue styling across the catalogue, programme and command surfaces. Some earlier screenshots still showed white/light panels and low-contrast typography; treat those as defects to validate, not as accepted final design.
+- Theatre Atlas: added interactive India state/UT selection and regional command-reference panel, hover/highlight behavior, map reset/zoom controls, and a public command-structure directory.
+- Added simplified India state/UT GeoJSON geometry intended to show India's claimed extent in Jammu & Kashmir (including PoK/Gilgit-Baltistan) and Ladakh (including Aksai Chin); added source attribution and a visible caveat that the geometry is third-party and simplified.
+- Added region-name aliases for Uttarakhand/Uttaranchal, Odisha/Orissa and Andaman & Nicobar naming variants.
+- Added public organisational hierarchy descriptions for Army, Air Force, Navy and joint/tri-service structures. The map's state-to-command association is an informational reference only; state boundaries are not military command boundaries.
+- Corrected a TypeScript syntax error in `src/components/TheatreAtlas.tsx` caused by a literal escaped newline. The fix is committed, but a successful full local Docker build after the fix has **not** been reported in this conversation.
+
+### Latest map / command implementation commits
+
+| Commit | Change |
+|---|---|
+| `3bfc5d4` | Add simplified India state boundaries including PoK and Aksai Chin reference geometry |
+| `c3f44e1` | Correct Theatre Atlas India map extent and expand public command directory |
+| `1891379` | Style India-first interactive map and command structure directory |
+| `2fef099` | Add map data attribution and state-name aliases; latest confirmed branch HEAD |
+
+The TypeScript newline correction was also committed as `1b8e46f` earlier in this conversation. Confirm the commit ancestry with Git rather than assuming abbreviated hashes are sufficient.
+
+### Current validation status — do not overstate
+
+- The branch HEAD and committed source files were inspected on GitHub.
+- The user previously encountered a Docker frontend TypeScript build failure at `src/components/TheatreAtlas.tsx(52,56)`; the literal escaped newline was fixed and committed.
+- No successful post-fix `docker compose up -d --build` output has yet been supplied.
+- The map has been shown in browser screenshots, but its full India outline/PoK/Aksai Chin geometry still needs visual comparison against authoritative Survey of India boundary material.
+- The command association dataset is partial. Do not imply every state/UT has a fully researched, official state-to-command mapping.
+- Do not describe a GitHub commit as a verified local deployment. The local machine's current branch, uncommitted files, Docker state and rendered result must be checked separately.
+
+### Immediate next steps (documentation handoff)
+
+1. Pull the active branch safely and inspect `git status -sb`; preserve all untracked files and local changes.
+2. Run `npm run build` and `npm test` from the repository root.
+3. Run `docker compose config --quiet`, then `docker compose up -d --build` if the configuration passes.
+4. Verify `docker compose ps`, `http://localhost:8080`, and the browser routes `/#overview`, `/#inventory`, `/#programmes`, and `/#atlas`.
+5. Review the map's whole-India framing, state selection, boundary geometry, map labels, mobile behavior and attribution. Replace the simplified geometry with an authoritative, properly licensed vector boundary before calling it publication-grade.
+6. Validate all text contrast and remove any remaining light-theme/white cards that conflict with the approved dark-blue-only theme.
+7. Expand command references only from attributable public sources; clearly separate operational commands, training commands, joint commands, agencies and proposed structures.
+8. Record exact validation output and update this handoff after each meaningful committed change.
+
+## Repository and architecture reference
+
+- Repository root contains the active `src/` Vite application, `server/` Node API, `api/` Vercel adapter, `ai/` FastAPI service, `backend/` Spring Boot candidate, `frontend/` Next.js migration scaffold, `database/`, `scripts/`, `data-engineering/`, `infrastructure/`, `deploy/` and `docs/`.
+- Root `package.json` scripts include `dev`, `api`, `dev:full`, `build`, `preview`, `test`, `db:migrate`, `db:import`, `db:reconcile`, `sync:reference`, `rag:sync`, and Next.js scaffold commands.
+- Active local browser path is the Docker web container at `http://localhost:8080`; root Vite dev server normally uses `http://localhost:5173`; Node API normally uses `http://localhost:8787`.
+- Default Compose services are `db`, `api`, `ai`, and `web`. Optional profiles include migration, cache and monitoring.
+- Vercel configuration currently runs `npm run build`, publishes `dist`, and includes `server/**/*` for `api/[...path].mjs`. Do not change build roots/output paths without reviewing `vercel.json`, `Dockerfile`, `docker-compose.yml` and Vite config together.
+- Data stores: `defence_db` and `application_db` are the canonical migrated databases in the documented migration baseline; legacy `raksha_atlas` must remain preserved unless an explicit approved retirement plan exists. The current checked-in Compose configuration still declares a `raksha_atlas` service database, so reconcile this deployment configuration with the intended split-database architecture before changing database wiring.
+
+## Phases and delivery status
+
+The detailed phase plans and acceptance criteria live in [`docs/roadmap/README.md`](docs/roadmap/README.md). The following is the working index, not a claim that all production cutovers are complete.
+
+| Phase | Scope | Status / exit condition |
+|---|---|---|
+| 0 | Complete and validate the current website: inventory, commands, programmes, news, Theatre Atlas, search, documents, AI assistant, accessibility and quality gate | **Active product-completion phase.** Core modules exist; some validation and UI refinement remain. Latest focus: dark-blue design system, overview, inventory presentation, India map and command directory. |
+| 1 | One-time frontend migration to Next.js | Migration scaffold and documented sub-phases exist. Vite remains active until browser parity, build, route/API checks and explicit cutover approval. |
+| 2 | Spring Boot backend and PostgreSQL | Candidate implementation and CI exist. Final local DB import/reconciliation, populated-data parity, identity-provider validation and rollback rehearsal remain gates. Keep Node API active until accepted. |
+| 3 | FastAPI AI/RAG service | AI foundations exist. pgvector/provider configuration, reviewed corpus indexing, citation quality, gateway integration, comparative evaluation and rollback remain final acceptance gates. Node RAG remains fallback. |
+| 4 | Python data engineering and ingestion pipelines | Pipeline foundation exists; orchestration/streaming/warehouse components are staged by workload need. Do not mark Kafka/Airflow/Spark production-ready unless deployed and measured. |
+| 5 | Infrastructure and cloud foundation | Docker/Compose and Terraform foundations exist. AWS resources have not been confirmed applied; ECS is the initial target, EKS is deferred. |
+| 6 | Security and identity | Spring Security/JWT/OIDC candidate controls and audit design exist. Production IdP, MFA, secrets lifecycle, audit retention and security review remain required. |
+| 7 | Frontend/backend integration | Typed clients and opt-in Spring routing exist as candidate paths. Spring routing remains disabled by default until auth, data and feature parity gates pass. |
+| 8 | Intelligence operations | Read-only operations summary and bounded article pagination exist. Hosted scheduling, alerts and laptop-independent monitoring are not active until deployed and tested. |
+| 9 | End-to-end validation | CI and automated smoke/quality gates exist. Browser E2E, production-like PostgreSQL, external extraction, AI evaluation and full rollback evidence remain to be completed where applicable. |
+| 10 | Deployment and single-user activation / controlled cutover | Deployment and activation runbook exists. Vercel-first/Neon portability and production activation require environment checks, secrets, backups, monitoring, security review and explicit release approval. |
+
+### Phase execution rules
+
+- A phase may have code committed while runtime validation, production deployment or cutover is still pending.
+- Use four separate labels: **implemented**, **automated tests passed**, **deployed**, **cutover approved**.
+- A phase is complete only when its documented acceptance criteria have evidence.
+- Phase 0 website completion and validation precede retiring or replacing the active Vite/Node stack.
+- Phases 1–10 are a controlled migration sequence, not parallel replacement products.
+- Do not introduce Kafka, Spark, Kubernetes/EKS or other infrastructure just because they appear in the target architecture; require a workload and operational justification.
+
+## Database migration baseline (25 November 2026)
+
+Canonical databases in the migration record: `defence_db` and `application_db`. Legacy `raksha_atlas` remains preserved.
+
+| Defence dataset | Rows |
+|---|---:|
+| Sources | 184 |
+| Inventory | 363 |
+| Programmes | 103 |
+| Procurement | 28 |
+| Articles | 1,176 |
+| Timelines | 22 |
+| History | 20 |
+| Reference data | 758 |
+| **Total** | **2,654** |
+
+Application baseline: 6 documents and 4 components. These are historical reconciliation figures from 25 November 2026, not a live count. Do not rerun importers or clean data without first inspecting current database state and backups.
+
+## Safety and collaboration rules for future sessions
+
+1. Start by reading this file and checking the actual repository branch/status.
+2. Use the latest commit on `work/vercel-api-adaptation` as the GitHub baseline; do not assume the local working tree matches it.
+3. Never run `git reset --hard`, `git clean`, `docker compose down -v`, destructive SQL or database import/cleanup commands as routine troubleshooting.
+4. Preserve `.env`, untracked files, uploaded images, source JSON, migration backups and database volumes.
+5. Never print or commit secrets.
+6. For code changes, inspect the relevant source and its callers before editing; make focused changes; run build/tests; report exact outcomes.
+7. For defence data, retain source URLs, dates, confidence and lifecycle distinctions. Separate official releases, attributed reporting, estimates and proposals.
+8. For maps, show only public, non-sensitive geography. Do not plot installation-level or unit deployment locations. Distinguish state boundaries from command jurisdictions.
+9. When a new ChatGPT chat starts, paste this file and say: **"Continue Raksha Atlas from the Current position in README-HANDOFF.md. First inspect Git status and the latest branch; do not redo completed work."**
+
+---
 
 ## Purpose
 Raksha Atlas is a public-source defence intelligence platform covering inventory, programmes, procurement, articles, sources, documents, timelines and history. Use public, attributable information; preserve provenance and distinguish reported plans from confirmed contracts or deliveries.
