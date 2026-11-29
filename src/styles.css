@@ -4488,7 +4488,7 @@ html[data-theme="light"] .app-shell{
   min-height:100vh;
   background-color:#eef2fa!important;
   background-image:
-    linear-gradient(115deg,rgba(241,245,253,.84),rgba(241,245,253,.76)),
+    linear-gradient(115deg,rgba(241,245,253,.74),rgba(241,245,253,.72)),
     url("/images/raksha-aerospace-bg.webp")!important;
   background-position:center top!important;
   background-size:cover!important;
@@ -4502,7 +4502,7 @@ html[data-theme="light"] .app-shell main{
 @media(max-width:800px){
   html[data-theme="light"] .app-shell{
     background-image:
-      linear-gradient(115deg,rgba(241,245,253,.88),rgba(241,245,253,.82)),
+      linear-gradient(115deg,rgba(241,245,253,.80),rgba(241,245,253,.78)),
       url("/images/raksha-aerospace-bg.webp")!important;
     background-position:center top!important;
     background-size:auto 100vh!important;
