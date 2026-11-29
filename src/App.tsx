@@ -1271,30 +1271,20 @@ function App({
   const [adminToken, setAdminToken] = useState(
     () => sessionStorage.getItem("raksha-admin-token") ?? "",
   );
-  const [ledgerCounts, setLedgerCounts] = useState({
-    programmes: 0,
-    sources: 0,
-  });
   const [sourceRegistry, setSourceRegistry] = useState<RegistrySource[]>([]);
   const [commandRecords, setCommandRecords] = useState<CommandRecord[]>([]);
   const [commandState, setCommandState] = useState<"loading" | "ready" | "error">("loading");
   useEffect(() => {
     Promise.all([
-      apiGet<{ count?: number }>("/api/timelines"),
       backendApi.sources<RegistrySource>(),
       apiGet<{ items?: CommandRecord[] }>("/api/commands"),
     ])
-      .then(([programmesData, sourcesData, commandsData]) => {
-        setLedgerCounts({
-          programmes: programmesData.count ?? 0,
-          sources: sourcesData.items?.length ?? 0,
-        });
+      .then(([sourcesData, commandsData]) => {
         setSourceRegistry(sourcesData.items ?? []);
         setCommandRecords(commandsData.items ?? []);
         setCommandState("ready");
       })
       .catch(() => {
-        setLedgerCounts({ programmes: 0, sources: 0 });
         setCommandState("error");
       });
   }, []);
@@ -1870,47 +1860,6 @@ function App({
     </section>
   );
   const Inventory = () => <DefenceCatalogue />;
-  const SignalCard = ({ onOpen }: { onOpen: () => void }) => (
-    <section className="content-section newsroom-section">
-      <SectionTitle
-        kicker="03 / SIGNAL ROOM"
-        title={
-          <>
-            Latest <em>public leads</em>
-          </>
-        }
-        action={
-          <button className="quiet-btn" onClick={onOpen}>
-            View all leads <ChevronRight size={15} />
-          </button>
-        }
-      />
-      <div className="updates-grid">
-        {articles
-          .filter((article) => article.reviewState !== "rejected")
-          .slice(0, 3)
-          .map((article) => (
-            <article className="update-card" key={article.id}>
-              <div className="update-top">
-                <span className={"verification-chip " + article.verificationStatus}>
-                  {article.verificationStatus}
-                </span>
-                <span>{article.reviewState.replace(/_/g, " ")}</span>
-              </div>
-              <h3>{article.title}</h3>
-              <p>{article.summary || "Open the original source for details."}</p>
-              <button className="read-link" onClick={onOpen}>
-                Open lead <ArrowUpRight size={14} />
-              </button>
-            </article>
-          ))}
-      </div>
-      {articles.length === 0 && (
-        <div className="data-state">No public leads have been collected yet.</div>
-      )}
-    </section>
-  );
-
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Skip to main content</a>
