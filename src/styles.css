@@ -5185,3 +5185,105 @@ body{
  .topbar{background:linear-gradient(105deg,rgba(3,16,42,.99),rgba(13,43,96,.98))!important}
  .overview-equipment-panel,.overview-leads-panel{backdrop-filter:blur(12px)}
 }
+
+
+/* FINAL APPROVED RAKSHA ATLAS THEME — one permanent dark navy interface */
+:root,html,body,#root{color-scheme:dark!important;background:#06132d!important;color:#f4f7ff!important}
+html,body{min-height:100%;background:#06132d!important}
+body{background:linear-gradient(180deg,#061735 0%,#071a3b 48%,#040e22 100%)!important;color:#eef4ff!important}
+.app-shell{background:linear-gradient(180deg,#061735 0%,#071a3b 48%,#040e22 100%)!important;color:#eef4ff!important}
+.topbar{
+ position:sticky!important;top:0!important;z-index:100!important;
+ min-height:68px!important;padding:0 clamp(20px,4.5vw,76px)!important;
+ background:linear-gradient(105deg,#06142f 0%,#0b2453 58%,#102f68 100%)!important;
+ border:0!important;border-bottom:1px solid rgba(145,188,255,.28)!important;
+ box-shadow:0 10px 30px rgba(0,0,0,.34)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#ed963b 0 33.33%,#f4f7ff 33.33% 66.66%,#16844d 66.66% 100%);opacity:.9}
+.topbar .brand,.topbar .brand strong{color:#fff!important}
+.topbar .brand span{color:#f3c477!important}
+.topbar .brand-mark{color:#f5c36d!important;border-color:#e9b65f!important;background:rgba(255,255,255,.06)!important}
+.topbar .nav-link{color:#e7efff!important;opacity:1!important}
+.topbar .nav-link.active,.topbar .nav-link:hover{color:#fff!important;border-bottom-color:#f0a43e!important}
+.topbar .icon-btn,.topbar .menu-btn,.topbar .global-search-trigger{
+ color:#f3f7ff!important;background:rgba(255,255,255,.09)!important;
+ border:1px solid rgba(176,204,248,.3)!important;border-radius:9px!important;
+}
+.command-strip{background:#061126!important;color:#dbe8ff!important;border-bottom:1px solid rgba(146,185,242,.22)!important}
+.command-strip strong{color:#f3c477!important}
+.hero.overview-hero{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ min-height:520px!important;gap:0!important;
+ padding:54px clamp(24px,4.5vw,76px) 42px!important;
+ margin:0!important;align-items:center!important;
+}
+.hero.overview-hero:before{
+ inset:0!important;
+ background:
+  linear-gradient(90deg,rgba(3,17,48,.98) 0%,rgba(5,27,76,.94) 34%,rgba(7,34,91,.55) 63%,rgba(6,24,65,.18) 100%),
+  url("/images/raksha-aerospace-bg.webp") right 42%/cover no-repeat,
+  linear-gradient(110deg,#06183b,#174da9 62%,#071a42)!important;
+ border:0!important;
+}
+.hero.overview-hero .hero-copy{max-width:660px!important;grid-column:1!important}
+.hero.overview-hero .eyebrow{color:#b9d4ff!important}
+.hero.overview-hero h1{color:#fff!important;font-size:clamp(54px,6.2vw,94px)!important;line-height:.94!important;text-shadow:0 5px 28px rgba(0,0,0,.38)!important}
+.hero.overview-hero h1 em{background:linear-gradient(90deg,#fff 0%,#80b4ff 90%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.hero.overview-hero .hero-copy>p{color:#edf4ff!important;font-size:16px!important;line-height:1.65!important;text-shadow:0 2px 12px rgba(0,0,0,.55)!important}
+.hero.overview-hero .primary-btn{background:linear-gradient(135deg,#3478f6,#2454ce)!important;color:#fff!important;border:1px solid rgba(164,199,255,.5)!important;border-radius:999px!important;box-shadow:0 8px 25px rgba(25,83,220,.34)!important}
+.hero.overview-hero .text-btn{color:#fff!important}
+.overview-side{display:none!important}
+.overview-metrics{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ margin:0 0 16px!important;
+ background:linear-gradient(110deg,rgba(16,48,104,.94),rgba(37,75,139,.88))!important;
+ border:1px solid rgba(158,194,250,.42)!important;border-radius:12px!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.overview-metrics>div{padding:18px 24px!important;border-right:1px solid rgba(211,228,255,.24)!important}
+.overview-metrics>div:last-child{border-right:0!important}
+.overview-metrics span{color:#c9ddff!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important}
+.overview-metrics strong{color:#fff!important;font-size:clamp(25px,2.5vw,36px)!important}
+.overview-metrics small{color:#dce9ff!important;font-size:11px!important}
+.overview-dashboard-grid{grid-template-columns:minmax(0,1.8fr) minmax(300px,.9fr)!important;gap:14px!important}
+.overview-equipment-panel,.overview-leads-panel{
+ background:linear-gradient(145deg,rgba(13,42,91,.96),rgba(5,20,49,.97))!important;
+ border:1px solid rgba(143,184,246,.42)!important;border-radius:11px!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(18px) saturate(140%)!important;
+}
+.overview-panel-heading h2{color:#fff!important}
+.overview-panel-heading p{color:#dce8fa!important}
+.overview-equipment-card{min-height:150px!important;border-radius:8px!important;border:1px solid rgba(164,197,247,.48)!important}
+.overview-equipment-caption strong{color:#fff!important;font-size:14px!important}
+.overview-equipment-caption small{color:#e4edfc!important;font-size:10px!important}
+.overview-lead-item{background:linear-gradient(145deg,#f7faff,#e7effb)!important;border:1px solid #c7d8f1!important}
+.overview-lead-item>strong{color:#122b52!important}
+.overview-lead-item>small{color:#5c7294!important}
+.overview-lead-open{color:#28549a!important}
+.app-shell main :where(h1,h2,h3,h4,h5,h6,strong,b,summary,th){color:#f7f9ff!important;opacity:1!important}
+.app-shell main :where(p,li,dd,dt,label,small,figcaption,.muted,.section-intro,.row-meta,.summary,.excerpt){color:#cbdaf0!important;opacity:1!important}
+.app-shell main :where(.section-kicker,.eyebrow,.section-label,.force-code){color:#a9caff!important;opacity:1!important}
+.app-shell main :where(input,select,textarea){color:#f4f7ff!important;background:#081d43!important;border:1px solid rgba(142,184,245,.48)!important}
+.app-shell main :where(input,textarea)::placeholder{color:#a9bddb!important}
+.app-shell main table th{background:#12366f!important;color:#fff!important}
+.app-shell main table td{background:rgba(7,26,61,.96)!important;color:#eaf1ff!important}
+.footer{background:linear-gradient(105deg,#03132f,#0b2a61)!important;color:#e7efff!important;border-top:1px solid rgba(145,188,255,.3)!important}
+.footer :where(h2,h3,h4,strong){color:#fff!important}
+.footer :where(p,small,a,li){color:#d0def3!important}
+.theme-toggle{display:none!important}
+@media(max-width:900px){
+ .hero.overview-hero{min-height:500px!important;padding:42px 24px 34px!important}
+ .hero.overview-hero:before{background:linear-gradient(90deg,rgba(3,17,48,.97),rgba(5,27,76,.78)),url("/images/raksha-aerospace-bg.webp") 68% center/cover no-repeat,#071a3b!important}
+ .overview-dashboard-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:700px){
+ .hero.overview-hero{min-height:470px!important;padding:34px 18px!important}
+ .hero.overview-hero h1{font-size:clamp(44px,12vw,66px)!important}
+ .overview-metrics{grid-template-columns:1fr!important}
+ .overview-metrics>div{border-right:0!important;border-bottom:1px solid rgba(211,228,255,.2)!important}
+ .overview-metrics>div:last-child{border-bottom:0!important}
+ .overview-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
