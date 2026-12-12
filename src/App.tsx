@@ -42,6 +42,7 @@ import Timeline from "./features/timeline/Timeline";
 import Documents from "./features/documents/Documents";
 import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
+import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -1246,10 +1247,6 @@ function App({
   const [composerError, setComposerError] = useState("");
   const [composerSaving, setComposerSaving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    const saved = localStorage.getItem("raksha-theme");
-    return saved === "light" ? "light" : "dark";
-  });
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState("");
   const [globalSearchResults, setGlobalSearchResults] = useState<Array<{section:string;view:View;id:string;title:string;summary:string}>>([]);
@@ -1270,37 +1267,28 @@ function App({
   const [adminToken, setAdminToken] = useState(
     () => sessionStorage.getItem("raksha-admin-token") ?? "",
   );
-  const [ledgerCounts, setLedgerCounts] = useState({
-    programmes: 0,
-    sources: 0,
-  });
   const [sourceRegistry, setSourceRegistry] = useState<RegistrySource[]>([]);
   const [commandRecords, setCommandRecords] = useState<CommandRecord[]>([]);
   const [commandState, setCommandState] = useState<"loading" | "ready" | "error">("loading");
   useEffect(() => {
     Promise.all([
-      apiGet<{ count?: number }>("/api/timelines"),
       backendApi.sources<RegistrySource>(),
       apiGet<{ items?: CommandRecord[] }>("/api/commands"),
     ])
-      .then(([programmesData, sourcesData, commandsData]) => {
-        setLedgerCounts({
-          programmes: programmesData.count ?? 0,
-          sources: sourcesData.items?.length ?? 0,
-        });
+      .then(([sourcesData, commandsData]) => {
         setSourceRegistry(sourcesData.items ?? []);
         setCommandRecords(commandsData.items ?? []);
         setCommandState("ready");
       })
       .catch(() => {
-        setLedgerCounts({ programmes: 0, sources: 0 });
         setCommandState("error");
       });
   }, []);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("raksha-theme", theme);
-  }, [theme]);
+    document.documentElement.dataset.theme = "dark";
+    document.documentElement.style.colorScheme = "dark";
+    localStorage.setItem("raksha-theme", "dark");
+  }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -1519,7 +1507,6 @@ function App({
 
   const navigationItems: Array<[View, string]> = [
     ["overview", "Overview"],
-    ["forces", "Commands"],
     ["atlas", "Theatre Atlas"],
     ["inventory", "Inventory"],
     ["programmes", "Programmes"],
@@ -1533,8 +1520,6 @@ function App({
       activeView={activeView}
       navigationItems={navigationItems}
       navigate={navigate}
-      theme={theme}
-      setTheme={setTheme}
       menuOpen={menuOpen}
       setMenuOpen={setMenuOpen}
       globalSearchOpen={globalSearchOpen}
@@ -1585,6 +1570,7 @@ function App({
         <div className="hero-copy">
           <div className="eyebrow">
             <span className="live-dot" /> INDIAN DEFENCE FORCES / OPEN-SOURCE ATLAS
+            <span className="overview-rank">GLOBAL FIREPOWER · #04 / 145</span>
           </div>
           <h1>
             A clear view of
@@ -1592,62 +1578,83 @@ function App({
             <em>India's forces.</em>
           </h1>
           <p>
-            Explore the services, their commands, public inventory, procurement
-            programmes and the reporting behind each record. Every claim carries a
-            source and a confidence label.
+            Explore the Indian Air Force, Navy and Army — their aircraft, warships, land systems, missile capabilities, programmes and equipment.
           </p>
           <div className="hero-actions">
-            <button className="primary-btn" onClick={() => navigate("forces")}>
-              Explore commands <ArrowUpRight size={16} />
+            <button className="primary-btn" onClick={() => navigate("atlas")}>
+              Explore Theatre Atlas <ArrowUpRight size={16} />
             </button>
             <button className="text-btn" onClick={() => setChatOpen(true)}>
               <Bot size={16} /> Ask Atlas
             </button>
           </div>
         </div>
-        <div className="overview-side">
-          <div className="overview-status">
-            <span
-              className={apiState === "online" ? "status-pip" : "status-pip offline"}
-            />{" "}
-            API{" "}
-            <strong>
-              {apiState === "online" ? "CONNECTED" : apiState.toUpperCase()}
-            </strong>
-            <small>
-              {lastRefresh
-                ? `Last refresh ${new Date(lastRefresh).toLocaleString("en-IN")}`
-                : "No refresh recorded yet"}
-            </small>
-          </div>
-          <div className="overview-quote">
-            <Shield size={22} />
-            <span>
-              PUBLIC SOURCES
-              <br />
-              TRACEABLE CLAIMS
-            </span>
-            <small>Official releases and attributed reporting stay distinct.</small>
-          </div>
+      </section>
+      <section className="overview-metrics" aria-label="India defence at a glance">
+        <div>
+          <span>MILITARY AIRCRAFT</span>
+          <strong>2,183</strong>
+          <small>All services · includes tankers · FlightGlobal 2026</small>
+        </div>
+        <div>
+          <span>NAVY FORCE LEVEL</span>
+          <strong>140</strong>
+          <small>Ships & submarines · Govt. data, Sep 2025</small>
+        </div>
+        <div>
+          <span>ARMY PERSONNEL IN POSITION</span>
+          <strong>1.14M</strong>
+          <small>Held strength · Oct 2024 parliamentary data</small>
         </div>
       </section>
-      <section className="overview-metrics">
-        <div>
-          <span>PROGRAMMES TRACKED</span>
-          <strong>{ledgerCounts.programmes}</strong>
-        </div>
-        <div>
-          <span>SOURCES REGISTERED</span>
-          <strong>{ledgerCounts.sources}</strong>
-        </div>
-        <div>
-          <span>NEWS DISCOVERY</span>
-          <strong>HOURLY</strong>
-        </div>
-        <div>
-          <span>REFERENCE SYNC</span>
-          <strong>04:00 IST</strong>
-        </div>
+      <section className="overview-dashboard-grid">
+        <section className="overview-equipment-panel">
+          <div className="overview-panel-heading">
+            <div>
+              <span className="section-kicker"><i /> DEFENCE INVENTORY</span>
+              <h2>Explore the equipment register</h2>
+              <p>Aircraft, warships, armoured vehicles and missile systems — explore India's defence inventory by service.</p>
+            </div>
+            <button className="quiet-btn" onClick={() => navigate("inventory")}>Full register <ChevronRight size={15}/></button>
+          </div>
+          <div className="overview-equipment-grid">
+            <button className="overview-equipment-card aircraft" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Aircraft</strong><small>Air Force · fighters · transport · helicopters</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+            <button className="overview-equipment-card naval" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Naval platforms</strong><small>Navy · carriers · destroyers · submarines</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+            <button className="overview-equipment-card armour" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Armoured vehicles</strong><small>Army · tanks · infantry · artillery</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+            <button className="overview-equipment-card missiles" onClick={() => navigate("inventory")}>
+              <span className="overview-equipment-image" />
+              <span className="overview-equipment-caption"><strong>Missile systems</strong><small>Strategic · cruise · air defence</small></span>
+              <ArrowUpRight size={17}/>
+            </button>
+          </div>
+        </section>
+        <aside className="overview-leads-panel">
+          <div className="overview-leads-heading">
+            <span className="section-kicker">LATEST PUBLIC LEADS</span>
+            <button className="quiet-btn" onClick={() => navigate("signals")}>View all leads <ChevronRight size={14}/></button>
+          </div>
+          {articles.filter((article) => article.reviewState !== "rejected").slice(0,3).map((article) => (
+            <button className="overview-lead-item" key={article.id} onClick={() => navigate("signals")}>
+              <span className={"verification-chip " + article.verificationStatus}>{article.verificationStatus.replace(/_/g," ")}</span>
+              <small>{article.reviewState.replace(/_/g," ")}</small>
+              <strong>{article.title}</strong>
+              <span className="overview-lead-open">Open lead <ArrowUpRight size={12}/></span>
+            </button>
+          ))}
+          {articles.length === 0 && <p className="overview-leads-empty">No public leads have been collected yet.</p>}
+        </aside>
       </section>
       <section className="content-section">
         <SectionTitle
@@ -1659,18 +1666,11 @@ function App({
           }
           action={
             <button className="quiet-btn" onClick={() => navigate("forces")}>
-              Open command directory <ChevronRight size={15} />
+              Open Theatre Atlas <ChevronRight size={15} />
             </button>
           }
         />
         <ForceCards />
-        {commandState === "loading" ? (
-          <p className="equipment-note">Loading public command records…</p>
-        ) : commandState === "error" ? (
-          <p className="equipment-note">Command directory is temporarily unavailable.</p>
-        ) : (
-          <CommandDirectory records={commandRecords} compact />
-        )}
       </section>
       <section className="content-section">
         <SectionTitle
@@ -1730,7 +1730,6 @@ function App({
           </button>
         ))}
       </div>
-      <SignalCard onOpen={() => navigate("signals")} />
     </>
   );
   const Forces = () => {
@@ -1828,193 +1827,7 @@ function App({
       <EquipmentDataExplorer />
     </section>
   );
-  const Inventory = () => {
-    type InventoryItem = {
-      id: string; service: string; category: string; platform: string;
-      quantity: number | null; quantityStatus: string; definition: string;
-      confidence: string; verificationStatus: string; sourceId: string;
-      sourceUrl?: string; supportingSourceIds?: string[]; originCountry: string;
-      procurementYear: number | null; inductedYear: number | null; role: string;
-      variant?: string; manufacturer?: string; capabilitySummary?: string;
-      dataLimitations?: string; imageUrl?: string; technicalProfile?: Record<string, string>;
-      acquisition?: { stage: string; stageDate?: string | null; quantity?: number | null;
-        quantityUnit?: string; deliveryStart?: string | null; deliveryEnd?: string | null;
-        stageMeaning?: string; timeline?: Array<{ date: string; event: string; stage: string }> };
-    };
-    type InventoryFilterOptions = {
-      serviceDomains: string[];
-      categories: string[];
-      quantityStatuses: string[];
-    };
-    const [items, setItems] = useState<InventoryItem[]>([]);
-    const [filterOptions, setFilterOptions] = useState<InventoryFilterOptions>({
-      serviceDomains: [],
-      categories: [],
-      quantityStatuses: [],
-    });
-    const [serviceFilter, setServiceFilter] = useState(
-      () => ({ navy: "Navy", "air-force": "Air Force", army: "Army", space: "Space", cyber: "Cyber", intelligence: "Intelligence" })[activeForce] ?? "all",
-    );
-    const [categoryFilter, setCategoryFilter] = useState("all");
-    const [statusFilter, setStatusFilter] = useState("all");
-    const [query, setQuery] = useState("");
-    useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); if (saved) { setQuery(saved); sessionStorage.removeItem("raksha-search-query"); } }, []);
-    const [loading, setLoading] = useState(true);
-    const [inventoryError, setInventoryError] = useState("");
-    useEffect(() => {
-      const controller = new AbortController();
-      setLoading(true);
-      setInventoryError("");
-      backendApi.inventory<InventoryItem>({
-        service: serviceFilter === "all" ? undefined : serviceFilter,
-        category: categoryFilter === "all" ? undefined : categoryFilter,
-        quantityStatus: statusFilter === "all" ? undefined : statusFilter,
-      }, controller.signal)
-        .then((data) => {
-          setItems(data.items ?? []);
-          if (data.availableFilters) setFilterOptions(data.availableFilters);
-        })
-        .catch((error) => {
-          if (error.name !== "AbortError") {
-            setInventoryError(error instanceof Error ? error.message : "Inventory is temporarily unavailable.");
-          }
-        })
-        .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-      return () => controller.abort();
-    }, [serviceFilter, categoryFilter, statusFilter]);
-    const visibleItems = useMemo(() => {
-      const q = query.trim().toLowerCase();
-      if (!q) return items;
-      return items.filter((item) => [
-        item.platform, item.service, item.category, item.role, item.variant ?? "",
-        item.manufacturer ?? "", item.originCountry, item.definition,
-        item.capabilitySummary ?? "", item.technicalProfile?.platformType ?? "",
-        ...Object.values(item.technicalProfile ?? {}),
-      ].join(" ").toLowerCase().includes(q));
-    }, [items, query]);
-    const subcategory = (item: InventoryItem) => item.technicalProfile?.class || item.variant || item.technicalProfile?.platformType || item.role || item.category;
-    const iconFor = (item: InventoryItem) => /ship|submarine|corvette|destroyer|frigate|carrier/i.test(item.category) ? Ship : /aircraft|helicopter|fighter|trainer|aviation|drone|uav|missile|air defence/i.test(item.category) ? Plane : Shield;
-    return (
-      <section className="page-section">
-        <div className="page-hero">
-          <span className="section-kicker">INVENTORY / SERVICE-OWNED PUBLIC REFERENCE</span>
-          <h1>Equipment, <em>properly classified.</em></h1>
-          <p>Browse public inventory by the service or capability domain recorded for each item. The operator, platform domain, class, variant and lifecycle status remain distinct; source estimates are not silently combined.</p>
-        </div>
-        <div className="inventory-toolbar inventory-toolbar-v2">
-          <div className="inventory-filters">
-            <label><span className="section-kicker">SERVICE / DOMAIN</span>
-              <select value={serviceFilter} onChange={(event) => setServiceFilter(event.target.value)} aria-label="Filter by operating service">
-                <option value="all">All service domains</option>
-                {filterOptions.serviceDomains.map((value) => <option key={value}>{value}</option>)}
-              </select>
-            </label>
-            <label><span className="section-kicker">EQUIPMENT TYPE</span>
-              <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} aria-label="Filter by equipment type">
-                <option value="all">All equipment types</option>
-                {filterOptions.categories.map((value) => <option key={value}>{value}</option>)}
-              </select>
-            </label>
-            <label><span className="section-kicker">LIFECYCLE</span>
-              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filter by lifecycle status">
-                <option value="all">All statuses</option>
-                {filterOptions.quantityStatuses.map((value) => <option key={value} value={value}>{value.replace(/_/g, " ")}</option>)}
-              </select>
-            </label>
-          </div>
-          <strong className="inventory-count">{loading ? "Loading…" : `${visibleItems.length} / ${items.length} records`}</strong>
-        </div>
-        <div className="inventory-search-row">
-          <Search size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a platform, class, variant, role or manufacturer…" aria-label="Search inventory records"/>
-          {query && <button className="quiet-btn" onClick={() => setQuery("")}>Clear</button>}
-        </div>
-        {inventoryError && <div className="data-state" role="alert">{inventoryError} Check API connectivity and access permissions, then retry by changing a filter.</div>}
-        <div className="inventory-profile-grid">
-          {visibleItems.map((item) => {
-            const PlatformIcon = iconFor(item);
-            return <article className="equipment-profile" key={item.id}>
-              <div className="equipment-profile-visual">
-                {item.imageUrl ? <img src={item.imageUrl} alt={item.platform} loading="lazy" /> : <div className="equipment-visual-placeholder"><PlatformIcon size={42}/><span>{item.category}</span></div>}
-                <span className="equipment-service-tag">{item.service}</span>
-              </div>
-              <div className="equipment-profile-body">
-                <div className="equipment-profile-kicker">{item.category} · {subcategory(item)}</div>
-                <h3>{item.platform}</h3>
-                {item.variant && <p className="equipment-variant">{item.variant}</p>}
-                <p className="equipment-description">{item.capabilitySummary || item.definition}</p>
-                <div className="equipment-profile-facts">
-                  <div><span>Quantity / claim</span><strong>{item.quantity == null ? "Not stated" : item.quantity.toLocaleString()}</strong></div>
-                  <div><span>Lifecycle</span><strong>{item.quantityStatus.replace(/_/g, " ")}</strong></div>
-                  <div><span>Origin</span><strong>{item.originCountry || "Not stated"}</strong></div>
-                  <div><span>Manufacturer</span><strong>{item.manufacturer || item.technicalProfile?.manufacturer || "Not stated"}</strong></div>
-                  <div><span>Procurement</span><strong>{item.procurementYear ?? "—"}</strong></div>
-                  <div><span>Inducted</span><strong>{item.inductedYear ?? "—"}</strong></div>
-                </div>
-                <div className="equipment-profile-role"><b>Role</b><span>{item.role}</span></div>
-                <div className="equipment-profile-footer">
-                  <span className={`verification-chip ${item.verificationStatus}`}>{item.verificationStatus.replace(/_/g, " ")}</span>
-                  <span>Confidence: {item.confidence}</span>
-                  {item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noreferrer">Evidence <ArrowUpRight size={12}/></a> : <span>Source: {item.sourceId}</span>}
-                </div>
-                {(item.technicalProfile || item.acquisition || item.dataLimitations) && <details className="inventory-detail">
-                  <summary>Technical profile &amp; acquisition notes</summary>
-                  <div className="inventory-detail-grid">
-                    {Object.entries(item.technicalProfile ?? {}).map(([label, value]) => <span key={label}><b>{label.replace(/([A-Z])/g, " $1")}</b>{value}</span>)}
-                  </div>
-                  {item.acquisition && <div className="inventory-acquisition"><b>Acquisition stage</b><span>{item.acquisition.stage}{item.acquisition.stageDate ? ` · ${item.acquisition.stageDate}` : ""}</span>{item.acquisition.stageMeaning && <p>{item.acquisition.stageMeaning}</p>}{item.acquisition.timeline?.map((event,index) => <span key={index}>{event.date} — {event.event}</span>)}</div>}
-                  {item.dataLimitations && <p className="inventory-data-note">{item.dataLimitations}</p>}
-                </details>}
-              </div>
-            </article>;
-          })}
-        </div>
-        {!loading && visibleItems.length === 0 && <div className="data-state">No equipment matches “{query}”. Try a platform name, service or equipment type.</div>}
-        <EquipmentDataExplorer />
-        <WikipediaEquipmentTables />
-      </section>
-    );
-  };
-  const SignalCard = ({ onOpen }: { onOpen: () => void }) => (
-    <section className="content-section newsroom-section">
-      <SectionTitle
-        kicker="03 / SIGNAL ROOM"
-        title={
-          <>
-            Latest <em>public leads</em>
-          </>
-        }
-        action={
-          <button className="quiet-btn" onClick={onOpen}>
-            View all leads <ChevronRight size={15} />
-          </button>
-        }
-      />
-      <div className="updates-grid">
-        {articles
-          .filter((article) => article.reviewState !== "rejected")
-          .slice(0, 3)
-          .map((article) => (
-            <article className="update-card" key={article.id}>
-              <div className="update-top">
-                <span className={"verification-chip " + article.verificationStatus}>
-                  {article.verificationStatus}
-                </span>
-                <span>{article.reviewState.replace(/_/g, " ")}</span>
-              </div>
-              <h3>{article.title}</h3>
-              <p>{article.summary || "Open the original source for details."}</p>
-              <button className="read-link" onClick={onOpen}>
-                Open lead <ArrowUpRight size={14} />
-              </button>
-            </article>
-          ))}
-      </div>
-      {articles.length === 0 && (
-        <div className="data-state">No public leads have been collected yet.</div>
-      )}
-    </section>
-  );
-
+  const Inventory = () => <DefenceCatalogue />;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -2022,7 +1835,18 @@ function App({
       <main id="main-content" tabIndex={-1}>
         {activeView === "overview" && <Overview />}
         {activeView === "forces" && <Forces />}
-        {activeView === "atlas" && <TheatreAtlas />}
+        {activeView === "atlas" && (
+          <>
+            <TheatreAtlas />
+            <section className="content-section atlas-command-accordion">
+              <SectionTitle kicker="COMMAND STRUCTURE / REFERENCE" title={<>Command <em>directory</em></>} />
+              <details className="atlas-command-details">
+                <summary><span>Explore established and proposed command structures</span><ChevronRight size={18}/></summary>
+                {commandState === "loading" ? <p className="equipment-note">Loading public command records…</p> : commandState === "error" ? <p className="equipment-note">Command directory is temporarily unavailable.</p> : <CommandDirectory records={commandRecords} compact />}
+              </details>
+            </section>
+          </>
+        )}
         {activeView === "programmes" && <Programmes />}
         {activeView === "pipeline" && <Pipeline />}
         {activeView === "signals" && <Signals articles={articles} sources={sourceRegistry} onReview={() => navigate("sources")} />}
