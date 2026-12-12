@@ -4651,6 +4651,37 @@ main{
   box-shadow:0 8px 24px rgba(255,166,30,.22);font-weight:800
 }
 .hero.overview-hero .text-btn{color:#fff!important}
+
+/* Strategic 3D overview and interactive programme timeline */
+.hero.overview-hero{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)!important}
+.strategic-orbit{position:relative;width:min(430px,42vw);aspect-ratio:1.15;margin-left:auto;perspective:900px}
+.orbit-sphere{position:absolute;inset:12% 4% 6%;border-radius:50%;border:1px solid rgba(165,205,255,.28);background:radial-gradient(circle at 45% 42%,rgba(94,171,255,.24),rgba(10,39,91,.18) 48%,transparent 70%);transform:rotateX(58deg) rotateZ(-18deg);box-shadow:0 26px 55px rgba(0,0,0,.32),inset 0 0 35px rgba(93,164,255,.12)}
+.orbit-ring{position:absolute;inset:12%;border:1px solid rgba(164,205,255,.38);border-radius:50%}
+.ring-two{inset:25%}.ring-three{inset:38%}
+.orbit-ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#f2bd69;box-shadow:0 0 16px #f2bd69;right:8%;top:20%}
+.orbit-aircraft{position:absolute;left:47%;top:-8%;color:#fff;font-size:34px;text-shadow:0 8px 18px #09162b;transform:rotateX(-58deg) rotateZ(18deg)}
+.orbit-label{position:absolute;padding:7px 9px;border:1px solid rgba(174,205,252,.38);border-radius:4px;background:rgba(7,28,68,.88);color:#dceaff;font:700 9px "DM Mono";letter-spacing:.08em;transform:rotateX(-58deg) rotateZ(18deg)}
+.label-air{right:-8%;top:24%}.label-sea{left:-8%;bottom:-2%}.label-land{right:12%;bottom:-24%}
+.timeline-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timeline-toolbar select,.timeline-programme-select select{min-height:38px;border:1px solid var(--line);background:#0d1b29;color:#edf4ff;padding:8px 11px}
+.timeline-year-ruler{display:flex;align-items:center;gap:7px;margin:22px 0 14px;padding:12px 6px;overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.timeline-year-ruler button{min-width:44px;border:0;border-top:2px solid #59708b;background:transparent;color:#94a6b9;padding:12px 4px 4px;font:700 11px "DM Mono"}
+.timeline-year-ruler button.active{border-top-color:#e8ad59;color:#fff}
+.timeline-programme-select{display:flex;align-items:center;gap:10px;margin:12px 0}
+.platform-map-panel{margin:0 0 12px;padding:14px;border:1px solid rgba(144,181,231,.22);background:rgba(8,27,54,.72)}
+.platform-map-tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto}
+.platform-map-tabs button{white-space:nowrap;border:1px solid rgba(154,190,238,.24);background:#102744;color:#bcd0ec;padding:8px 9px;font:700 9px "DM Mono"}
+.platform-map-tabs button.active{border-color:#efb35d;color:#fff;background:#1a3a67}
+.platform-map-profile{border-top:1px solid rgba(154,190,238,.18);padding-top:10px}
+.platform-map-profile>div{display:flex;justify-content:space-between;align-items:center}.platform-map-profile small{color:#efb35d}.platform-map-profile strong{color:#fff;font-size:15px}
+.platform-map-profile p{color:#bfd0e6;font-size:12px;line-height:1.55}
+.platform-map-profile dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}.platform-map-profile dl div{border:1px solid rgba(154,190,238,.16);padding:7px}.platform-map-profile dt{color:#91a9c9;font-size:9px;text-transform:uppercase}.platform-map-profile dd{margin:4px 0 0;color:#eef5ff;font-size:11px}
+@media (max-width:760px){
+ .hero.overview-hero{grid-template-columns:1fr!important}
+ .strategic-orbit{display:none}
+ .timeline-year-ruler{gap:3px}
+ .platform-map-profile dl{grid-template-columns:1fr}
+}
 .overview-status,.overview-quote{
   background:linear-gradient(135deg,rgba(37,83,157,.72),rgba(7,27,69,.68))!important;
   border:1px solid rgba(177,207,255,.4)!important;
@@ -5672,3 +5703,237 @@ body{
 .command-structure-detail{margin:0;color:#c1d0e6;font-size:12px;line-height:1.7}
 .command-structure-source{margin:18px 0 0;color:#9fb4d4;font-size:10px;line-height:1.6}
 @media(max-width:900px){.command-structure-grid{grid-template-columns:1fr}.command-structure-directory{padding:18px}.command-structure-list{grid-template-columns:1fr}.theatre-live-map{min-height:480px!important}}
+
+/* Forces search and actions need dark-theme contrast over the blue page canvas. */
+#main-content .page-section .command-search{
+  color:#bcd3ff!important;
+  background:rgba(5,20,48,.96)!important;
+  border:1px solid rgba(145,184,241,.48)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+#main-content .page-section .command-search:focus-within{
+  border-color:#8eb8ff!important;
+  box-shadow:0 0 0 3px rgba(111,157,235,.2)!important;
+}
+#main-content .page-section .command-search input{
+  color:#f4f7ff!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#main-content .page-section .command-search input::placeholder{color:#a9bddb!important;opacity:1}
+#main-content .force-detail-panel .force-actions .glass-btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:10px 13px!important;
+  border:1px solid rgba(145,184,241,.48)!important;
+  border-radius:8px!important;
+  background:linear-gradient(145deg,#173b79,#0c2859)!important;
+  color:#f4f7ff!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.18)!important;
+}
+#main-content .force-detail-panel .force-actions .glass-btn:hover{
+  border-color:#a9caff!important;
+  background:linear-gradient(145deg,#24519b,#12366f)!important;
+}
+.programme-card .programme-summary{
+  display:-webkit-box;
+  min-height:0;
+  overflow:hidden;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+.overview-lead-item>strong{
+  display:-webkit-box!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+}
+
+/* Black interface palette and wider, easier-to-read reference pages */
+:root,html,body,#root{background:#050505!important;color:#ededed!important}
+body,.app-shell{background:#050505!important;color:#ededed!important}
+.app-shell:before{background:#050505!important;opacity:1!important}
+.topbar,header.topbar{background:#050505!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+.topbar:after{opacity:.55}
+.command-strip,.footer{background:#090909!important}
+.hero.overview-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.76)),url("/images/raksha-hero.webp") center/cover no-repeat!important}
+.overview-metrics,.overview-equipment-panel,.overview-leads-panel,.overview-equipment-card,.overview-lead-item,
+.feature-card,.force-card,.force-detail-panel,.force-insight,.command-search,
+.catalogue-masthead,.catalogue-hero-panel,.catalogue-service-card,.catalogue-filterbar,
+.catalogue-statline,.catalogue-mode-switch,.catalogue-platform-card,.catalogue-programme-card,
+.signal-card,.article-card,.source-card,.brief-card,.document-card,.programme-card,.pipeline-card{
+  background:#0b0b0b!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none!important
+}
+.overview-metrics{background:#0b0b0b!important}
+.overview-lead-item{color:#ededed!important}
+.overview-lead-item>strong,.overview-lead-item>small,.overview-lead-open{color:#ededed!important}
+.app-shell main :where(input,select,textarea){background:#111!important;border-color:#393939!important}
+.app-shell main:has(.defence-catalogue),.app-shell main:has(.programme-timeline-page){max-width:1640px!important;margin:0 auto!important}
+.defence-catalogue,.programme-timeline-page{color:#ededed!important}
+.defence-catalogue :where(.catalogue-masthead,.catalogue-hero-panel,.catalogue-service-card,.catalogue-filterbar,.catalogue-statline,.catalogue-mode-switch,.catalogue-platform-card,.catalogue-programme-card,.catalogue-aerospace-feature),
+.programme-timeline-page :where(.timeline-card,.timeline-toolbar,.timeline-year-ruler){
+  background:#0b0b0b!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none!important
+}
+.defence-catalogue .catalogue-masthead{background:linear-gradient(100deg,rgba(0,0,0,.97),rgba(13,13,13,.92)),url("/images/raksha-hero.webp") center/cover no-repeat!important}
+.defence-catalogue .catalogue-aerospace-feature{background:#0b0b0b!important}
+.defence-catalogue .catalogue-card-grid,.defence-catalogue .catalogue-procurement-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+.defence-catalogue .platform-card-visual{height:240px!important}
+.defence-catalogue .platform-card-content{padding:21px!important}
+.defence-catalogue .platform-card-content h3,.defence-catalogue .catalogue-programme-card h3{font-size:23px!important}
+.defence-catalogue .platform-card-content>p,.defence-catalogue .catalogue-programme-card>p{font-size:13px!important;line-height:1.65!important}
+.defence-catalogue :where(.catalogue-service-card,.catalogue-filterbar,.catalogue-platform-card,.catalogue-programme-card,.catalogue-mode-switch){background:#0b0b0b!important}
+.defence-catalogue .catalogue-filterbar :where(input,select){background:#111!important;border-color:#333!important}
+.programme-timeline-page .page-hero h1{font-size:clamp(48px,7vw,82px)!important}
+.programme-timeline-page .page-hero>p{max-width:850px!important;font-size:16px!important;line-height:1.75!important}
+.programme-timeline-page .timeline-toolbar{justify-content:flex-start!important;gap:14px!important;padding:20px 0!important}
+.programme-timeline-page .timeline-year-ruler{gap:9px!important;padding:16px 10px!important}
+.programme-timeline-page .timeline-year-ruler button{min-width:58px!important;padding:16px 6px 8px!important;font-size:14px!important}
+.programme-timeline-page .timeline-card{padding:30px!important}
+.programme-timeline-page .timeline-track{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:8px!important;border-top-color:#373737!important}
+.programme-timeline-page .timeline-step{padding:24px 14px 14px!important}
+.programme-timeline-page .timeline-step strong{font-size:12px!important}
+.programme-timeline-page .timeline-step time{font-size:13px!important}
+.programme-timeline-page .timeline-step p{font-size:13px!important;line-height:1.65!important}
+.programme-timeline-page .timeline-year-ruler button.active{border-top-color:#d6ad66!important;color:#f5f5f5!important}
+.theatre-map-card,.theatre-place-panel,.theatre-region-profile,.platform-map-panel,.command-structure-directory,.command-structure-card{background:#0a0a0a!important;border-color:rgba(255,255,255,.14)!important}
+.theatre-live-map{background:#e8eef6!important}
+.theatre-map-legend{background:#090909!important}
+.platform-map-tabs button,.theatre-map-controls button{background:#151515!important;border-color:#3a3a3a!important}
+.platform-map-tabs button.active{background:#222!important;border-color:#d6ad66!important}
+.timeline-toolbar select,.timeline-programme-select select{background:#111!important;color:#eee!important;border-color:#383838!important}
+main#main-content :where(
+ .overview-metrics,.overview-equipment-panel,.overview-leads-panel,.overview-equipment-card,.overview-lead-item,
+ .feature-card,.force-card,.force-detail-panel,.force-insight,.command-search,
+ .catalogue-masthead,.catalogue-hero-panel,.catalogue-service-card,.catalogue-filterbar,
+ .catalogue-statline,.catalogue-mode-switch,.catalogue-platform-card,.catalogue-programme-card,
+ .catalogue-aerospace-feature,.timeline-card,.timeline-toolbar,.timeline-year-ruler,
+ .theatre-map-card,.theatre-place-panel,.theatre-region-profile,.platform-map-panel,
+ .command-structure-directory,.command-structure-card,.signal-card,.article-card,.source-card,
+ .brief-card,.document-card,.programme-card,.pipeline-card,.atlas-command-details
+){background:#0b0b0b!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none!important}
+@media(max-width:900px){
+ .defence-catalogue .catalogue-card-grid,.defence-catalogue .catalogue-procurement-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .programme-timeline-page .timeline-track{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))!important}
+}
+@media(max-width:620px){
+ .defence-catalogue .catalogue-card-grid,.defence-catalogue .catalogue-procurement-grid{grid-template-columns:1fr!important}
+ .defence-catalogue .platform-card-visual{height:210px!important}
+ .programme-timeline-page .timeline-card{padding:18px!important}
+}
+
+:root{
+ --atlas-bg:#070707;
+ --atlas-surface:#101010;
+ --atlas-surface-strong:#0b0b0b;
+ --atlas-border:rgba(255,255,255,.14);
+ --atlas-cyan:#d6ad66;
+ --line:rgba(255,255,255,.14);
+ --panel:#101010;
+}
+html,body,#root{background:#050505!important}
+body,.app-shell{background:#070707!important}
+html[data-theme="dark"] .app-shell > header.topbar,
+html[data-theme="dark"] header.topbar,
+html[data-theme="dark"] .topbar{background:#080808!important;border-bottom-color:#292929!important}
+.topbar .icon-btn,.topbar .menu-btn,.topbar .global-search-trigger{background:#151515!important;border-color:#353535!important}
+.command-strip,.footer{background:#090909!important;border-color:#292929!important}
+main#main-content :where(
+ .overview-metrics,.overview-equipment-panel,.overview-leads-panel,.overview-equipment-card,
+ .feature-card,.force-card,.force-detail-panel,.force-insight,.signal-card,.update-card,
+ .article-card,.article-item,.source-card,.source-item,.brief-card,.document-card,
+ .programme-card,.programme-panel,.pipeline-card,.pipeline-panel,.equipment-panel,
+ .inventory-card,.timeline-card,.timeline-item,.stat-card,.data-panel,.directory-card
+){background:#0b0b0b!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
+main#main-content table th,main#main-content table td{background:#0b0b0b!important}
+
+/* Single-map equipment placement and range profiles */
+.theatre-equipment-palette{margin:0 0 16px;padding:13px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#0a0a0a}
+.theatre-equipment-palette-header,.theatre-equipment-scenario-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theatre-equipment-palette-header>div,.theatre-equipment-scenario-heading>div{display:grid;gap:5px}
+.theatre-equipment-palette-header strong,.theatre-equipment-scenario-heading strong{font-size:13px;color:#f1f1f1}
+.theatre-palette-toggle,.theatre-equipment-scenario-heading>button{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #383838;border-radius:8px;color:#ddd;background:#151515;cursor:pointer;font-size:10px}
+.theatre-equipment-filters{display:flex;gap:8px;margin:12px 0 8px}
+.theatre-equipment-filters label{display:flex;align-items:center;gap:7px;flex:1;padding:8px 10px;border:1px solid #333;border-radius:8px;color:#999}
+.theatre-equipment-filters input,.theatre-scenario-save input{width:100%;min-width:0;border:0;outline:0;color:#eee;background:transparent;font:inherit;font-size:11px}
+.theatre-equipment-filters select,.theatre-profile-select select,.theatre-scenario-load select{min-width:180px;padding:8px;border:1px solid #333;border-radius:8px;color:#eee;background:#111;font:inherit;font-size:10px}
+.theatre-equipment-instructions{margin:7px 0 9px;color:#c5a96f;font-size:10px}
+.theatre-equipment-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:230px;overflow:auto;padding-right:3px}
+.theatre-equipment-card{display:grid;gap:4px;min-width:0;padding:9px;text-align:left;border:1px solid #292929;border-radius:9px;color:#aaa;background:#101010;cursor:grab}
+.theatre-equipment-card:hover,.theatre-equipment-card.armed{border-color:#c5a96f;background:#17140f}
+.theatre-equipment-card:active{cursor:grabbing}
+.theatre-equipment-card-title{display:flex;align-items:center;gap:6px;min-width:0}
+.theatre-equipment-card-title i,.theatre-placement-color{width:8px;height:8px;flex:none;border-radius:50%}
+.theatre-equipment-card-title strong{overflow:hidden;color:#eee;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.theatre-equipment-card>span:not(.theatre-equipment-card-title){overflow:hidden;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.theatre-equipment-card small{color:#999;font-size:8px;line-height:1.35}
+.theatre-equipment-empty{grid-column:1/-1;color:#aaa;font-size:11px}
+.theatre-place-prompt{display:flex;align-items:center;gap:7px;margin:8px 2px;color:#d6ad66;font-size:10px}
+.theatre-live-map.placement-armed{outline:2px solid rgba(214,173,102,.72);outline-offset:2px}
+.theatre-equipment-marker-wrap{border:0;background:transparent}
+.theatre-equipment-marker{display:block;width:17px;height:17px;margin:4px;border:2px solid #fff;border-radius:50%;background:var(--equipment-color);box-shadow:0 1px 9px #000b;cursor:move}
+.theatre-equipment-marker.selected{outline:3px solid rgba(214,173,102,.72);transform:scale(1.18)}
+.theatre-range-proxy{stroke-dasharray:3 7}
+.theatre-place-panel{gap:0}
+.theatre-equipment-scenario{padding:13px;border-bottom:1px solid #292929}
+.theatre-equipment-scenario-heading>button:disabled{opacity:.42;cursor:not-allowed}
+.theatre-scenario-save{display:grid;gap:6px;margin:11px 0}
+.theatre-scenario-save>label,.theatre-profile-select,.theatre-range-adjust{color:#aaa;font-size:9px}
+.theatre-scenario-save>div,.theatre-scenario-load{display:flex;gap:6px}
+.theatre-scenario-save>div>input{padding:8px;border:1px solid #333;border-radius:7px;background:#111}
+.theatre-scenario-save>div>button,.theatre-scenario-load>button,.theatre-range-adjust>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 9px;border:1px solid #3a3a3a;border-radius:7px;color:#eee;background:#171717;cursor:pointer;font-size:9px}
+.theatre-scenario-load select{flex:1;min-width:0}
+.theatre-selected-equipment{margin:10px 0;padding:11px;border:1px solid #302d26;border-radius:10px;background:#11100d}
+.theatre-selected-equipment h3{margin:7px 0 3px;color:#f2f2f2;font:500 17px "Space Grotesk",sans-serif}
+.theatre-equipment-variant,.theatre-placement-coordinate,.theatre-equipment-notes{color:#aaa;font-size:9px;line-height:1.5}
+.theatre-range-summary{display:grid;gap:3px;margin:9px 0;padding:9px;border-radius:8px;background:#19160f}
+.theatre-range-summary strong{color:#e5c27e;font-size:16px}
+.theatre-range-summary span{color:#aaa;font-size:9px}
+.theatre-profile-select{display:grid;gap:5px;margin:9px 0}
+.theatre-profile-select select{width:100%}
+.theatre-range-adjust{display:grid;grid-template-columns:1fr 90px auto;align-items:center;gap:6px;margin:9px 0}
+.theatre-range-adjust input{width:100%;padding:7px;border:1px solid #333;border-radius:7px;color:#eee;background:#111}
+.theatre-equipment-evidence{display:grid;gap:5px;margin:8px 0}
+.theatre-equipment-evidence div{display:grid;grid-template-columns:65px 1fr;gap:7px;font-size:9px}
+.theatre-equipment-evidence dt{color:#888}
+.theatre-equipment-evidence dd{margin:0;color:#ccc}
+.theatre-equipment-notes{margin:8px 0}
+.theatre-equipment-source{display:inline-flex;align-items:center;gap:4px;color:#d6ad66;font-size:9px;text-decoration:none}
+.theatre-carrier-group-builder{display:grid;gap:7px;margin:10px 0;padding:10px;border:1px solid #343027;border-radius:9px;background:#12110e}
+.theatre-carrier-group-builder>strong{color:#eee;font-size:11px}
+.theatre-carrier-group-builder>p{margin:0;color:#999;font-size:9px;line-height:1.5}
+.theatre-carrier-group-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.theatre-carrier-group-counts label{display:grid;gap:4px;color:#aaa;font-size:8px}
+.theatre-carrier-group-counts input{width:100%;min-width:0;padding:6px;border:1px solid #333;border-radius:6px;color:#eee;background:#111;font:inherit}
+.theatre-carrier-group-arm{padding:7px;border:1px solid #665634;border-radius:7px;color:#e5c27e;background:#19160f;cursor:pointer;font-size:9px}
+.theatre-carrier-group-arm:disabled{opacity:.5;cursor:not-allowed}
+.theatre-carrier-group-error{color:#d88b76;font-size:9px}
+.theatre-equipment-placement-list{display:grid;gap:5px;max-height:250px;overflow:auto}
+.theatre-equipment-placement-list>p{color:#999;font-size:10px;line-height:1.5}
+.theatre-placement-row{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.theatre-placement-row.selected,.theatre-placement-row:hover{border-color:#39352b;background:#14120e}
+.theatre-placement-copy{display:grid;flex:1;min-width:0;gap:3px}
+.theatre-placement-copy strong,.theatre-placement-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.theatre-placement-copy strong{color:#eee;font-size:10px}
+.theatre-placement-copy small{color:#999;font-size:8px}
+.theatre-placement-row>button{display:grid;place-items:center;width:25px;height:25px;border:1px solid #303030;border-radius:6px;color:#aaa;background:#111;cursor:pointer}
+.theatre-placement-row>button:hover{color:#e5c27e;border-color:#665634}
+@media(max-width:1100px){.theatre-equipment-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.theatre-equipment-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.theatre-place-panel{display:flex}.theatre-equipment-scenario{grid-row:auto}}
+@media(max-width:600px){.theatre-equipment-palette{padding:10px}.theatre-equipment-filters{flex-direction:column}.theatre-equipment-filters select{width:100%}.theatre-equipment-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-height:250px}.theatre-range-adjust{grid-template-columns:1fr 80px auto}.theatre-carrier-group-counts{grid-template-columns:repeat(3,minmax(0,1fr))}.theatre-place-panel{display:flex}}
+
+.theatre-procurement-panel{margin:0 0 16px;padding:15px;border:1px solid #292929;border-radius:14px;background:#0a0a0a}
+.theatre-procurement-panel>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theatre-procurement-panel>header>div{display:grid;gap:5px}
+.theatre-procurement-panel h3{margin:0;color:#eee;font:500 17px "Space Grotesk",sans-serif}
+.theatre-procurement-panel>header>span,.theatre-procurement-panel>p{color:#999;font-size:10px;line-height:1.55}
+.theatre-procurement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.theatre-procurement-grid>article{display:grid;align-content:start;gap:6px;padding:10px;border:1px solid #292929;border-radius:9px;background:#101010}
+.theatre-procurement-grid>article>small{color:#999;font-size:9px}
+.theatre-procurement-grid>article>strong{color:#eee;font-size:11px}
+.theatre-procurement-grid>article>span,.theatre-procurement-grid>article>b{color:#d8c28e;font-size:9px;line-height:1.45}
+.theatre-procurement-grid>article>p{margin:0;color:#aaa;font-size:9px;line-height:1.5}
+.theatre-procurement-grid>article>a{display:inline-flex;align-items:center;gap:4px;color:#d6ad66;font-size:9px;text-decoration:none}
+@media(max-width:900px){.theatre-procurement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.theatre-procurement-panel{padding:10px}.theatre-procurement-panel>header{align-items:flex-start;flex-direction:column}.theatre-procurement-grid{grid-template-columns:1fr}}
