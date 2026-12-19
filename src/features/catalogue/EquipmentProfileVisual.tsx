@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type Props = { name: string; category?: string; service?: string; imageUrl?: string };
 
@@ -84,6 +84,7 @@ function ProfileShape({ family }: { family: Family }) {
 
 export default function EquipmentProfileVisual({ name, category = "", service = "", imageUrl }: Props) {
   const [photoFailed, setPhotoFailed] = useState(false);
+  const visualId = useId().replace(/:/g, "");
   const family = familyOf(name, category);
   const exactPhoto = verifiedPhotos.find((entry) => entry.match.test(name))?.photo;
   const selectedPhoto = imageUrl ? { url: imageUrl, page: imageUrl, credit: "Source supplied with inventory record", licence: "See source record", note: "Image supplied by the platform record." } : exactPhoto;
@@ -91,9 +92,9 @@ export default function EquipmentProfileVisual({ name, category = "", service = 
   return <div className={`equipment-profile equipment-profile--${family}`} role="group" aria-label={`${name}, ${category || family} visual reference`}>
     {showPhoto && selectedPhoto ? <img className="equipment-profile-photo" src={selectedPhoto.url} alt={`${name} reference photograph`} title={selectedPhoto.note} loading="lazy" referrerPolicy="no-referrer" onError={() => setPhotoFailed(true)}/> :
       <svg viewBox="0 0 500 210" role="img" aria-label={`Representative ${category || family} side profile; not a scale drawing`}>
-        <defs><pattern id="equipment-profile-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="1"/></pattern><linearGradient id="equipment-profile-metal" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#c0cccb"/><stop offset=".48" stopColor="#71868a"/><stop offset="1" stopColor="#304650"/></linearGradient></defs>
-        <rect width="500" height="210" fill="url(#equipment-profile-grid)"/>
-        <g fill="url(#equipment-profile-metal)" stroke="#d1dcda" strokeOpacity=".78" strokeWidth="2"><ProfileShape family={family}/></g>
+        <defs><pattern id={`equipment-profile-grid-${visualId}`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="1"/></pattern><linearGradient id={`equipment-profile-metal-${visualId}`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#c0cccb"/><stop offset=".48" stopColor="#71868a"/><stop offset="1" stopColor="#304650"/></linearGradient></defs>
+        <rect width="500" height="210" fill={`url(#equipment-profile-grid-${visualId})`}/>
+        <g fill={`url(#equipment-profile-metal-${visualId})`} stroke="#d1dcda" strokeOpacity=".78" strokeWidth="2"><ProfileShape family={family}/></g>
         <path d="M35 184 H465" stroke="#80b8c8" strokeOpacity=".45" strokeDasharray="4 5"/>
       </svg>}
     <span className="equipment-profile-caption">{showPhoto ? "REFERENCE PHOTOGRAPH" : "REPRESENTATIVE PROFILE · NOT TO SCALE"}</span>
