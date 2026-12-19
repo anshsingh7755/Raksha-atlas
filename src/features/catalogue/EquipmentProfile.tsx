@@ -48,7 +48,6 @@ export default function EquipmentProfile({ item, onClose }: Props) {
           {item.variant && <p>{item.variant}</p>}
           <div className="equipment-dossier-tags"><b>{humanize(item.quantityStatus)}</b><span>{humanize(item.verificationStatus)}</span><span>{item.confidence} confidence</span></div>
         </div>
-        <span className="equipment-dossier-image-caption">REFERENCE IMAGE · SUBJECT MATCH SHOULD BE CHECKED AGAINST SOURCE</span>
       </div>
       <div className="equipment-dossier-metrics">
         <div><span>{quantityLabel}</span><strong>{item.quantity == null ? "—" : item.quantity.toLocaleString("en-IN")}</strong><small>{item.quantity == null ? "No reliable quantity in this record" : "Record quantity · not readiness"}</small></div>
