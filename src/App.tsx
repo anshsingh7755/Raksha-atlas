@@ -43,6 +43,7 @@ import Documents from "./features/documents/Documents";
 import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
 import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
+import IndiaCountryProfile from "./features/country/IndiaCountryProfile";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -1366,6 +1367,7 @@ function App({
           "signals",
           "sources",
           "inventory",
+          "register",
           "timeline",
           "watch",
           "pib",
@@ -1507,12 +1509,11 @@ function App({
 
   const navigationItems: Array<[View, string]> = [
     ["overview", "Overview"],
-    ["atlas", "Theatre Atlas"],
     ["inventory", "Inventory"],
+    ["register", "Equipment"],
     ["programmes", "Programmes"],
+    ["atlas", "Theatre Atlas"],
     ["signals", "Articles"],
-    ["briefs", "Briefs"],
-    ["documents", "Documents"],
     ["sources", "Sources"],
   ];
   const Header = () => (
@@ -1537,7 +1538,7 @@ function App({
   );
   const ForceCards = () => (
     <div className="force-grid">
-      {forces.map((force) => {
+      {forces.filter((force) => ["army", "navy", "air-force"].includes(force.id)).map((force) => {
         const Icon = force.icon;
         return (
           <button
@@ -1546,7 +1547,7 @@ function App({
             key={force.id}
             onClick={() => {
               setActiveForce(force.id);
-              navigate("forces");
+              navigate("inventory");
             }}
           >
             <div className="force-icon">
@@ -1590,23 +1591,10 @@ function App({
           </div>
         </div>
       </section>
-      <section className="overview-metrics" aria-label="India defence at a glance">
-        <div>
-          <span>MILITARY AIRCRAFT</span>
-          <strong>2,183</strong>
-          <small>All services · includes tankers · FlightGlobal 2026</small>
-        </div>
-        <div>
-          <span>NAVY FORCE LEVEL</span>
-          <strong>140</strong>
-          <small>Ships & submarines · Govt. data, Sep 2025</small>
-        </div>
-        <div>
-          <span>ARMY PERSONNEL IN POSITION</span>
-          <strong>1.14M</strong>
-          <small>Held strength · Oct 2024 parliamentary data</small>
-        </div>
-      </section>
+      <IndiaCountryProfile onOpenInventory={(service) => {
+        setActiveForce(service === "Air Force" ? "air-force" : service.toLowerCase());
+        navigate("inventory");
+      }} />
       <section className="overview-dashboard-grid">
         <section className="overview-equipment-panel">
           <div className="overview-panel-heading">
@@ -1665,7 +1653,7 @@ function App({
             </>
           }
           action={
-            <button className="quiet-btn" onClick={() => navigate("forces")}>
+            <button className="quiet-btn" onClick={() => navigate("atlas")}>
               Open Theatre Atlas <ChevronRight size={15} />
             </button>
           }
@@ -1732,74 +1720,8 @@ function App({
       </div>
     </>
   );
-  const Forces = () => {
-    const [commandQuery, setCommandQuery] = useState("");
-    useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); const section = sessionStorage.getItem("raksha-search-section"); if (saved && section === "Commands") { setCommandQuery(saved); sessionStorage.removeItem("raksha-search-query"); sessionStorage.removeItem("raksha-search-target"); sessionStorage.removeItem("raksha-search-section"); } }, []);
-    return (
-    <section className="page-section">
-      <div className="page-hero">
-        <span className="section-kicker">FORCE MAP / PUBLIC RECORD</span>
-        <h1>
-          Services and <em>commands.</em>
-        </h1>
-        <p>
-          Choose a service domain. Inventory and programmes use public records and
-          reporting; they do not represent a classified order of battle.
-        </p>
-      </div>
-      <ForceCards />
-      <section className="content-section">
-        <SectionTitle
-          kicker="COMMAND DIRECTORY / PUBLIC RECORD"
-          title={<>Established and <em>joint structures.</em></>}
-        />
-        <p className="equipment-note">
-          Service commands, joint operational commands, headquarters and agencies are kept in separate classifications.
-          Proposed theatre-command structures are labelled as under study, not established.
-        </p>
-        <label className="command-search"><Search size={15}/><input value={commandQuery} onChange={(event) => setCommandQuery(event.target.value)} placeholder="Search commands, services and headquarters"/></label>
-        {commandState === "ready" && <CommandDirectory records={commandRecords} query={commandQuery} />}
-        {commandState === "error" && <p className="equipment-note">Command directory is temporarily unavailable.</p>}
-      </section>
-      <article className="force-detail-panel">
-        <div className="timeline-card-heading">
-          <div>
-            <span className="section-kicker">SELECTED DOMAIN</span>
-            <h2>{selectedForce.label}</h2>
-          </div>
-          <span>{selectedForce.metric}</span>
-        </div>
-        <p>{selectedForce.description}</p>
-        <div className="force-actions">
-          <button className="glass-btn" onClick={() => navigate("inventory")}>
-            View inventory <ArrowUpRight size={14} />
-          </button>
-          <button className="glass-btn" onClick={() => navigate("programmes")}>
-            View programmes <ArrowUpRight size={14} />
-          </button>
-          <button className="glass-btn" onClick={() => navigate("timeline")}>
-            Procurement timeline <ArrowUpRight size={14} />
-          </button>
-        </div>
-        <div className="force-modernization">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">SELECTED DOMAIN / MODERNIZATION</span>
-              <h2>Source-backed programme records</h2>
-            </div>
-            <button className="quiet-btn" onClick={() => navigate("programmes")}>
-              Open programme ledger <ChevronRight size={14} />
-            </button>
-          </div>
-          <p className="equipment-note">
-            The programme ledger uses source records and stated stages. It does not
-            display unsourced progress percentages.
-          </p>
-        </div>
-      </article>
-    </section>
-    );
-  };
+  // Backward compatibility for old #forces links: India is now the Overview, not a separate page.
+  const Forces = () => <Overview />;
   const Pipeline = () => (
     <section className="page-section">
       <div className="page-hero">
@@ -1827,7 +1749,8 @@ function App({
       <EquipmentDataExplorer />
     </section>
   );
-  const Inventory = () => <DefenceCatalogue />;
+  const inventoryService = activeForce === "air-force" ? "Air Force" : activeForce === "navy" ? "Navy" : activeForce === "army" ? "Army" : "All";
+  const Inventory = () => <DefenceCatalogue initialService={inventoryService} />;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Skip to main content</a>

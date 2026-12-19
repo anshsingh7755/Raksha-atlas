@@ -1,9 +1,9 @@
 # Raksha Atlas — Living Project Handoff
 
-> **Last documentation update: 29 November 2026**  
+> **Last documentation update: 19 December 2026**  
 > **Repository:** `anshsingh7755/Raksha-atlas`  
-> **Active branch:** `work/vercel-api-adaptation`  
-> **Latest confirmed GitHub HEAD at handoff preparation:** `2fef0993f52aed9b7f13503f6cf28681c0ff6305`  
+> **Active branch:** `feature/india-defence-intelligence-refresh`  
+> **Latest confirmed code implementation commit:** `0080b6c30539d6acecb63a0e1dd235e078fd7700`  
 > **Purpose of this file:** the authoritative restart point for a new ChatGPT conversation. Read this file, then inspect the actual Git branch/status before editing code.
 
 ## Current position — 29 November 2026
@@ -288,3 +288,116 @@ Next:
 7. Only then deploy the service for laptop-independent operation.
 
 **Safety rule:** a Telegram message is an intelligence lead, not proof. Preserve the original wording and provenance; distinguish official confirmation, attributed reporting, estimates and unverified claims. Never silently replace existing canonical facts.
+
+## India defence intelligence refresh — 19 December 2026
+
+A new working branch, `feature/india-defence-intelligence-refresh`, was created from `work/vercel-api-adaptation` for the India-focused product refresh. The low-level design is `docs/architecture/INDIA-DEFENCE-INTELLIGENCE-LLD.md`.
+
+### Implemented in this branch so far
+- Added the India Defence Intelligence LLD covering country profile, Air Force, Navy, Army, equipment dossiers, lifecycle/data rules, visual system, component boundaries and delivery sequence.
+- Added a compact inventory table/card layout switch to the existing `DefenceCatalogue`.
+- Added filtered record summary metrics and expandable table-row dossier details using existing inventory API fields.
+- Added deep-navy table styling and responsive summary layout.
+- Reorganised primary navigation to surface India, Inventory, Equipment, Programmes, Theatre Atlas, Intelligence and Sources while retaining existing routes; added the Equipment register to direct hash-route restoration.
+- Preserved the existing Overview, AMCA hero, radar, Atlas, Theatre Atlas, and existing news/article features.
+- Updated root README with the work-in-progress handoff note.
+
+### Not yet implemented / not verified
+- Full India country profile and service-specific overview pages.
+- Dedicated full equipment dossier route with image credits, technical specs, lifecycle history and append-only update log.
+- Full fleet event/evolution data validation, service category coverage and base directory review.
+- Navigation reorganisation and final visual harmonisation across every non-home module.
+- Local build, automated tests, browser checks and deployment. GitHub file commits are not proof of successful runtime validation.
+
+### Immediate continuation
+1. Inspect this branch's current diff and run `npm run build` and `npm test` locally.
+2. Fix any TypeScript/JSX or responsive regressions before adding more UI.
+3. Continue with service overview summaries and equipment dossier routing, using only supported fields from `server/inventory.json` and existing APIs.
+4. Validate every numeric total, source date, image attribution and lifecycle bucket before presenting it as fact.
+
+
+## Latest handoff
+
+- Service workspace inventory actions now open the shared catalogue pre-filtered to the selected Army, Navy or Air Force; no duplicate service data store was introduced.
+
+
+## India country profile implementation — 19 December 2026
+
+### Implemented in the working branch
+- Added the India country/service profile view at `src/features/country/IndiaCountryProfile.tsx` with responsive styles in `india-country-profile.css`.
+- Replaced the previous loose Forces page content with an India country file: service selector for Army, Navy and Air Force; catalogue coverage metrics; service category composition; service-filtered acquisition entries; and platform cards with expandable evidence/specification details.
+- Connected each service's full-inventory action to the existing shared `DefenceCatalogue` with the selected service filter.
+- Reused `/api/inventory` and `/api/future-procurement`; no new mock endpoint or duplicate data store was added.
+- Added `equipment-images.ts` with exact platform-name mappings for an initial set of Tejas, Su-30MKI, INS Vikrant, Kalvari, T-90 Bhishma, Arjun and BMP-2 images. Image cards display creator/licence/source-page attribution. Unmatched platforms use an explicit placeholder; this is a starter image set, not complete coverage.
+- Enabled `.github/workflows/validate.yml` for pushes to this feature branch and PRs targeting `work/vercel-api-adaptation`, so the branch can receive the repository validation suite.
+- Existing Overview/AMCA hero, Radar, Theatre Atlas, programme and article features remain in place.
+
+### Validation status
+- User-provided local baseline before this slice: `npm test` reported 49 tests passed, 0 failed.
+- The new India profile commits have not yet been run through local `npm run build`, `npm test` or browser testing. Do not claim this slice is validated or deployed until those checks complete.
+- Local execution must be performed in the user's Windows checkout or via a successful CI workflow; the GitHub file-edit connector does not execute the app in the user's local environment.
+
+### Next implementation
+1. Run build and tests; fix any TypeScript/JSX issues.
+2. Upgrade the shared catalogue into platform image cards and a full dossier view with precise per-platform image attribution.
+3. Expand platform coverage and service categories without inventing counts.
+4. Add source-backed country context, budget/economy, industry, fleet events/evolution and methodology panels.
+5. Review the visual system on desktop and mobile; keep production untouched until approval.
+
+
+### Equipment dossier implementation — 19 December 2026
+- Added `src/features/catalogue/EquipmentDossier.tsx` and responsive dossier styles in `catalogue.css`.
+- Inventory table rows and card titles now open a dossier view with identity, service/category, role, manufacturer, origin, lifecycle, quantity, procurement/induction year, technical profile, source confidence and data limitations.
+- Dossier imagery uses the exact-match image manifest and displays image attribution; unsupported fields remain explicitly unavailable.
+- This is an in-app detail view, not yet a shareable URL route. Dedicated deep links, update history and full image gallery remain follow-up work.
+- Latest preview deployment and CI checks must be checked against the newest branch HEAD before declaring validation complete.
+
+
+## Site-wide India-first redesign — 19 December 2026
+
+### User's corrected requirement (supersedes the earlier separate-country-page approach)
+The whole Raksha Atlas website must be India-specific. Do not add an India page alongside a global country website. India is the default and only country context across all primary modules.
+
+### Primary navigation and content map
+- Overview
+- Inventory
+- Equipment
+- Programmes
+- Theatre Atlas
+- Articles
+- Sources
+
+### Implemented in the current feature branch
+- Moved the India country/service profile into the existing Overview immediately after the preserved AMCA hero.
+- Removed the separate India label from primary navigation. Legacy `#forces` links resolve to Overview for compatibility.
+- Removed the three hardcoded headline aircraft / naval / personnel figures from Overview; they lacked an adequate data-definition and provenance contract.
+- Changed the primary nav label from Intelligence to Articles while retaining the existing Signals/articles route and review workflow.
+- Changed the Overview service cards to open the shared Inventory with the selected Army, Navy or Air Force filter.
+- Preserved the AMCA hero and did not edit the Theatre Atlas component, map data, styles or route.
+- Tightened Inventory masthead, service selectors, stat rows, platform cards and spacing for a denser reference-style layout; aligned its accent palette to blue steel/cyan.
+- Rewrote the India LLD to define site-wide scope, Overview content, service-first inventory, equipment taxonomy, public base-directory requirements, strict data integrity and Theatre Atlas no-touch boundary.
+- Updated root README and this handoff.
+
+### Data and safety constraints
+- Existing JSON data, database schemas, APIs, programme records, article records, source registry, evidence metadata and image attributions are retained.
+- No schema migration, database normalization, bulk rewrite, record deletion or re-keying was performed.
+- No unsupported force totals, rankings, personnel figures, budget figures, base locations or technical specifications may be invented.
+- Inventory-record counts must not be described as national equipment totals.
+- Active, stored/reserve, ordered/contracted, planned, prototype, retired and lost states must remain separate.
+- Air-base and naval-base directories are planned as public, source-backed reference datasets only; exclude sensitive coordinates, deployment and readiness details.
+- Theatre Atlas is a strict no-touch area for this redesign.
+
+### Validation / preview
+- The user reported a pre-change local baseline of 49 tests passing and 0 failing.
+- The latest code changes have not yet been executed in a local runtime or fully validated by build, tests and browser review.
+- The chat execution environment previously could not resolve GitHub, so local execution must be confirmed through the user's Windows checkout or a successful CI/preview run.
+- PR #2 remains open and draft; production is not changed. Do not merge until the complete redesign slice passes build, tests, responsive review and the user approves.
+
+### Next work, in order
+1. Complete the Overview national military-power data model: sourced ranking methodology, active/reserve personnel, budget/GDP context, Army/Navy/Air Force strength, bases and defence industry. Each metric needs unit, definition, as-of date, source and confidence.
+2. Expand the Inventory categories and validate platform coverage for all three services; add public air-base and naval-base directories with provenance.
+3. Complete equipment image matching, dossier specifications, service/lifecycle history and shareable equipment routes.
+4. Refine Programmes and procurement cross-links without duplicating data.
+5. Relabel and organize Articles while retaining review/ingestion state; consolidate Sources and methodology.
+6. Run build, tests, API checks, desktop/mobile browser review and verify that Theatre Atlas is unchanged.
+7. Only after schema audit, propose any database optimization as a separate reversible migration with backup and data-parity checks.
