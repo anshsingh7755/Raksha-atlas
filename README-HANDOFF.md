@@ -1,9 +1,9 @@
 # Raksha Atlas — Living Project Handoff
 
-> **Last documentation update: 29 November 2026**  
+> **Last documentation update: 19 December 2026**  
 > **Repository:** `anshsingh7755/Raksha-atlas`  
-> **Active branch:** `work/vercel-api-adaptation`  
-> **Latest confirmed GitHub HEAD at handoff preparation:** `2fef0993f52aed9b7f13503f6cf28681c0ff6305`  
+> **Active branch:** `feature/india-defence-intelligence-refresh`  
+> **Latest confirmed code implementation commit:** `0080b6c30539d6acecb63a0e1dd235e078fd7700`  
 > **Purpose of this file:** the authoritative restart point for a new ChatGPT conversation. Read this file, then inspect the actual Git branch/status before editing code.
 
 ## Current position — 29 November 2026
@@ -351,3 +351,53 @@ A new working branch, `feature/india-defence-intelligence-refresh`, was created 
 - Dossier imagery uses the exact-match image manifest and displays image attribution; unsupported fields remain explicitly unavailable.
 - This is an in-app detail view, not yet a shareable URL route. Dedicated deep links, update history and full image gallery remain follow-up work.
 - Latest preview deployment and CI checks must be checked against the newest branch HEAD before declaring validation complete.
+
+
+## Site-wide India-first redesign — 19 December 2026
+
+### User's corrected requirement (supersedes the earlier separate-country-page approach)
+The whole Raksha Atlas website must be India-specific. Do not add an India page alongside a global country website. India is the default and only country context across all primary modules.
+
+### Primary navigation and content map
+- Overview
+- Inventory
+- Equipment
+- Programmes
+- Theatre Atlas
+- Articles
+- Sources
+
+### Implemented in the current feature branch
+- Moved the India country/service profile into the existing Overview immediately after the preserved AMCA hero.
+- Removed the separate India label from primary navigation. Legacy `#forces` links resolve to Overview for compatibility.
+- Removed the three hardcoded headline aircraft / naval / personnel figures from Overview; they lacked an adequate data-definition and provenance contract.
+- Changed the primary nav label from Intelligence to Articles while retaining the existing Signals/articles route and review workflow.
+- Changed the Overview service cards to open the shared Inventory with the selected Army, Navy or Air Force filter.
+- Preserved the AMCA hero and did not edit the Theatre Atlas component, map data, styles or route.
+- Tightened Inventory masthead, service selectors, stat rows, platform cards and spacing for a denser reference-style layout; aligned its accent palette to blue steel/cyan.
+- Rewrote the India LLD to define site-wide scope, Overview content, service-first inventory, equipment taxonomy, public base-directory requirements, strict data integrity and Theatre Atlas no-touch boundary.
+- Updated root README and this handoff.
+
+### Data and safety constraints
+- Existing JSON data, database schemas, APIs, programme records, article records, source registry, evidence metadata and image attributions are retained.
+- No schema migration, database normalization, bulk rewrite, record deletion or re-keying was performed.
+- No unsupported force totals, rankings, personnel figures, budget figures, base locations or technical specifications may be invented.
+- Inventory-record counts must not be described as national equipment totals.
+- Active, stored/reserve, ordered/contracted, planned, prototype, retired and lost states must remain separate.
+- Air-base and naval-base directories are planned as public, source-backed reference datasets only; exclude sensitive coordinates, deployment and readiness details.
+- Theatre Atlas is a strict no-touch area for this redesign.
+
+### Validation / preview
+- The user reported a pre-change local baseline of 49 tests passing and 0 failing.
+- The latest code changes have not yet been executed in a local runtime or fully validated by build, tests and browser review.
+- The chat execution environment previously could not resolve GitHub, so local execution must be confirmed through the user's Windows checkout or a successful CI/preview run.
+- PR #2 remains open and draft; production is not changed. Do not merge until the complete redesign slice passes build, tests, responsive review and the user approves.
+
+### Next work, in order
+1. Complete the Overview national military-power data model: sourced ranking methodology, active/reserve personnel, budget/GDP context, Army/Navy/Air Force strength, bases and defence industry. Each metric needs unit, definition, as-of date, source and confidence.
+2. Expand the Inventory categories and validate platform coverage for all three services; add public air-base and naval-base directories with provenance.
+3. Complete equipment image matching, dossier specifications, service/lifecycle history and shareable equipment routes.
+4. Refine Programmes and procurement cross-links without duplicating data.
+5. Relabel and organize Articles while retaining review/ingestion state; consolidate Sources and methodology.
+6. Run build, tests, API checks, desktop/mobile browser review and verify that Theatre Atlas is unchanged.
+7. Only after schema audit, propose any database optimization as a separate reversible migration with backup and data-parity checks.
