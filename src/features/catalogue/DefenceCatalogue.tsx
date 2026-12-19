@@ -188,7 +188,7 @@ export default function DefenceCatalogue() {
       </article>)}
     </div>}
     {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
-    {selectedProfile && <EquipmentProfile item={selectedProfile} image={imageForPlatform(selectedProfile)} onClose={() => setSelectedProfile(null)} />}
+    {selectedProfile && <EquipmentProfile item={selectedProfile} onClose={() => setSelectedProfile(null)} />}
     {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
     <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
   </section>;
