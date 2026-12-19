@@ -123,6 +123,13 @@ Copy this prompt into a new conversation and provide the current repository stat
 Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the current branch and git status, and preserve all existing local changes. The active product is the root Vite/React website with the Node.js API. Prioritize website content and Phase 0 validation. Theatre Atlas core map systems are implemented, but verify map data and behavior before calling them complete. Do not assume migrations, tests, deployment or cutover have passed. Make only the requested changes, run the relevant checks, and update the handoff with verified results.
 ```
 
+## Current UI refresh — India defence intelligence
+
+- Added the India-focused low-level design at [INDIA-DEFENCE-INTELLIGENCE-LLD.md](docs/architecture/INDIA-DEFENCE-INTELLIGENCE-LLD.md).
+- Started the first implementation slice in the existing Vite/React application: compact inventory table/card toggle, lifecycle-aware summary counts, expandable equipment dossier rows and a consistent deep-navy reference-table treatment.
+- Preserved the existing overview hero, radar, Atlas and Theatre Atlas; articles remain secondary and existing routes/data are retained.
+- Implementation is in progress on `feature/india-defence-intelligence-refresh`; build, tests and browser validation have not yet been run. Do not treat this branch as deployed.
+
 ## Project references
 
 - [Detailed project handoff](README-HANDOFF.md)
