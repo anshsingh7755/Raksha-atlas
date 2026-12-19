@@ -27,6 +27,8 @@ The current product brings together these public-information areas:
 The presence of a feature does not mean every record is complete or independently verified. Check each page's sources and status labels.
 
 ## Current status and remaining work
+- **External equipment observations:** GlobalMilitary.net India aircraft/operator snapshot is stored separately with source attribution and can be imported into `equipment_source_observations`; it does not overwrite canonical inventory. Run `npm run db:import:globalmilitary` for a dry run, or add `-- --apply` with `DATABASE_URL` to import.
+
 
 ### Implemented foundations
 
