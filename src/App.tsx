@@ -1507,12 +1507,12 @@ function App({
 
   const navigationItems: Array<[View, string]> = [
     ["overview", "Overview"],
-    ["atlas", "Theatre Atlas"],
+    ["forces", "India"],
     ["inventory", "Inventory"],
+    ["register", "Equipment"],
     ["programmes", "Programmes"],
-    ["signals", "Articles"],
-    ["briefs", "Briefs"],
-    ["documents", "Documents"],
+    ["atlas", "Theatre Atlas"],
+    ["signals", "Intelligence"],
     ["sources", "Sources"],
   ];
   const Header = () => (
