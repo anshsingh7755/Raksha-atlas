@@ -142,4 +142,7 @@ Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the cu
 
 ## Latest implementation note
 
-- Connected the Army, Navy and Air Force workspace selection to the shared inventory catalogue so each service opens with its own filter applied.
+- Connected Army, Navy and Air Force workspace selection to the shared inventory catalogue so each service opens with its own filter applied.
+- Added the India country/service profile dashboard: catalogue coverage KPIs, service tabs, category composition, service-specific procurement entries and evidence-aware platform cards. The existing overview/AMCA hero, Radar and Theatre Atlas remain untouched.
+- Added responsive compact navy styling and linked the India profile to the service-filtered inventory.
+- Build, automated tests and browser validation for this new slice are still pending; do not treat GitHub commits as runtime validation.
