@@ -2,7 +2,7 @@ name: Validate Raksha Atlas
 
 on:
   push:
-    branches: [work/step-1-foundation]
+    branches: [work/step-1-foundation, work/vercel-api-adaptation, feature/india-defence-intelligence-refresh]
   pull_request:
     branches: [work/step-1-foundation]
 
