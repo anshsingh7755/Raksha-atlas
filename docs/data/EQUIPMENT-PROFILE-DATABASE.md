@@ -57,6 +57,20 @@ Use only fields applicable to the platform. Do not force one universal specifica
 
 The current canonical file contains **363 records**: Army 145, Navy 121 and Air Force 86 (352 across the three armed services), plus 11 records across Joint, Space, Cyber and Intelligence domains. **161 records contain a technicalProfile object** and 202 do not yet have one. The JSON snapshot has no inline imageUrl fields; the active API may enrich records from the separate platform register. These are coverage counts, not claims that all populated technical profiles are complete or fully sourced.
 
+## Visual profile coverage
+
+- The catalogue is not a gallery detached from the register. Each profile is opened from its stable inventory record ID.
+- Every record receives a family-specific visual. Named side-profile drawings are provided for major platforms (including Tejas, Su-30MKI, Rafale, Mirage 2000, Jaguar, C-17, C-130J, C-295, Chinook, Apache, Dhruv/Prachand, Arjun, T-72/T-90, BMP-2, K9, Pinaka, Vikrant, Arihant, Kalvari, destroyers and frigates). These are explanatory original vectors, not engineering-scale plans.
+- Ten exact-name photo assets are registered with a direct file page, credit, and licence. A photograph is not attached to a different variant or whole category merely because the names are similar.
+- Photo requests can be rate-limited by remote hosts. If the image fails, the renderer falls back to the matching vector silhouette. This does not alter the inventory record.
+- The remaining catalogue uses the closest relevant class silhouette until a genuinely matching, licensed image is sourced.
+
+## Category field dictionary
+
+The runtime field dictionary is in `src/features/catalogue/profile-schema.ts`. It supplies distinct field sets for combat aircraft, general aircraft, helicopters, surface vessels, submarines, tanks/armour, military vehicles, artillery, missiles, radar/sensors, uncrewed systems and specialist support systems.
+
+Every dossier reports the number of category fields currently present in that specific record. Missing values are labelled **Not yet populated**, not zero and not “does not exist”. Existing raw fields that do not map to the standard dictionary remain visible as additional recorded fields.
+
 ## Current implementation status
 
 - The shared dossier view is available for every record returned by the common inventory API.
