@@ -35,7 +35,7 @@ const equipmentDomain = (item: InventoryItem) => {
   const value = `${item.category} ${item.platform} ${item.role}`.toLowerCase();
   if (/submarine|submersible/.test(value)) return "Submarine forces";
   if (/frigate|destroyer|corvette|aircraft carrier|landing ship|landing craft|patrol vessel|surface vessel|shipborne|warship|naval mine|uncrewed surface|unmanned surface/.test(value)) return "Surface fleet & naval systems";
-  if (/fighter aircraft|combat aircraft|trainer aircraft|transport aircraft|helicopter|aircraft|aerial refuell|maritime patrol aircraft|awacs|ae\s*&\s*c|uav|ucav|drone|remotely piloted|pseudo-satellite|rpas/.test(value)) return "Aviation & uncrewed air systems";
+  if (/fighter trainer|fighter aircraft|combat aircraft|trainer aircraft|trainer|transport aircraft|helicopter|aircraft|aerial refuell|maritime patrol aircraft|awacs|ae\s*&\s*c|uav|ucav|drone|remotely piloted|pseudo-satellite|rpas/.test(value)) return "Aviation & uncrewed air systems";
   if (/artillery|howitzer|rocket artillery|mortar|gun system|naval gun/.test(value)) return "Artillery & fires";
   if (/missile|rocket|air defence|anti-tank guided|torpedo|loitering munition|munition|counter-uas|mine/.test(value)) return "Missiles & air defence";
   if (/tank|armou?r|vehicle|mobility|ifv|apc|tracked|all-terrain|atv|bridge|recovery|logistics|truck|pickup/.test(value)) return "Land vehicles & armour";
