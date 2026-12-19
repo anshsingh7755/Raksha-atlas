@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import EquipmentProfileVisual from "./EquipmentProfileVisual";
+import { getEquipmentProfileSchema } from "./profile-schema";
 import { ArrowUpRight, X, ShieldCheck, CalendarDays, Globe2, Factory, Crosshair, Info } from "lucide-react";
 
 type InventoryItem = {
@@ -30,7 +31,10 @@ export default function EquipmentProfile({ item, onClose }: Props) {
     ["Procurement year", item.procurementYear, CalendarDays],
     ["Induction year", item.inductedYear, CalendarDays],
   ] as const;
-  const specifications = Object.entries(item.technicalProfile || {}).filter(([key, value]) => key !== "manufacturer" && Boolean(value));
+  const profileSchema = getEquipmentProfileSchema(item);
+  const mappedTechnicalKeys = new Set(profileSchema.fields.map(field => field.matchedKey).filter((key): key is string => Boolean(key)));
+  const additionalTechnical = Object.entries(item.technicalProfile || {}).filter(([key, value]) => key !== "manufacturer" && Boolean(value) && !mappedTechnicalKeys.has(key));
+  const specGroups = Array.from(new Set(profileSchema.fields.map(field => field.group))).map(group => ({ group, fields: profileSchema.fields.filter(field => field.group === group) }));
   const quantityLabel = item.quantityStatus === "in_service" ? "Publicly listed quantity" : "Quantity attached to this record";
 
   return <div className="equipment-dossier-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
@@ -70,7 +74,25 @@ export default function EquipmentProfile({ item, onClose }: Props) {
         </section>
         <section className="equipment-dossier-section">
           <div className="equipment-dossier-section-heading"><span>03 / TECHNICAL DATA</span><h3>Specifications</h3></div>
-          {specifications.length ? <div className="equipment-dossier-spec-list">{specifications.map(([key,value]) => <div key={key}><span>{humanize(key)}</span><strong>{value}</strong></div>)}</div> : <p className="equipment-dossier-caveat">Detailed technical specifications have not yet been added to this record. This section will only show values backed by a cited public source; no performance figures are inferred.</p>}
+          <div className="equipment-dossier-schema-intro">
+            <strong>{profileSchema.label}</strong>
+            <span>{profileSchema.coverageText}</span>
+          </div>
+          <p className="equipment-dossier-schema-summary">{profileSchema.summary}</p>
+          {specGroups.map(group => <div className="equipment-dossier-spec-group" key={group.group}>
+            <h4>{group.group}</h4>
+            <div className="equipment-dossier-spec-list">
+              {group.fields.map(spec => <div className={spec.present ? "is-recorded" : "is-unpopulated"} key={spec.label}>
+                <span>{spec.label}{spec.unit && <small>{spec.unit}</small>}</span>
+                {spec.present ? <strong>{spec.value}</strong> : <em>Not yet populated</em>}
+              </div>)}
+            </div>
+          </div>)}
+          {additionalTechnical.length > 0 && <div className="equipment-dossier-extra-specs">
+            <h4>Additional recorded fields</h4>
+            <div className="equipment-dossier-spec-list">{additionalTechnical.map(([key,value]) => <div key={key}><span>{humanize(key)}</span><strong>{value}</strong></div>)}</div>
+          </div>}
+          <p className="equipment-dossier-caveat">An unpopulated field is a data-collection gap, not a claim that the capability does not exist or is undisclosed. Values are added only after source review; speed, range, payload and operating figures must retain their original definitions.</p>
         </section>
         <section className="equipment-dossier-section">
           <div className="equipment-dossier-section-heading"><span>04 / SERVICE & LIFECYCLE</span><h3>Acquisition and service history</h3></div>
