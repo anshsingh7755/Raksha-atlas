@@ -44,6 +44,61 @@ const imageForPlatform = (item: InventoryItem) =>
   item.imageUrl || visualReferences.find(({ match }) => match.test([item.platform,item.category,item.role,item.variant || ""].join(" ")))?.src;
 
 
+type SourceAircraftObservation = {
+  id: string; operator: string; category: string; platform: string; origin: string;
+  activeCount: number | null; yearOverYearChange: number | null; orderedCount: number | null;
+};
+function SourceSnapshotPanel() {
+  const [items, setItems] = useState<SourceAircraftObservation[]>([]);
+  const [operator, setOperator] = useState("Indian Air Force");
+  const [query, setQuery] = useState("");
+  const [source, setSource] = useState<{ name: string; url: string; updatedAt: string } | null>(null);
+  const [summary, setSummary] = useState<{ reportedTotalAircraft: number; reportedOnOrder: number; reportedAircraftTypes: number } | null>(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    apiGet<{ items?: SourceAircraftObservation[]; source?: typeof source; summary?: typeof summary }>("/api/source-observations/aircraft")
+      .then((data) => { setItems(data.items ?? []); setSource(data.source ?? null); setSummary(data.summary ?? null); })
+      .catch(() => setItems([])).finally(() => setLoading(false));
+  }, []);
+  const visible = items.filter((item) =>
+    (operator === "All operators" || item.operator === operator) &&
+    [item.platform, item.category, item.origin].join(" ").toLowerCase().includes(query.toLowerCase())
+  );
+  return (
+    <details className="source-snapshot">
+      <summary>
+        <span><strong>External source snapshot</strong><small>GlobalMilitary.net · source-reported aircraft rows · not merged into verified inventory</small></span>
+        <span className="source-snapshot-count">{loading ? "Loading…" : `${items.length} rows`}</span>
+      </summary>
+      <div className="source-snapshot-body">
+        <div className="source-snapshot-meta">
+          <span>{summary ? `${summary.reportedTotalAircraft.toLocaleString("en-IN")} aircraft reported` : "Source totals unavailable"}</span>
+          <span>{summary ? `+${summary.reportedOnOrder.toLocaleString("en-IN")} on order` : ""}</span>
+          <span>{summary ? `${summary.reportedAircraftTypes} types` : ""}</span>
+          {source && <a href={source.url} target="_blank" rel="noreferrer">Source · updated {source.updatedAt} <ArrowUpRight size={12}/></a>}
+        </div>
+        <div className="source-snapshot-filters">
+          <select value={operator} onChange={(event) => setOperator(event.target.value)} aria-label="Filter source observations by operator">
+            <option>Indian Air Force</option><option>Indian Army Aviation</option><option>Indian Navy</option><option>All operators</option>
+          </select>
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search aircraft or origin" aria-label="Search source observations"/>
+          <span>{visible.length} results</span>
+        </div>
+        <div className="source-snapshot-table-wrap">
+          <table className="source-snapshot-table">
+            <thead><tr><th>Platform</th><th>Operator</th><th>Type</th><th>Origin</th><th>Active</th><th>YoY</th><th>Ordered</th></tr></thead>
+            <tbody>{visible.map((item) => <tr key={item.id}>
+              <td>{item.platform}</td><td>{item.operator}</td><td>{item.category}</td><td>{item.origin}</td>
+              <td>{item.activeCount ?? "—"}</td><td>{item.yearOverYearChange == null ? "—" : item.yearOverYearChange > 0 ? `+${item.yearOverYearChange}` : item.yearOverYearChange}</td><td>{item.orderedCount ?? "—"}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="source-snapshot-note">Third-party reference only. Blank values are unknown, not zero. Operator rows may overlap; do not add them into a national total. Verify against official releases before changing the canonical inventory.</p>
+      </div>
+    </details>
+  );
+}
+
 export default function DefenceCatalogue() {
   const [mode, setMode] = useState<Mode>("inventory");
   const [service, setService] = useState<Service>("All");
@@ -133,6 +188,8 @@ export default function DefenceCatalogue() {
       <div><span>FORCE COVERAGE</span><strong>03</strong><small>Army · Navy · Air Force</small></div>
       <div><span>DATA STANDARD</span><strong>OPEN</strong><small>Public sources only</small></div>
     </div>
+
+    <SourceSnapshotPanel />
 
     <div className="catalogue-section-heading">
       <div><span className="catalogue-eyebrow">01 / SERVICE DIRECTORY</span><h2>Choose a <em>service.</em></h2></div>
