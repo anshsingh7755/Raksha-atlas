@@ -242,8 +242,9 @@ export function getEquipmentProfileSchema(item: EquipmentProfileRecord) {
   let family: string;
   if (/submarine|submersible/.test(value)) family = "submarine";
   else if (/aircraft carrier|frigate|destroyer|corvette|warship|surface vessel|landing ship|landing craft|patrol vessel|survey vessel|harbour tug|naval mine|shipborne/.test(value)) family = /landing craft|interceptor craft|fast attack craft|shallow water|harbour tug/.test(value) ? "surface" : "surface";
-  else if (/fighter aircraft|combat aircraft|trainer aircraft|transport aircraft|maritime patrol aircraft|reconnaissance aircraft|aerial refuelling|refueller|tanker|awacs|ae\s*&\s*c|light transport|strategic transport|tactical transport|aircraft/.test(value)) family = "fighter";
   else if (/helicopter|rotary/.test(value)) family = "helicopter";
+  else if (/fighter|combat aircraft|multirole fighter|strike aircraft|tejas|rafale|su-30|mig-|mirage|jaguar|amca/.test(value)) family = "fighter";
+  else if (/aircraft|aerial refuelling|refueller|tanker|awacs|ae\\s*&\\s*c|light transport|strategic transport|tactical transport/.test(value)) family = "aircraft";
   else if (/drone|uav|ucav|uncrewed aerial|unmanned aerial|remotely piloted|rpas|pseudo-satellite|uncrewed surface|unmanned surface/.test(value)) family = "unmanned";
   else if (/artillery|howitzer|rocket artillery|multiple rocket|mortar|gun system|naval gun/.test(value)) family = "artillery";
   else if (/missile|air defence|anti-tank guided|torpedo|loitering munition|munition|counter-uas|mine|rocket/.test(value)) family = "missile";
