@@ -155,3 +155,32 @@ html[data-theme="light"] .catalogue-empty{color:#34445f;border-color:rgba(42,65,
 .aerospace-feature-card small{font-size:11px;color:#e2e8f4}
 @media(max-width:800px){.aerospace-feature-heading{grid-template-columns:1fr}.aerospace-feature-grid{grid-template-columns:1fr}.aerospace-feature-card{min-height:220px}}
 @media(max-width:520px){.catalogue-aerospace-feature{padding:16px}.platform-card-content h3{font-size:21px}}
+
+/* India inventory workspace: compact reference-table treatment */
+.catalogue-inventory-pulse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 10px;border:1px solid rgba(145,170,190,.2);background:#172738}
+.catalogue-inventory-pulse>div{display:grid;gap:6px;padding:13px 17px;border-right:1px solid rgba(145,170,190,.16)}
+.catalogue-inventory-pulse>div:last-child{border:0}
+.catalogue-inventory-pulse span{font:8px "DM Mono";letter-spacing:.1em;color:#8da5b7}
+.catalogue-inventory-pulse strong{font:600 21px "Space Grotesk";color:#e5edf3}
+.catalogue-results-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.catalogue-inventory-table-wrap{width:100%;overflow:auto;border:1px solid rgba(145,170,190,.2);background:#142333}
+.catalogue-inventory-table{width:100%;border-collapse:collapse;min-width:850px;text-align:left}
+.catalogue-inventory-table th{padding:12px 13px;background:#1b2d40;color:#91aabd;font:8px "DM Mono";letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.catalogue-inventory-table td{padding:12px 13px;border-top:1px solid rgba(145,170,190,.16);color:#dce6ed;font-size:11px;vertical-align:middle}
+.catalogue-inventory-table tbody tr:hover{background:rgba(75,151,190,.1)}
+.catalogue-inventory-table td>small,.catalogue-row-dossier summary small{display:block;margin-top:4px;color:#8299aa;font:8px "DM Mono"}
+.catalogue-inventory-table a{display:inline-flex;align-items:center;gap:5px;color:#77c6eb;text-decoration:none;font:9px "DM Mono"}
+.catalogue-row-dossier summary{cursor:pointer;color:#79c8ef;font-weight:600;list-style:none}
+.catalogue-row-dossier summary::-webkit-details-marker{display:none}
+.catalogue-row-dossier summary:after{content:"＋";float:right;color:#8ca9bb}
+.catalogue-row-dossier[open] summary:after{content:"−"}
+.catalogue-row-details{min-width:250px;max-width:520px;padding:10px 0 3px;color:#aebfca;font-size:10px;line-height:1.55}
+.catalogue-row-details p{margin:7px 0}
+.catalogue-row-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.catalogue-row-details dl div{padding:7px;background:rgba(255,255,255,.035)}
+.catalogue-row-details dt{color:#819caf;font:8px "DM Mono";text-transform:uppercase}
+.catalogue-row-details dd{margin:3px 0 0;color:#e0e9ef;font-size:10px}
+.catalogue-row-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;padding:8px 0}
+.catalogue-row-specs span{overflow-wrap:anywhere}
+.catalogue-row-caveat{color:#d9bd8a}
+@media(max-width:700px){.catalogue-inventory-pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.catalogue-inventory-pulse>div:nth-child(2){border-right:0}.catalogue-inventory-pulse>div:nth-child(-n+2){border-bottom:1px solid rgba(145,170,190,.16)}.catalogue-results-actions{width:100%;justify-content:space-between}}
