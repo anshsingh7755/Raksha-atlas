@@ -288,3 +288,28 @@ Next:
 7. Only then deploy the service for laptop-independent operation.
 
 **Safety rule:** a Telegram message is an intelligence lead, not proof. Preserve the original wording and provenance; distinguish official confirmation, attributed reporting, estimates and unverified claims. Never silently replace existing canonical facts.
+
+## India defence intelligence refresh — 19 December 2026
+
+A new working branch, `feature/india-defence-intelligence-refresh`, was created from `work/vercel-api-adaptation` for the India-focused product refresh. The low-level design is `docs/architecture/INDIA-DEFENCE-INTELLIGENCE-LLD.md`.
+
+### Implemented in this branch so far
+- Added the India Defence Intelligence LLD covering country profile, Air Force, Navy, Army, equipment dossiers, lifecycle/data rules, visual system, component boundaries and delivery sequence.
+- Added a compact inventory table/card layout switch to the existing `DefenceCatalogue`.
+- Added filtered record summary metrics and expandable table-row dossier details using existing inventory API fields.
+- Added deep-navy table styling and responsive summary layout.
+- Preserved the existing Overview, AMCA hero, radar, Atlas, Theatre Atlas, and existing news/article features.
+- Updated root README with the work-in-progress handoff note.
+
+### Not yet implemented / not verified
+- Full India country profile and service-specific overview pages.
+- Dedicated full equipment dossier route with image credits, technical specs, lifecycle history and append-only update log.
+- Full fleet event/evolution data validation, service category coverage and base directory review.
+- Navigation reorganisation and final visual harmonisation across every non-home module.
+- Local build, automated tests, browser checks and deployment. GitHub file commits are not proof of successful runtime validation.
+
+### Immediate continuation
+1. Inspect this branch's current diff and run `npm run build` and `npm test` locally.
+2. Fix any TypeScript/JSX or responsive regressions before adding more UI.
+3. Continue with service overview summaries and equipment dossier routing, using only supported fields from `server/inventory.json` and existing APIs.
+4. Validate every numeric total, source date, image attribution and lifecycle bucket before presenting it as fact.
