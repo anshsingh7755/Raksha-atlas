@@ -1366,6 +1366,7 @@ function App({
           "signals",
           "sources",
           "inventory",
+          "register",
           "timeline",
           "watch",
           "pib",
