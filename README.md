@@ -13,7 +13,15 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 
 ## Latest change note
 
-- Added reusable detailed equipment dossiers for every inventory record across Army, Navy and Air Force; the canonical source remains `server/inventory.json`. See [equipment profile database standard](docs/data/EQUIPMENT-PROFILE-DATABASE.md).
+- Added a service-wide equipment register with a compact service/domain-grouped table, list/card switch, source-aware dossier for each record, category-specific specification checklist, and named-platform side-profile drawings. The canonical source remains `server/inventory.json`; all 363 records load into the common dossier. See [equipment profile database standard](docs/data/EQUIPMENT-PROFILE-DATABASE.md).
+
+## Equipment catalogue implementation note
+
+- **Dataset snapshot:** 363 inventory records: Army 145, Navy 121, Air Force 86, and Joint/Space/Cyber/Intelligence 11. These are catalogue records, not active fleet totals.
+- **Profile data coverage:** 161 records currently contain a non-empty `technicalProfile` object; 202 do not. The 161 objects are not necessarily complete specification sheets. The dossier now presents the right family-specific field checklist and labels missing values as not yet populated.
+- **Visual coverage:** 10 exact-name reference-photo assets have attribution/licence records. Frequently referenced platforms have individual vector side profiles; other equipment uses a category-specific representative silhouette, labelled not-to-scale. This is not yet 363 individually sourced photographs or engineering drawings.
+- **Local validation:** `npm run build` passed; `npm test` passed (49/49). `npm run dev:full` was started and the Inventory page and an equipment dossier were opened in a local browser.
+- **Theatre Atlas:** Theatre Atlas and radar/map implementation files were not changed.
 
 ## Website areas
 
