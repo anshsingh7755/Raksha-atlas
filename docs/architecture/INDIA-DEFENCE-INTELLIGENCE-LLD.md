@@ -1,63 +1,74 @@
 # India Defence Intelligence — Low-Level Design
 
-**Status:** Approved implementation blueprint; initial India country/service profile UI slice implemented, validation pending.
+**Status:** Revised site-wide India-first architecture; first structural implementation slice committed, validation pending.
 **Scope:** India-only country intelligence, service inventories, reusable equipment dossiers and the associated visual system.
 **Reference:** User-supplied GlobalMilitary.net India screenshots and extracted page text. This is a feature/UX reference only; Raksha Atlas retains its own identity, content, code and data.
 
 ## 1. Product decisions
 
 - Preserve the existing Raksha Atlas landing/overview hero, AMCA background image, radar visual and Atlas/score experience.
-- Rebuild the information architecture around an India country file and three service workspaces: Army, Navy and Air Force.
+- India is the site's only country scope and default context across every module. Do not add a separate India page beside a generic/global site.
+- Make the existing Overview the Indian military-power country overview; embed the India service/country profile there beneath the preserved AMCA hero.
+- Inventory is the service-first directory for Indian Army, Indian Navy and Indian Air Force, with strategic/joint systems explicitly classified where appropriate.
 - Keep existing Theatre Atlas, radar and Atlas index components; do not replace them with generic dashboard widgets.
 - Keep articles/news secondary for this release. Do not remove existing article functionality or data.
 - Use a compact, dense, professional military-reference interface: slate/charcoal page canvas, deep navy panels, thin blue-grey dividers, restrained cyan/steel-blue highlights, condensed display headings and mono metadata.
 - Do not reproduce GlobalMilitary.net's logo, brand name, exact page copy, proprietary assets or source code. Use original Raksha Atlas styling and sourced/attributed public imagery.
-- India is the initial supported country scope. Design data structures so country/service dimensions can be added later without creating separate hardcoded applications.
+- Do not show other countries as browseable country profiles. Foreign-origin equipment may appear only as an origin/operator attribute of Indian service inventory.
 
-## 2. Navigation and page hierarchy
+## 2. Site-wide navigation and page hierarchy
+
+The primary navigation is fixed to the user's requested product map:
 
 ```text
-RAKSHA ATLAS
-├── Overview (preserve existing AMCA hero, radar and Atlas)
-├── India
-│   ├── Country profile
-│   │   ├── National defence summary
-│   │   ├── Personnel, budget and geography
-│   │   ├── Armed-forces composition
-│   │   ├── Strategic overview
-│   │   └── Defence industry / indigenous systems
-│   ├── Air Force
-│   │   ├── Fleet overview and composition
-│   │   ├── Combat / transport / training / rotary / UAV / enablers
-│   │   ├── Full aircraft inventory
-│   │   ├── Aircraft dossier
-│   │   └── Public air-base directory (non-sensitive, approved public data)
-│   ├── Navy
-│   │   ├── Fleet overview and composition
-│   │   ├── Carriers / destroyers / frigates / corvettes
-│   │   ├── Submarines / amphibious / patrol / support vessels
-│   │   ├── Full fleet inventory
-│   │   ├── Ship or class dossier
-│   │   └── Public naval-base directory (non-sensitive, approved public data)
-│   └── Army
-│       ├── Ground-force overview and composition
-│       ├── MBTs / IFVs / APCs / artillery / air defence / engineering
-│       ├── Missiles / rocket artillery / unmanned systems
-│       ├── Full ground inventory
-│       └── Vehicle or system dossier
-├── Equipment
-│   ├── Unified equipment register
-│   ├── Equipment dossier
-│   └── Compare (later slice)
-├── Programmes & Procurement (retain existing feature)
-├── Theatre Atlas (preserve existing)
-├── Radar / Atlas (preserve existing)
-└── Intelligence / Articles (existing feature; lower priority)
+RAKSHA ATLAS · INDIA
+├── OVERVIEW
+│   ├── India military-power country file
+│   ├── AMCA fighter-jet hero (existing visual preserved)
+│   ├── sourced national strength / budget / ranking indicators
+│   ├── Army · Navy · Air Force summary
+│   ├── existing Radar and Atlas (preserved)
+│   ├── force composition / capability indicators
+│   └── recent defence developments
+├── INVENTORY
+│   ├── Indian Air Force
+│   ├── Indian Navy
+│   ├── Indian Army
+│   ├── Strategic / joint equipment (separately classified)
+│   ├── public air-base directory (source-backed, non-sensitive)
+│   └── public naval-base directory (source-backed, non-sensitive)
+├── EQUIPMENT
+│   ├── Unified equipment register and category filters
+│   ├── aircraft / helicopters / UAVs / enablers
+│   ├── warships / submarines / naval aviation
+│   ├── tanks / IFVs / APCs / artillery / air defence
+│   ├── missiles / rockets / radars / sensors / support systems
+│   └── detailed equipment dossier and comparison
+├── PROGRAMMES
+│   ├── aircraft / engines / helicopters
+│   ├── naval platforms / submarines
+│   ├── land systems / artillery
+│   ├── missiles / space / unmanned systems
+│   ├── procurement / contracts / milestones
+│   └── timelines and delivery status
+├── THEATRE ATLAS (existing route and component frozen for this redesign)
+├── ARTICLES
+│   ├── official releases
+│   ├── defence news and reports
+│   ├── analysis / research
+│   └── review and verification state
+└── SOURCES
+    ├── official source registry
+    ├── publications / datasets
+    ├── methodology and definitions
+    └── evidence, confidence, freshness and update log
 ```
 
-## 3. Country profile layout
+Legacy routes such as `#forces` may remain as compatibility aliases, but must not expose a separate India country page. Secondary capabilities (timelines, history, PIB, tenders, documents, AI) remain reachable from the relevant primary module; do not delete or orphan their routes or data.
 
-1. Breadcrumb: Home / Countries / India.
+## 3. Overview / India military-power country file
+
+1. No separate country route: the country file is part of Overview.
 2. Country masthead: India, region/capital, flag/emblem and concise sourced overview.
 3. KPI strip: active personnel, reserve personnel, defence budget + fiscal year, share of GDP + year, population + year. Each metric carries a source/as-of reference.
 4. Armed-forces summary: Army, Navy, Air Force, strategic forces and other separately attributable organisations. Counts must state their unit (people, aircraft, hulls, vehicles, warheads).
@@ -68,7 +79,7 @@ RAKSHA ATLAS
 9. Indigenous defence industry: aircraft, ships, land systems, missiles and manufacturers.
 10. Latest events and data-update log, with news secondary and sourced.
 
-## 4. Service overview and inventory pages
+## 4. Inventory and service overview pages
 
 Shared service page contract:
 - Service masthead and concise scope statement.
@@ -84,6 +95,15 @@ Shared service page contract:
 Air Force categories: combat aircraft, trainers, transport, helicopters (attack / utility / heavy-lift), AEW&C / AWACS, tankers, maritime patrol / reconnaissance, UAV / UCAV, other support aircraft.
 Navy categories: aircraft carriers, destroyers, frigates, corvettes, submarines (SSK / SSN / SSBN), amphibious ships, mine countermeasure, patrol, survey / research, replenishment and support.
 Army categories: main battle tanks, light tanks, IFVs, APCs, protected mobility, artillery (towed / self-propelled / rocket / mortar), air defence, anti-tank systems, engineering, logistics, radars, unmanned systems and small arms where supported.
+
+
+### Inventory page interaction and density
+- The first-level service selector is compact: Air Force, Navy, Army, plus an All-services filter. Do not use oversized hero cards for the three services.
+- Default to a compact data table with an optional compact card view; keep filters/search visible and results above the fold.
+- Separate active/in-service, stored/reserve, ordered/contracted, planned, prototype, retired and lost records. Never merge these into a single operational total.
+- Include equipment category, variant, quantity wording, origin, role, manufacturer, procurement/induction context, source/as-of date, confidence and verification state when available.
+- Provide source-backed public air-base and naval-base directories as distinct reference sections. Do not expose non-public operational details, sensitive coordinates or real-time readiness/deployment data.
+- The Inventory landing view is not a second country profile. National context belongs on Overview; equipment-level technical depth belongs in Equipment dossiers.
 
 ## 5. Equipment dossier page
 
@@ -197,3 +217,19 @@ Reuse existing `DefenceCatalogue`, `TheatreAtlas`, `AtlasNavigation`, `SectionTi
 - [x] Dedicated in-app equipment dossier from inventory rows/cards, with available technical/evidence fields.
 - [ ] Complete image coverage, shareable dossier URLs, update history, source-backed country context and service events/evolution.
 - [ ] Run build, test suite and responsive browser review on the latest commit.
+
+## 10. Site-wide India scope correction — 19 December 2026
+
+This section supersedes any earlier wording that described India as an additional country page or a future country scope.
+
+- The entire public-facing product is India-specific. Do not add a global country selector or generic multi-country country index.
+- Primary navigation: Overview, Inventory, Equipment, Programmes, Theatre Atlas, Articles, Sources.
+- The existing Overview remains the landing page and retains the AMCA fighter background and existing Radar/Atlas features. The India country/service profile is integrated into Overview, not exposed as a separate India tab.
+- The standalone India tab is removed from primary navigation. Existing `#forces` links resolve to Overview for backward compatibility.
+- Theatre Atlas is a strict no-touch area for this release: do not refactor its component, map data, styles, APIs, route behavior or command overlays. Keep its existing page intact.
+- Keep existing inventory JSON, programme records, articles, sources, image attribution, and evidence metadata. No bulk rewrite, deletion, re-keying, or migration is allowed during visual restructuring.
+- Database normalization/optimization is a separately reviewed migration: inspect schema, keys, duplicates, source lineage, API consumers and rollback before changing storage.
+- Use the reference site's information density and dark military-reference visual language, not its logo, copied text, proprietary assets or code.
+- Do not invent rankings, personnel strength, active fleet totals, bases, budget figures, or specifications. Every national KPI must include its definition, unit, as-of date, source and confidence; unavailable/conflicting values must be labelled accordingly.
+- Do not claim complete catalogue coverage until the Army, Navy and Air Force category inventories and base directories have been audited against the source register.
+- Articles remain available and are relabelled as Articles in the primary navigation; the underlying review/ingestion workflows remain intact.
