@@ -328,7 +328,8 @@ A new working branch, `feature/india-defence-intelligence-refresh`, was created 
 - Replaced the previous loose Forces page content with an India country file: service selector for Army, Navy and Air Force; catalogue coverage metrics; service category composition; service-filtered acquisition entries; and platform cards with expandable evidence/specification details.
 - Connected each service's full-inventory action to the existing shared `DefenceCatalogue` with the selected service filter.
 - Reused `/api/inventory` and `/api/future-procurement`; no new mock endpoint or duplicate data store was added.
-- Image policy in the new view is intentionally conservative: it uses a platform image only when the API record supplies one, otherwise it displays an explicit image placeholder instead of a mismatched generic aircraft/tank/ship image.
+- Added `equipment-images.ts` with exact platform-name mappings for an initial set of Tejas, Su-30MKI, INS Vikrant, Kalvari, T-90 Bhishma, Arjun and BMP-2 images. Image cards display creator/licence/source-page attribution. Unmatched platforms use an explicit placeholder; this is a starter image set, not complete coverage.
+- Enabled `.github/workflows/validate.yml` for pushes to this feature branch and PRs targeting `work/vercel-api-adaptation`, so the branch can receive the repository validation suite.
 - Existing Overview/AMCA hero, Radar, Theatre Atlas, programme and article features remain in place.
 
 ### Validation status
