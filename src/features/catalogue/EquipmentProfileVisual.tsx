@@ -106,12 +106,12 @@ function ProfileShape({ family, name }: { family: Family; name: string }) {
   }
 }
 
-export default function EquipmentProfileVisual({ name, category = "", service = "", imageUrl }: Props) {
+export default function EquipmentProfileVisual({ name, category = "", service = "" }: Props) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const visualId = useId().replace(/:/g, "");
   const family = familyOf(name, category);
   const exactPhoto = verifiedPhotos.find((entry) => entry.match.test(name))?.photo;
-  const selectedPhoto = imageUrl ? { url: imageUrl, page: imageUrl, credit: "Source supplied with inventory record", licence: "See source record", note: "Image supplied by the platform record." } : exactPhoto;
+  const selectedPhoto = exactPhoto;
   const showPhoto = Boolean(selectedPhoto && !photoFailed);
   return <div className={`equipment-profile equipment-profile--${family}`} role="group" aria-label={`${name}, ${category || family} visual reference`}>
     {showPhoto && selectedPhoto ? <img className="equipment-profile-photo" src={selectedPhoto.url} alt={`${name} reference photograph`} title={selectedPhoto.note} loading="lazy" referrerPolicy="no-referrer" onError={() => setPhotoFailed(true)}/> :
