@@ -2642,7 +2642,14 @@
       "countryOfOrigin": "India",
       "crew": "1 (single-seat IAF fighter variant)",
       "length": "13.2 m",
-      "role": "4.5-generation, all-weather multi-role fighter; offensive air support, close combat and ground attack"
+      "role": "4.5-generation, all-weather multi-role fighter; offensive air support, close combat and ground attack",
+      "engineConfiguration": "1 × GE F404-IN20 afterburning turbofan",
+      "engineThrust": "85 kN (afterburning thrust, HAL published figure)",
+      "maxSpeed": "1.6 Mach",
+      "maxTakeOffWeight": "13,500 kg",
+      "serviceCeiling": "50,000 ft",
+      "payload": "3,500 kg",
+      "hardpoints": "9"
     },
     "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
     "confidence": "medium",
@@ -2654,6 +2661,12 @@
         "name": "HAL — LCA Tejas product page",
         "url": "https://hal-india.co.in/product/lca",
         "note": "HAL lists the single-seat fighter variant and the published 13.2 m length; the product page also lists trainer and naval variants.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "HAL — LCA Tejas official product page",
+        "url": "https://hal-india.co.in/product/lca",
+        "note": "HAL's published table: GE F404-IN20, 85 kN thrust, 1.6 Mach, 13,500 kg maximum take-off mass, 50,000 ft ceiling and 9 hard points; the page identifies the single-seat fighter variant.",
         "checkedAt": "2026-12-20"
       }
     ]
@@ -5968,7 +5981,31 @@
           "stage": "AoN"
         }
       ]
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Beyond-visual-range air-to-air missile",
+      "variant": "Astra Mk-II",
+      "developer": "Defence Research and Development Organisation",
+      "countryOfOrigin": "India",
+      "role": "Longer-range air-to-air engagement; acquisition proposal describes enhanced stand-off capability",
+      "status": "Acceptance of Necessity approved for procurement; detailed Mk-II performance figures not stated in the cited PIB note",
+      "launchPlatform": "Fighter aircraft; platform-specific Mk-II integration details not stated in the cited PIB note",
+      "range": "Enhanced range relative to Astra baseline; no final numeric Mk-II value recorded here"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "PIB / Ministry of Defence — Defence Acquisition Council approvals",
+        "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2209422&lang=2&reg=3",
+        "note": "The published AoN list includes Astra Mk-II missiles for the IAF and describes enhanced range; it does not provide a final numeric range or full technical specification.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "PIB / Ministry of Defence — Astra indigenous RF seeker flight test, 11 July 2025",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2144118&lang=2&reg=3",
+        "note": "The release confirms Astra's baseline family has range exceeding 100 km and was tested from Su-30 Mk-I with an indigenous RF seeker. These baseline figures are not presented as Mk-II performance.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "tejas-simulator-aon",
@@ -8517,7 +8554,35 @@
       "quantity": 118,
       "quantityUnit": "tanks",
       "stageMeaning": "Wikipedia reports 118 on order; the in-service count is separately recorded."
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Main battle tank",
+      "variant": "Arjun Mk 1A",
+      "manufacturer": "Combat Vehicles Research & Development Establishment / DRDO; Heavy Vehicles Factory production",
+      "countryOfOrigin": "India",
+      "crew": "4",
+      "combatWeight": "Approximately 68–68.25 tonnes (published official descriptions)",
+      "mainArmament": "120 mm rifled gun",
+      "enginePower": "1,030 kW (DRDO export compendium MBT profile)",
+      "maxSpeed": "58 km/h road; 40 km/h cross-country (DRDO export compendium MBT profile)",
+      "protection": "Kanchan composite armour (publicly described)",
+      "fireControl": "Computer-controlled integrated fire-control system with stabilised sighting (DRDO newsletter summary of Mk1A features)",
+      "indigenousContent": "54.3% (DRDO newsletter summary of Mk1A)"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Products for Export 2025, Main Battle Tank profile",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/inline-files/CompendiumProductForExport2025.pdf",
+        "note": "DRDO lists a 68-tonne MBT, four crew, a 120 mm rifled gun, 1,030 kW power and 58 km/h road speed. This is the published MBT profile; the page does not label every figure as Mk1A-only.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO newsletter — Arjun Mk1A overview (24 September 2021)",
+        "url": "https://www.drdo.gov.in/sites/default/files/drdo-news-documents/NPC24Sept2021.pdf",
+        "note": "DRDO newsletter summary reports Mk1A at 68.25 tonnes, 72 new features, 120 mm rifled gun, Kanchan armour and 54.3% indigenous content.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "arjun-mk1a-order-wiki",
@@ -9512,7 +9577,36 @@
       "stage": "ordered",
       "quantity": 141,
       "quantityUnit": "aircraft"
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Light combat aircraft",
+      "variant": "Tejas Mk 1A",
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "countryOfOrigin": "India",
+      "engineConfiguration": "GE F404-IN20 turbofan family (HAL Mk1A brochure)",
+      "maxSpeed": "1.6 Mach",
+      "maxTakeOffWeight": "13,500 kg",
+      "serviceCeiling": "50,000 ft",
+      "length": "13.2 m",
+      "wingspan": "8.2 m",
+      "height": "4.4 m",
+      "avionics": "AESA radar, electronic warfare suite, digital map generator and updated cockpit systems",
+      "hardpoints": "9"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "HAL — LCA Mk1A features & system brochure",
+        "url": "https://hal-india.co.in/backend/wp-content/uploads/2022/12/LCA.pdf",
+        "note": "HAL brochure lists 1.6 Mach, 13,500 kg MTOW, 50,000 ft ceiling and dimensions 13.2 × 8.2 × 4.4 m. This inventory record remains an order record, not an in-service fleet quantity.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "HAL — LCA Tejas product page",
+        "url": "https://hal-india.co.in/product/lca",
+        "note": "HAL describes Mk1A as the advanced LCA variant with AESA radar, EW suite and other avionics upgrades.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "su30mki-12-future-wiki",
