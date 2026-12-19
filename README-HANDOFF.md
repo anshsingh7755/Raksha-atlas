@@ -319,3 +319,26 @@ A new working branch, `feature/india-defence-intelligence-refresh`, was created 
 ## Latest handoff
 
 - Service workspace inventory actions now open the shared catalogue pre-filtered to the selected Army, Navy or Air Force; no duplicate service data store was introduced.
+
+
+## India country profile implementation — 19 December 2026
+
+### Implemented in the working branch
+- Added the India country/service profile view at `src/features/country/IndiaCountryProfile.tsx` with responsive styles in `india-country-profile.css`.
+- Replaced the previous loose Forces page content with an India country file: service selector for Army, Navy and Air Force; catalogue coverage metrics; service category composition; service-filtered acquisition entries; and platform cards with expandable evidence/specification details.
+- Connected each service's full-inventory action to the existing shared `DefenceCatalogue` with the selected service filter.
+- Reused `/api/inventory` and `/api/future-procurement`; no new mock endpoint or duplicate data store was added.
+- Image policy in the new view is intentionally conservative: it uses a platform image only when the API record supplies one, otherwise it displays an explicit image placeholder instead of a mismatched generic aircraft/tank/ship image.
+- Existing Overview/AMCA hero, Radar, Theatre Atlas, programme and article features remain in place.
+
+### Validation status
+- User-provided local baseline before this slice: `npm test` reported 49 tests passed, 0 failed.
+- The new India profile commits have not yet been run through local `npm run build`, `npm test` or browser testing. Do not claim this slice is validated or deployed until those checks complete.
+- Local execution must be performed in the user's Windows checkout or via a successful CI workflow; the GitHub file-edit connector does not execute the app in the user's local environment.
+
+### Next implementation
+1. Run build and tests; fix any TypeScript/JSX issues.
+2. Upgrade the shared catalogue into platform image cards and a full dossier view with precise per-platform image attribution.
+3. Expand platform coverage and service categories without inventing counts.
+4. Add source-backed country context, budget/economy, industry, fleet events/evolution and methodology panels.
+5. Review the visual system on desktop and mobile; keep production untouched until approval.
