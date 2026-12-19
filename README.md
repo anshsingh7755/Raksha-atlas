@@ -148,3 +148,5 @@ Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the cu
 - Added a platform-matched image manifest for an initial set of Tejas, Su-30MKI, INS Vikrant, Kalvari, T-90 Bhishma, Arjun and BMP-2 records, with visible creator/licence/source attribution. Coverage is intentionally partial; unmatched platforms show a placeholder rather than a wrong image.
 - Enabled the repository validation workflow for the India refresh branch and its pull-request base branch. CI and Vercel preview results are still pending.
 - Build, automated tests and browser validation for this new slice are still pending; do not treat GitHub commits as runtime validation.
+
+- Added dedicated equipment dossier rendering from inventory records, including platform identity, technical specifications where present, quantity context, lifecycle status, source confidence and limitations.
