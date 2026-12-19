@@ -45,10 +45,12 @@ const imageForPlatform = (item: InventoryItem) =>
   item.imageUrl || visualReferences.find(({ match }) => match.test([item.platform,item.category,item.role,item.variant || ""].join(" ")))?.src;
 
 
-export default function DefenceCatalogue() {
+type DefenceCatalogueProps = { initialService?: Service };
+
+export default function DefenceCatalogue({ initialService = "All" }: DefenceCatalogueProps) {
   const [mode, setMode] = useState<Mode>("inventory");
   const [layout, setLayout] = useState<InventoryLayout>("table");
-  const [service, setService] = useState<Service>("All");
+  const [service, setService] = useState<Service>(initialService);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
   const [status, setStatus] = useState("All statuses");
