@@ -155,3 +155,59 @@ html[data-theme="light"] .catalogue-empty{color:#34445f;border-color:rgba(42,65,
 .aerospace-feature-card small{font-size:11px;color:#e2e8f4}
 @media(max-width:800px){.aerospace-feature-heading{grid-template-columns:1fr}.aerospace-feature-grid{grid-template-columns:1fr}.aerospace-feature-card{min-height:220px}}
 @media(max-width:520px){.catalogue-aerospace-feature{padding:16px}.platform-card-content h3{font-size:21px}}
+
+
+/* Expandable source snapshot: kept visually secondary to the canonical catalogue. */
+.source-snapshot{margin:0 0 30px;border:1px solid var(--line);background:rgba(9,20,34,.72);border-radius:8px;overflow:hidden}
+.source-snapshot>summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 18px;cursor:pointer;list-style:none}
+.source-snapshot>summary::-webkit-details-marker{display:none}
+.source-snapshot>summary>span:first-child{display:grid;gap:5px}
+.source-snapshot>summary strong{font:600 13px "Space Grotesk";color:var(--text)}
+.source-snapshot>summary small,.source-snapshot-note{font:10px/1.5 "DM Mono";color:var(--muted)}
+.source-snapshot-count{font:10px "DM Mono";color:var(--teal);white-space:nowrap}
+.source-snapshot-body{padding:0 18px 16px;border-top:1px solid var(--line)}
+.source-snapshot-meta,.source-snapshot-filters{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;font:10px "DM Mono";color:var(--muted)}
+.source-snapshot-meta a{display:inline-flex;align-items:center;gap:5px;color:var(--teal)}
+.source-snapshot-filters select,.source-snapshot-filters input{min-height:34px;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:#101e2d;color:var(--text);font:11px "DM Mono"}
+.source-snapshot-filters input{min-width:220px;flex:1}
+.source-snapshot-filters span{color:var(--teal)}
+.source-snapshot-table-wrap{max-height:390px;overflow:auto;border:1px solid var(--line);border-radius:5px}
+.source-snapshot-table{width:100%;border-collapse:collapse;font-size:11px}
+.source-snapshot-table th{position:sticky;top:0;background:#14263a;color:var(--teal);text-align:left;font:9px "DM Mono";letter-spacing:.08em}
+.source-snapshot-table th,.source-snapshot-table td{padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.source-snapshot-table td{color:var(--muted)}
+.source-snapshot-table td:first-child{color:var(--text);font-weight:600}
+.source-snapshot-note{margin:12px 0 0}
+@media(max-width:700px){.source-snapshot>summary{align-items:flex-start}.source-snapshot-meta{gap:9px}.source-snapshot-filters select,.source-snapshot-filters input{width:100%;min-width:0}}
+
+
+/* Consistent technical profile artwork for every equipment family. */
+.platform-card-visual{height:205px;overflow:hidden;background:#101f2a}
+.equipment-profile{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,rgba(78,137,157,.2),transparent 62%),linear-gradient(180deg,#152b39,#0c1b26);color:#8ab9c8}
+.equipment-profile svg{width:100%;height:100%;padding:12px 18px;filter:drop-shadow(0 9px 7px rgba(0,0,0,.45));}
+.equipment-profile-photo{width:100%;height:100%;object-fit:contain;padding:12px 18px;background:transparent;opacity:.94}
+.equipment-profile-caption{position:absolute;bottom:9px;left:12px;color:#8eabb8;font:8px "DM Mono",monospace;letter-spacing:.14em}
+.equipment-profile-service{position:absolute;bottom:9px;right:12px;color:#7895a1;font:7px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.equipment-profile--armour svg{padding:4px 10px 18px}
+.equipment-profile--ship svg,.equipment-profile--submarine svg{padding:15px 12px 22px}
+.equipment-profile--radar svg{padding:4px 40px 18px}
+.equipment-profile--missile svg{padding:22px 14px}
+.platform-card-visual>.platform-lifecycle{z-index:2}
+@media(max-width:720px){.platform-card-visual{height:180px}.equipment-profile svg{padding:10px}}
+
+
+/* Platform-aware equipment reference visual system */
+.platform-card-visual{height:228px;overflow:hidden;background:#101f2a}
+.equipment-profile{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,rgba(78,137,157,.2),transparent 62%),linear-gradient(180deg,#152b39,#0c1b26);color:#8ab9c8}
+.equipment-profile svg{width:100%;height:100%;padding:8px 14px 22px;filter:drop-shadow(0 9px 7px rgba(0,0,0,.42))}
+.equipment-profile-photo{width:100%;height:100%;object-fit:contain;padding:8px 14px 24px;background:transparent;opacity:.96}
+.equipment-profile-caption{position:absolute;bottom:25px;left:12px;color:#a7c0c9;background:rgba(8,20,29,.72);padding:3px 5px;border:1px solid rgba(151,187,199,.18);font:7px "DM Mono",monospace;letter-spacing:.12em}
+.equipment-profile-service{position:absolute;top:9px;right:10px;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a6bdc5;background:rgba(8,20,29,.72);padding:4px 6px;font:7px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.equipment-profile-model-note{position:absolute;bottom:7px;right:10px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7895a1;font:7px "DM Mono",monospace;letter-spacing:.05em}
+.equipment-profile-credit{position:absolute;bottom:6px;right:8px;max-width:67%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9d5df;background:rgba(8,20,29,.82);padding:3px 5px;font:7px "DM Mono",monospace;text-decoration:none}
+.equipment-profile-credit:hover{color:#fff;text-decoration:underline}
+.equipment-profile--tank svg,.equipment-profile--tracked-vehicle svg{padding:2px 8px 23px}
+.equipment-profile--warship svg,.equipment-profile--carrier svg,.equipment-profile--submarine svg,.equipment-profile--small-craft svg{padding:14px 8px 23px}
+.equipment-profile--missile svg,.equipment-profile--torpedo svg{padding:20px 8px 25px}
+.equipment-profile--radar svg,.equipment-profile--satellite svg{padding:3px 30px 24px}
+@media(max-width:720px){.platform-card-visual{height:190px}.equipment-profile svg{padding:8px 10px 25px}.equipment-profile-service{max-width:58%}}

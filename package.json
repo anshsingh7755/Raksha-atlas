@@ -21,7 +21,8 @@
     "test": "node --test",
     "dev:next": "npm run dev --prefix frontend",
     "build:next": "npm run build --prefix frontend",
-    "start:next": "npm run start --prefix frontend"
+    "start:next": "npm run start --prefix frontend",
+    "db:import:globalmilitary": "node scripts/import-globalmilitary-observations.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

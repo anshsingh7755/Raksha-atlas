@@ -27,6 +27,11 @@ The current product brings together these public-information areas:
 The presence of a feature does not mean every record is complete or independently verified. Check each page's sources and status labels.
 
 ## Current status and remaining work
+- **Equipment visual catalogue:** Added category-aware technical profile silhouettes for all 363 catalogue entries, exact-name reference photographs for ten verified platforms (including Tejas Mk1, Su-30MKI, C-17, Arjun, K9 Vajra-T, Dhruv, INS Vikrant, Kalvari, Satpura and Kamorta), visible photographer/licence attribution, and image-failure fallback. Illustrations are labelled representative and not-to-scale; they are not presented as exact engineering drawings.
+- **External equipment observations:** GlobalMilitary.net India aircraft/operator snapshot is stored separately with source attribution and can be imported into `equipment_source_observations`; it does not overwrite canonical inventory. Run `npm run db:import:globalmilitary` for a dry run, or add `-- --apply` with `DATABASE_URL` to import.
+
+- **Latest implementation commit:** `2c093d53e9534e44f298efbfc062c9498cbfe7c6` (equipment catalogue reference visual system, image attribution and model-family classification). Theatre Atlas, radar and existing map layers are retained unchanged.
+
 
 ### Implemented foundations
 

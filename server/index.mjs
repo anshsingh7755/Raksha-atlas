@@ -1264,6 +1264,29 @@ export async function handleRequest(request, response) {
     });
     return;
   }
+  if (request.method === "GET" && url.pathname === "/api/source-observations/aircraft") {
+    const snapshot = JSON.parse(readFileSync(join(root, "globalmilitary-india-aircraft.json"), "utf8"));
+    const operator = url.searchParams.get("operator");
+    const category = url.searchParams.get("category");
+    const query = (url.searchParams.get("q") ?? "").trim().toLowerCase();
+    const items = (snapshot.aircraft ?? []).filter((item) =>
+      (!operator || item.operator === operator) &&
+      (!category || item.category === category) &&
+      (!query || [item.platform, item.operator, item.category, item.origin].join(" ").toLowerCase().includes(query))
+    );
+    send(response, 200, {
+      items,
+      count: items.length,
+      source: snapshot.source,
+      summary: snapshot.countrySummary,
+      limitations: snapshot.limitations,
+      filters: {
+        operators: [...new Set((snapshot.aircraft ?? []).map((item) => item.operator))],
+        categories: [...new Set((snapshot.aircraft ?? []).map((item) => item.category))],
+      },
+    });
+    return;
+  }
   if (request.method === "GET" && url.pathname === "/api/inventory/register") {
     const category = url.searchParams.get("category");
     const service = url.searchParams.get("service");

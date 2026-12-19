@@ -1508,7 +1508,7 @@ function App({
   const navigationItems: Array<[View, string]> = [
     ["overview", "Overview"],
     ["atlas", "Theatre Atlas"],
-    ["inventory", "Inventory"],
+    ["inventory", "Equipment"],
     ["programmes", "Programmes"],
     ["signals", "Articles"],
     ["briefs", "Briefs"],
