@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ChevronRight, Crosshair, Plane, Shield, Ship } from "lucide-react";
 import { apiGet } from "../../services/api";
 import "./india-country-profile.css";
+import { getEquipmentImage } from "./equipment-images";
 
 type Service = "Army" | "Navy" | "Air Force";
 type InventoryItem = {
@@ -135,11 +136,15 @@ export default function IndiaCountryProfile({ onOpenInventory }: { onOpenInvento
       </div>
       {error && <p className="india-error" role="alert">{error}</p>}
       <div className="india-platform-grid">
-        {featured.map((item) => <article className="india-platform-card" key={item.id}>
+        {featured.map((item) => {
+          const image = getEquipmentImage(item.platform);
+          const imageUrl = image?.src ?? item.imageUrl;
+          return <article className="india-platform-card" key={item.id}>
           <div className="india-platform-image">
-            {item.imageUrl ? <img src={item.imageUrl} alt={item.platform + " representative image"} loading="lazy" referrerPolicy="no-referrer"/> : <div className="india-image-placeholder"><Crosshair size={30}/><span>IMAGE NOT VERIFIED</span></div>}
+            {imageUrl ? <img src={imageUrl} alt={image?.alt ?? item.platform + " representative image"} loading="lazy" referrerPolicy="no-referrer"/> : <div className="india-image-placeholder"><Crosshair size={30}/><span>IMAGE NOT VERIFIED</span></div>}
             <span>{titleCase(item.quantityStatus)}</span>
           </div>
+          {image && <div className="india-image-credit">Photo: {image.credit} · {image.licence} · <a href={image.sourcePage} target="_blank" rel="noreferrer">Image source</a></div>}
           <div className="india-platform-content">
             <small>{item.category}{item.variant ? " · " + item.variant : ""}</small>
             <h3>{item.platform}</h3>
@@ -154,7 +159,8 @@ export default function IndiaCountryProfile({ onOpenInventory }: { onOpenInvento
               {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={13}/></a>}
             </details>
           </div>
-        </article>)}
+        </article>;
+        })}
       </div>
       <div className="india-integrity-note"><strong>How to read these figures</strong><p>These are catalogue-record counts, not total aircraft, ships, tanks or personnel. A platform quantity may be unknown, class-level or tied to a specific reporting date. Orders, planned systems and in-service equipment are not combined. Each platform record retains its own evidence and limitations.</p></div>
     </section>
