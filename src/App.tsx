@@ -1828,7 +1828,8 @@ function App({
       <EquipmentDataExplorer />
     </section>
   );
-  const Inventory = () => <DefenceCatalogue />;
+  const inventoryService = activeForce === "air-force" ? "Air Force" : activeForce === "navy" ? "Navy" : activeForce === "army" ? "Army" : "All";
+  const Inventory = () => <DefenceCatalogue initialService={inventoryService} />;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Skip to main content</a>
