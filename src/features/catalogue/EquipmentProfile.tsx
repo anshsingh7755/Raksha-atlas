@@ -10,6 +10,7 @@ type InventoryItem = {
   inductedYear: number | null; role: string; variant?: string; manufacturer?: string;
   capabilitySummary?: string; dataLimitations?: string; imageUrl?: string;
   technicalProfile?: Record<string, string | number>;
+  technicalProfileSources?: Array<{ name: string; url: string; note?: string; checkedAt?: string }>;
 };
 
 type Props = { item: InventoryItem; onClose: () => void };
@@ -112,6 +113,13 @@ export default function EquipmentProfile({ item, onClose }: Props) {
           </div>
           <p>{display(item.dataLimitations || "No additional limitation note is attached. Check the source directly before using this record as a definitive fleet or readiness figure.")}</p>
           {item.sourceUrl && <a className="equipment-dossier-source" href={item.sourceUrl} target="_blank" rel="noreferrer">Open primary record / cited source <ArrowUpRight size={15}/></a>}
+          {item.technicalProfileSources && item.technicalProfileSources.length > 0 && <div className="equipment-dossier-technical-sources">
+            <h4>Technical specification references</h4>
+            {item.technicalProfileSources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
+              <span>{source.name}</span><ArrowUpRight size={13}/>{source.checkedAt && <small>Checked {source.checkedAt}</small>}
+              {source.note && <em>{source.note}</em>}
+            </a>)}
+          </div>}
         </section>
       </div>
       <footer className="equipment-dossier-footer"><span>PUBLIC INFORMATION ONLY · NO CLASSIFIED OR READINESS ASSESSMENTS</span><button type="button" onClick={onClose}>Close dossier</button></footer>
