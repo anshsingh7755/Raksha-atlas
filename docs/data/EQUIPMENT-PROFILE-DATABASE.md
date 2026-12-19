@@ -53,6 +53,10 @@ Use only fields applicable to the platform. Do not force one universal specifica
 8. An image is not proof of a variant. Match the image to the exact equipment where possible; otherwise label it as a category illustration.
 9. Keep public-information scope. Do not add classified deployment, vulnerability, readiness or sensitive operating details.
 
+## Current dataset audit (branch snapshot)
+
+The current canonical file contains **363 records**: Army 145, Navy 121 and Air Force 86 (352 across the three armed services), plus 11 records across Joint, Space, Cyber and Intelligence domains. **161 records contain a technicalProfile object** and 202 do not yet have one. The JSON snapshot has no inline imageUrl fields; the active API may enrich records from the separate platform register. These are coverage counts, not claims that all populated technical profiles are complete or fully sourced.
+
 ## Current implementation status
 
 - The shared dossier view is available for every record returned by the common inventory API.
