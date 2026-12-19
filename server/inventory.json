@@ -576,17 +576,36 @@
     "definition": "India contracted 36 Rafale aircraft for the Indian Air Force under the 2016 inter-governmental agreement. The fleet comprises single-seat and twin-seat variants; the contracted fleet quantity is not a readiness figure.",
     "capabilitySummary": "Twin-engine multirole combat aircraft used for air defence, interception and precision strike missions.",
     "technicalProfile": {
-      "platformType": "Combat aircraft",
-      "engineConfiguration": "Twin-engine",
+      "platformType": "Multirole fighter",
+      "engineConfiguration": "Two M88 turbofan engines",
       "crew": "1 or 2 depending on variant",
       "manufacturer": "Dassault Aviation",
-      "countryOfOrigin": "France"
+      "countryOfOrigin": "France",
+      "variant": "Rafale EH (single-seat) / DH (twin-seat) in Indian Air Force service",
+      "length": "15.30 m",
+      "wingspan": "10.90 m",
+      "height": "5.30 m",
+      "maxTakeOffWeight": "24.5 tonnes",
+      "externalPayload": "Up to 9.5 tonnes",
+      "maxSpeed": "Mach 1.8 (manufacturer-published family figure)",
+      "serviceCeiling": "50,000 ft",
+      "engineThrust": "2 × 7.5 tonnes thrust",
+      "hardpoints": "14 store stations; 5 heavy-wet stations",
+      "role": "Omnirole combat aircraft: air superiority, defence, reconnaissance and surface attack"
     },
     "dataLimitations": "Contracted fleet quantity is shown; serviceability, squadron availability and deployment are not represented.",
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-rafale-iga-2016",
-    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48",
+    "technicalProfileSources": [
+      {
+        "name": "Dassault Aviation — Rafale specifications",
+        "url": "https://www.dassault-aviation.com/en/defense/rafale/specifications-and-performance-data/",
+        "note": "Manufacturer-published Rafale family specifications. These are not a separate Indian Air Force EH/DH-only performance table; mission load and variant configuration can affect actual performance.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "mirage-2000-iaf",
@@ -1003,16 +1022,35 @@
     "definition": "Indian Navy maritime patrol aircraft based on the Boeing 737 airframe. Public Ministry of Defence material identifies the P-8I as part of India's maritime aviation capability.",
     "capabilitySummary": "Long-range maritime patrol aircraft designed for surface surveillance, search-and-rescue support and anti-submarine warfare roles.",
     "technicalProfile": {
-      "platformType": "Maritime patrol aircraft",
-      "engineConfiguration": "Twin turbofan engines",
+      "platformType": "Long-range maritime patrol and reconnaissance aircraft",
+      "engineConfiguration": "2 × CFM56-7B turbofan engines",
       "manufacturer": "Boeing",
-      "countryOfOrigin": "United States"
+      "countryOfOrigin": "United States",
+      "variant": "P-8I Neptune (Indian configuration)",
+      "wingspan": "37.6 m",
+      "length": "39.5 m",
+      "height": "12.8 m",
+      "maxTakeOffWeight": "85,820 kg (P-8 family published maximum gross take-off weight)",
+      "maxSpeed": "490 knots (manufacturer-published P-8 family figure)",
+      "serviceCeiling": "41,000 ft",
+      "range": "1,200+ nautical miles with more than 4 hours on station (manufacturer's published P-8 mission profile, not a P-8I ferry range)",
+      "sensors": "Acoustic sensor suite, sonobuoys, ESM, ISAR/SAR radar and EO/IR mission systems",
+      "armament": "Compatible with torpedoes and Harpoon anti-ship missile family; exact Indian fit is configuration-dependent",
+      "role": "Anti-submarine warfare, anti-surface warfare and maritime intelligence, surveillance and reconnaissance"
     },
     "dataLimitations": "No mission routes, patrol patterns, sensor performance details or deployment locations are included.",
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "indian-navy",
-    "sourceUrl": "https://www.indiannavy.nic.in/"
+    "sourceUrl": "https://www.indiannavy.nic.in/",
+    "technicalProfileSources": [
+      {
+        "name": "Boeing — P-8 Poseidon specifications and mission systems",
+        "url": "https://www.boeing.com/defense/patrol-early-warning-and-battle-management/p-8-poseidon",
+        "note": "Boeing lists India as a P-8 customer and provides P-8 family dimensions, performance and mission-system characteristics. P-8I mission configuration may differ; the 1,200+ NM figure includes 4+ hours on station.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "visakhapatnam-destroyer-class",
@@ -6141,7 +6179,33 @@
           "stage": "AoN"
         }
       ]
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Heavyweight anti-submarine torpedo",
+      "developer": "Naval Science and Technological Laboratory, DRDO",
+      "productionAgency": "Bharat Dynamics Limited",
+      "countryOfOrigin": "India",
+      "propulsion": "Electric propulsion using on-board batteries",
+      "maxSpeed": "Above 40 knots (DRDO export brochure)",
+      "weight": "Approximately 1,500 kg",
+      "guidance": "Acoustic homing; wide-angle conformal-array transducers",
+      "launchPlatform": "Ship-launched; compatible with anti-submarine warfare ships capable of firing heavyweight torpedoes",
+      "role": "Heavyweight anti-submarine warfare torpedo; this record tracks an additional procurement requirement, not a separate torpedo design"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Varunastra product page",
+        "url": "https://drdo.gov.in/drdo/en/offerings/products/varunastra",
+        "note": "DRDO confirms the ship-launched, electrically propelled heavyweight ASW torpedo and its induction into the Indian Navy in 2016.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO — Products for Export 2021, Varunastra",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/schemes_services/DRDO-Product-for-Export-2021_web.pdf",
+        "note": "DRDO lists acoustic homing, electric propulsion, speed above 40 knots and a weight of 1,500 kg. This is a class/system profile, not a statement of the extra order's quantity.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "aewc-aon-2025",
@@ -7121,7 +7185,33 @@
           "stage": "contract_signed"
         }
       ]
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Heavyweight anti-submarine torpedo",
+      "developer": "Naval Science and Technological Laboratory, DRDO",
+      "productionAgency": "Bharat Dynamics Limited",
+      "countryOfOrigin": "India",
+      "propulsion": "Electric propulsion using on-board batteries",
+      "maxSpeed": "Above 40 knots (DRDO export brochure)",
+      "weight": "Approximately 1,500 kg",
+      "guidance": "Acoustic homing; wide-angle conformal-array transducers",
+      "launchPlatform": "Ship-launched; compatible with anti-submarine warfare ships capable of firing heavyweight torpedoes",
+      "role": "Heavyweight anti-submarine warfare torpedo for engaging quiet submarines in deep and shallow waters"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Varunastra product page",
+        "url": "https://drdo.gov.in/drdo/en/offerings/products/varunastra",
+        "note": "DRDO confirms the ship-launched, electrically propelled heavyweight ASW torpedo and its induction into the Indian Navy in 2016.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO — Products for Export 2021, Varunastra",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/schemes_services/DRDO-Product-for-Export-2021_web.pdf",
+        "note": "DRDO lists acoustic homing, electric propulsion, speed above 40 knots and a weight of 1,500 kg.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "air-defence-tracked-system-aon-mar26",
