@@ -10,7 +10,7 @@ type InventoryItem = {
   sourceId: string; sourceUrl?: string; originCountry: string; procurementYear: number | null;
   inductedYear: number | null; role: string; variant?: string; manufacturer?: string;
   capabilitySummary?: string; dataLimitations?: string; imageUrl?: string;
-  technicalProfile?: Record<string, string>;
+  technicalProfile?: Record<string, string | number>;
 };
 type ProcurementItem = {
   id: string; service: string; system: string; quantityText: string; quantity: number | null;
