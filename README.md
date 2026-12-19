@@ -18,9 +18,10 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 ## Equipment catalogue implementation note
 
 - **Dataset snapshot:** 363 inventory records: Army 145, Navy 121, Air Force 86, and Joint/Space/Cyber/Intelligence 11. These are catalogue records, not active fleet totals.
-- **Profile data coverage:** 161 records currently contain a non-empty `technicalProfile` object; 202 do not. The 161 objects are not necessarily complete specification sheets. The dossier now presents the right family-specific field checklist and labels missing values as not yet populated.
-- **Visual coverage:** 10 exact-name reference-photo assets have attribution/licence records. Frequently referenced platforms have individual vector side profiles; other equipment uses a category-specific representative silhouette, labelled not-to-scale. This is not yet 363 individually sourced photographs or engineering drawings.
-- **Local validation:** `npm run build` passed; `npm test` passed (49/49). `npm run dev:full` was started and the Inventory page and an equipment dossier were opened in a local browser.
+- **Technical profile coverage:** 169 records contain non-empty technical profiles; 194 still need technical enrichment. 15 records currently carry 23 source-linked technical profile references. The populated records are not all complete engineering specification sheets.
+- **Profile system:** every record opens the same dossier with category-specific specification fields for aircraft, helicopters, surface ships, submarines, armour, vehicles, artillery, missiles, torpedoes, uncrewed systems, radar and support equipment.
+- **Visual coverage:** 14 exact-name photo references have attribution/licence links. Major named platforms have individual explanatory side-profile drawings; other records use category-specific not-to-scale profiles. This is not yet 363 individually sourced photographs or engineering drawings.
+- **Local validation:** npm run build passed; npm test passed (49/49). npm run dev:full was started and the Inventory page plus Tejas dossier were opened in a local browser.
 - **Theatre Atlas:** Theatre Atlas and radar/map implementation files were not changed.
 
 ## Website areas
