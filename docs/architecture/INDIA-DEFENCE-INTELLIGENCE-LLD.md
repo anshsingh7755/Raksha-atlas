@@ -1,6 +1,6 @@
 # India Defence Intelligence — Low-Level Design
 
-**Status:** Approved implementation blueprint; first UI slice follows this document.
+**Status:** Approved implementation blueprint; initial India country/service profile UI slice implemented, validation pending.
 **Scope:** India-only country intelligence, service inventories, reusable equipment dossiers and the associated visual system.
 **Reference:** User-supplied GlobalMilitary.net India screenshots and extracted page text. This is a feature/UX reference only; Raksha Atlas retains its own identity, content, code and data.
 
@@ -167,9 +167,9 @@ Reuse existing `DefenceCatalogue`, `TheatreAtlas`, `AtlasNavigation`, `SectionTi
 
 ## 10. Delivery sequence
 
-1. LLD and README update (this document).
-2. Shared visual tokens and compact data-page shell; preserve Overview, radar and Theatre Atlas.
-3. Reorganise navigation into a coherent India / Services / Equipment / Programmes / Atlas structure without removing existing destinations.
+1. [x] LLD and README update (this document).
+2. [x] Initial compact India country/service profile shell; preserve Overview, radar and Theatre Atlas.
+3. [ ] Reorganise navigation into a coherent India / Services / Equipment / Programmes / Atlas structure without removing existing destinations.
 4. Upgrade service inventory overview and dense full-inventory table.
 5. Add equipment dossier interactions using existing inventory records and typed fields.
 6. Improve country profile and service summary only where source-backed datasets exist.
