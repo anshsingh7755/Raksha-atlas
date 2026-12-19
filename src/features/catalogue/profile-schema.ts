@@ -179,6 +179,24 @@ const schemas: Record<string, FamilyDefinition> = {
       field("Fire-control system", ["fireControl", "sensors"], "Sensors & systems"),
     ],
   },
+  torpedo: {
+    label: "Torpedo / underwater weapon",
+    summary: "Underwater weapon mass, propulsion, guidance, speed and publicly disclosed launch integration.",
+    fields: [
+      field("Weapon / variant", ["platformType", "variant"], "Identity"),
+      field("Developer / manufacturer", ["developer", "manufacturer"], "Identity"),
+      field("Weight", ["weight", "mass"], "Dimensions", "kg"),
+      field("Length", ["length"], "Dimensions", "m"),
+      field("Diameter", ["diameter"], "Dimensions", "mm"),
+      field("Propulsion", ["propulsion", "engineConfiguration"], "Propulsion"),
+      field("Maximum speed", ["maxSpeed", "speed"], "Performance"),
+      field("Published range", ["range", "operationalRange"], "Performance", "km"),
+      field("Maximum operating depth", ["maxDepth", "operatingDepth"], "Performance", "m"),
+      field("Guidance / homing", ["guidance", "guidanceSystem"], "Sensors & systems"),
+      field("Warhead", ["warhead", "warheadWeight"], "Weapons & payload"),
+      field("Launch platform", ["launchPlatform"], "Service"),
+    ],
+  },
   missile: {
     label: "Missile / guided weapon",
     summary: "Publicly documented missile role, launch integration and broad system characteristics.",
@@ -252,8 +270,9 @@ export function getEquipmentProfileSchema(item: EquipmentProfileRecord) {
   else if (/fighter|combat aircraft|multirole fighter|strike aircraft|tejas|rafale|su-30|mig-|mirage|jaguar|amca/.test(value)) family = "fighter";
   else if (/aircraft|aerial refuelling|refueller|tanker|awacs|ae\\s*&\\s*c|light transport|strategic transport|tactical transport/.test(value)) family = "aircraft";
   else if (/drone|uav|ucav|uncrewed aerial|unmanned aerial|remotely piloted|rpas|pseudo-satellite|uncrewed surface|unmanned surface/.test(value)) family = "unmanned";
+  else if (/torpedo/.test(value)) family = "torpedo";
   else if (/artillery|howitzer|rocket artillery|multiple rocket|mortar|gun system|naval gun/.test(value)) family = "artillery";
-  else if (/missile|air defence|anti-tank guided|torpedo|loitering munition|munition|counter-uas|mine|rocket/.test(value)) family = "missile";
+  else if (/missile|air defence|anti-tank guided|loitering munition|munition|counter-uas|mine|rocket/.test(value)) family = "missile";
   else if (/radar|sensor|electronic warfare|communications|satellite|space|surveillance|elint|fire-control|acoustic/.test(value)) family = "radar";
   else if (/tank|mbt|tracked ifv|infantry fighting vehicle|armoured personnel|apc|tracked vehicle|recovery vehicle|mine-laying|mine-clearing|bridging vehicle/.test(value)) family = "tank";
   else if (/vehicle|mobility|all-terrain|atv|truck|pickup|motorcycle|ambulance|logistics|protected mobility/.test(value)) family = "vehicle";
