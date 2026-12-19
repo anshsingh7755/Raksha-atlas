@@ -298,6 +298,7 @@ A new working branch, `feature/india-defence-intelligence-refresh`, was created 
 - Added a compact inventory table/card layout switch to the existing `DefenceCatalogue`.
 - Added filtered record summary metrics and expandable table-row dossier details using existing inventory API fields.
 - Added deep-navy table styling and responsive summary layout.
+- Reorganised primary navigation to surface India, Inventory, Equipment, Programmes, Theatre Atlas, Intelligence and Sources while retaining existing routes.
 - Preserved the existing Overview, AMCA hero, radar, Atlas, Theatre Atlas, and existing news/article features.
 - Updated root README with the work-in-progress handoff note.
 
