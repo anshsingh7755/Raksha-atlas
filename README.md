@@ -123,12 +123,17 @@ Copy this prompt into a new conversation and provide the current repository stat
 Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the current branch and git status, and preserve all existing local changes. The active product is the root Vite/React website with the Node.js API. Prioritize website content and Phase 0 validation. Theatre Atlas core map systems are implemented, but verify map data and behavior before calling them complete. Do not assume migrations, tests, deployment or cutover have passed. Make only the requested changes, run the relevant checks, and update the handoff with verified results.
 ```
 
-## Current UI refresh — India defence intelligence
+## Current India-first website refresh
 
-- Added the India-focused low-level design at [INDIA-DEFENCE-INTELLIGENCE-LLD.md](docs/architecture/INDIA-DEFENCE-INTELLIGENCE-LLD.md).
-- Implemented the first Vite/React slice: India-first primary navigation, compact inventory table/card toggle, lifecycle-aware catalogue summaries, expandable equipment dossier rows, deep-navy reference-table styling and direct-load support for the Equipment register route.
-- Preserved the existing overview hero, radar, Atlas and Theatre Atlas; articles remain secondary and existing routes/data are retained.
-- Implementation is in progress on `feature/india-defence-intelligence-refresh`; build, tests and browser validation have not yet been run. Do not treat this branch as deployed.
+- The product scope is India-specific across the entire website; India is not a separate country page.
+- Primary navigation: Overview, Inventory, Equipment, Programmes, Theatre Atlas, Articles and Sources.
+- Overview retains the AMCA hero and now hosts the India country/service profile. Static headline fleet figures were removed rather than presented without a traceable source.
+- Inventory service selectors open the Army, Navy and Air Force catalogues; the shared catalogue layout has been compacted for higher information density.
+- Existing Theatre Atlas component, map data, styles and route are explicitly excluded from this redesign.
+- Existing inventory, programme, article, source and evidence records are retained. No database migration or bulk data rewrite has been performed.
+- LLD: [India Defence Intelligence](docs/architecture/INDIA-DEFENCE-INTELLIGENCE-LLD.md).
+- Working branch: `feature/india-defence-intelligence-refresh`; production remains untouched. Latest code implementation commit before documentation updates: `0080b6c30539d6acecb63a0e1dd235e078fd7700`.
+- Runtime/build/test validation for the latest slice remains pending; GitHub commits alone do not establish a working local or deployed build.
 
 ## Project references
 
@@ -138,15 +143,3 @@ Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the cu
 - [Inventory data notes](INVENTORY-DATA.md)
 - [News pipeline](NEWS-PIPELINE.md)
 - [Telegram intelligence intake](apps/telegram-intel/README.md)
-
-
-## Latest implementation note
-
-- Connected Army, Navy and Air Force workspace selection to the shared inventory catalogue so each service opens with its own filter applied.
-- Added the India country/service profile dashboard: catalogue coverage KPIs, service tabs, category composition, service-specific procurement entries and evidence-aware platform cards. The existing overview/AMCA hero, Radar and Theatre Atlas remain untouched.
-- Added responsive compact navy styling and linked the India profile to the service-filtered inventory.
-- Added a platform-matched image manifest for an initial set of Tejas, Su-30MKI, INS Vikrant, Kalvari, T-90 Bhishma, Arjun and BMP-2 records, with visible creator/licence/source attribution. Coverage is intentionally partial; unmatched platforms show a placeholder rather than a wrong image.
-- Enabled the repository validation workflow for the India refresh branch and its pull-request base branch. CI and Vercel preview results are still pending.
-- Build, automated tests and browser validation for this new slice are still pending; do not treat GitHub commits as runtime validation.
-
-- Added dedicated equipment dossier rendering from inventory records, including platform identity, technical specifications where present, quantity context, lifecycle status, source confidence and limitations.
