@@ -126,7 +126,7 @@ Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the cu
 ## Current UI refresh — India defence intelligence
 
 - Added the India-focused low-level design at [INDIA-DEFENCE-INTELLIGENCE-LLD.md](docs/architecture/INDIA-DEFENCE-INTELLIGENCE-LLD.md).
-- Implemented the first Vite/React slice: India-first primary navigation, compact inventory table/card toggle, lifecycle-aware catalogue summaries, expandable equipment dossier rows and deep-navy reference-table styling.
+- Implemented the first Vite/React slice: India-first primary navigation, compact inventory table/card toggle, lifecycle-aware catalogue summaries, expandable equipment dossier rows, deep-navy reference-table styling and direct-load support for the Equipment register route.
 - Preserved the existing overview hero, radar, Atlas and Theatre Atlas; articles remain secondary and existing routes/data are retained.
 - Implementation is in progress on `feature/india-defence-intelligence-refresh`; build, tests and browser validation have not yet been run. Do not treat this branch as deployed.
 
