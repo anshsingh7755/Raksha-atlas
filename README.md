@@ -11,6 +11,10 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 - **Migration work:** Next.js, Spring Boot, PostgreSQL, FastAPI and data-engineering components are staged as migration or supporting foundations. They are not automatically the live website request path.
 - **Release status:** code, automated checks, local runtime, deployment and production cutover are separate milestones. Do not treat one as proof of another.
 
+## Latest change note
+
+- Added reusable detailed equipment dossiers for every inventory record across Army, Navy and Air Force; the canonical source remains `server/inventory.json`. See [equipment profile database standard](docs/data/EQUIPMENT-PROFILE-DATABASE.md).
+
 ## Website areas
 
 The current product brings together these public-information areas:
