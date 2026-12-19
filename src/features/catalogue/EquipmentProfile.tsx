@@ -7,7 +7,7 @@ type InventoryItem = {
   sourceId: string; sourceUrl?: string; originCountry: string; procurementYear: number | null;
   inductedYear: number | null; role: string; variant?: string; manufacturer?: string;
   capabilitySummary?: string; dataLimitations?: string; imageUrl?: string;
-  technicalProfile?: Record<string, string>;
+  technicalProfile?: Record<string, string | number>;
 };
 
 type Props = { item: InventoryItem; image?: string; onClose: () => void };
