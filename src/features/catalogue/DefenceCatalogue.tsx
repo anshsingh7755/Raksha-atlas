@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, PackageCheck } from "lucide-react";
 import { apiGet } from "../../services/api";
 import "./catalogue.css";
+import EquipmentProfile from "./EquipmentProfile";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -54,6 +55,7 @@ export default function DefenceCatalogue() {
   const [procurement, setProcurement] = useState<ProcurementItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedProfile, setSelectedProfile] = useState<InventoryItem | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -172,6 +174,7 @@ export default function DefenceCatalogue() {
             <div><span>Inducted</span><strong>{item.inductedYear || "—"}</strong></div>
           </div>
           <div className="platform-card-bottom"><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span><span>{item.confidence} confidence</span>{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Evidence <ArrowUpRight size={12}/></a>}</div>
+          <button className="platform-profile-open" type="button" onClick={() => setSelectedProfile(item)}>Open equipment profile <ArrowUpRight size={14}/></button>
           {(item.role || item.technicalProfile || item.dataLimitations) && <details className="platform-more"><summary>Role & technical details</summary><p><b>Role:</b> {item.role || "Not stated"}</p>{item.technicalProfile && <div>{Object.entries(item.technicalProfile).map(([key,value]) => <span key={key}><b>{label(key)}:</b> {value}</span>)}</div>}{item.dataLimitations && <p>{item.dataLimitations}</p>}</details>}
         </div>
       </article>)}
@@ -184,6 +187,7 @@ export default function DefenceCatalogue() {
       </article>)}
     </div>}
     {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
+    {selectedProfile && <EquipmentProfile item={selectedProfile} image={imageForPlatform(selectedProfile)} onClose={() => setSelectedProfile(null)} />}
     {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
     <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
   </section>;
