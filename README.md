@@ -1,4 +1,4 @@
-# Raksha Atlas
+\n- **Equipment profile visuals:** Added reusable aircraft, helicopter, armour, ship, submarine, missile, radar, artillery, drone and vehicle profile illustrations to catalogue cards; Theatre Atlas and radar map layers remain untouched.\n# Raksha Atlas
 
 Raksha Atlas is a public-information project for exploring Indian defence equipment, programmes, procurement, timelines, news and related organizational references. It aims to make information easier to navigate while keeping sources, evidence quality and uncertainty visible.
 
