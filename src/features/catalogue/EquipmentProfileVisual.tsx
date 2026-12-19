@@ -42,7 +42,8 @@ function familyOf(name: string, category: string): Family {
   if (/ifv|infantry fighting|armoured personnel|apc|tank destroyer|mortar carrier|mine-laying vehicle|mine-clearing vehicle|armoured recovery|bridging vehicle|tracked air defence|tracked anti-tank/.test(c)) return "tracked-vehicle";
   if (/vehicle|mobility|all-terrain|atv|truck|pickup|motorcycle|ambulance|logistics|protected mobility/.test(c)) return "wheeled-vehicle";
   if (/artillery|howitzer|rocket artillery|naval gun|gun system|mortar/.test(c) || /pinaka|dhanush|atags|m777|k9 vajra|smerch|suryastra/.test(n)) return "artillery";
-  if (/missile|rocket|air defence system|anti-tank guided|air-to-air|torpedo|mine|loitering munition|munition|precision guidance/.test(c) || /brahmos|akash|agni|astra|pralay|nag missile|vshorads/.test(n)) return "missile";
+  if (/torpedo/.test(c)) return "torpedo";
+  if (/missile|rocket|air defence system|anti-tank guided|air-to-air|mine|loitering munition|munition|precision guidance/.test(c) || /brahmos|akash|agni|astra|pralay|nag missile|vshorads/.test(n)) return "missile";
   if (/drone|uav|ucav|uncrewed aerial|remotely piloted|pseudo-satellite|rpas/.test(c)) return "drone";
   if (/radar|sensor|surveillance radar|electronic intelligence|elint|awacs|jamming|electronic warfare/.test(c)) return "radar";
   if (/satellite|spacecraft/.test(c)) return "satellite";
