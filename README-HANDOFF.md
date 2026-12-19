@@ -343,3 +343,11 @@ A new working branch, `feature/india-defence-intelligence-refresh`, was created 
 3. Expand platform coverage and service categories without inventing counts.
 4. Add source-backed country context, budget/economy, industry, fleet events/evolution and methodology panels.
 5. Review the visual system on desktop and mobile; keep production untouched until approval.
+
+
+### Equipment dossier implementation — 19 December 2026
+- Added `src/features/catalogue/EquipmentDossier.tsx` and responsive dossier styles in `catalogue.css`.
+- Inventory table rows and card titles now open a dossier view with identity, service/category, role, manufacturer, origin, lifecycle, quantity, procurement/induction year, technical profile, source confidence and data limitations.
+- Dossier imagery uses the exact-match image manifest and displays image attribution; unsupported fields remain explicitly unavailable.
+- This is an in-app detail view, not yet a shareable URL route. Dedicated deep links, update history and full image gallery remain follow-up work.
+- Latest preview deployment and CI checks must be checked against the newest branch HEAD before declaring validation complete.
