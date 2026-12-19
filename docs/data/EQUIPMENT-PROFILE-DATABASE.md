@@ -69,6 +69,10 @@ The canonical `server/inventory.json` contains **363 records**: Army 145, Navy 1
 
 The current source-linked enrichment covers selected major records rather than claiming that all 363 specifications are complete. It currently includes Tejas Mk 1 and Mk1A, the Tejas trainer, Dhruv Mk III, INS Vikrant, BrahMos land/naval records, Akash, Pinaka, Arjun Mk1A, Astra Mk-II, Rafale, P-8I and Varunastra procurement records. Separate order/pipeline and in-service records remain separate. Numeric values retain the source's scope; for example, generic P-8 family specifications are labelled as such, and the Astra Mk-II record does not inherit Mk-I numeric performance figures.
 
+## Visual family refinements
+
+The visual renderer distinguishes tanker aircraft, AWACS/AEW&C aircraft, trainers and maritime-patrol aircraft from generic transports. Naval torpedoes are classified ahead of the word “submarine” in descriptions, so Varunastra is placed under naval weapons/ASW and receives the torpedo specification field set.
+
 ## Category field dictionary
 
 The runtime field dictionary is in `src/features/catalogue/profile-schema.ts`. It supplies distinct field sets for combat aircraft, general aircraft, helicopters, surface vessels, submarines, tanks/armour, military vehicles, artillery, missiles, radar/sensors, uncrewed systems and specialist support systems.
