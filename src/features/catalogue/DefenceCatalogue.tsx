@@ -31,6 +31,17 @@ const services: Array<{ name: Service; code: string; detail: string; icon: typeo
 
 const label = (value: string) => value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 const statusTone = (value: string) => /service|inducted|active/i.test(value) ? "current" : /ordered|contract/i.test(value) ? "ordered" : /planned|development|prototype/i.test(value) ? "planned" : "reported";
+const equipmentDomain = (item: InventoryItem) => {
+  const value = `${item.category} ${item.platform} ${item.role}`.toLowerCase();
+  if (/submarine|submersible/.test(value)) return "Submarine forces";
+  if (/frigate|destroyer|corvette|aircraft carrier|landing ship|landing craft|patrol vessel|surface vessel|shipborne|warship|naval mine|uncrewed surface|unmanned surface/.test(value)) return "Surface fleet & naval systems";
+  if (/fighter aircraft|combat aircraft|trainer aircraft|transport aircraft|helicopter|aircraft|aerial refuell|maritime patrol aircraft|awacs|ae\s*&\s*c|uav|ucav|drone|remotely piloted|pseudo-satellite|rpas/.test(value)) return "Aviation & uncrewed air systems";
+  if (/artillery|howitzer|rocket artillery|mortar|gun system|naval gun/.test(value)) return "Artillery & fires";
+  if (/missile|rocket|air defence|anti-tank guided|torpedo|loitering munition|munition|counter-uas|mine/.test(value)) return "Missiles & air defence";
+  if (/tank|armou?r|vehicle|mobility|ifv|apc|tracked|all-terrain|atv|bridge|recovery|logistics|truck|pickup/.test(value)) return "Land vehicles & armour";
+  if (/radar|sensor|electronic warfare|communications|intelligence|satellite|space|surveillance|elint|fire-control|acoustic/.test(value)) return "Sensors, networks & space";
+  return "Support & specialist systems";
+};
 
 export default function DefenceCatalogue() {
   const [mode, setMode] = useState<Mode>("inventory");
@@ -79,7 +90,7 @@ export default function DefenceCatalogue() {
       a.service.localeCompare(b.service) || a.category.localeCompare(b.category) || a.platform.localeCompare(b.platform)
     );
     for (const item of sorted) {
-      const key = `${item.service} · ${item.category}`;
+      const key = `${item.service} · ${equipmentDomain(item)}`;
       const group = groups.get(key) ?? [];
       group.push(item);
       groups.set(key, group);
@@ -91,10 +102,10 @@ export default function DefenceCatalogue() {
     const technical = scoped.filter(item => item.technicalProfile && Object.keys(item.technicalProfile).length > 0).length;
     const sourced = scoped.filter(item => Boolean(item.sourceUrl || item.sourceId)).length;
     const quantities = scoped.filter(item => item.quantity !== null && item.quantity !== undefined).length;
-    const categoryCounts = new Map<string, number>();
-    for (const item of scoped) categoryCounts.set(item.category, (categoryCounts.get(item.category) ?? 0) + 1);
-    const topCategories = Array.from(categoryCounts, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6);
-    return { total: scoped.length, technical, sourced, quantities, categories: categoryCounts.size, topCategories };
+    const domainCounts = new Map<string, number>();
+    for (const item of scoped) { const domain = equipmentDomain(item); domainCounts.set(domain, (domainCounts.get(domain) ?? 0) + 1); }
+    const topCategories = Array.from(domainCounts, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 8);
+    return { total: scoped.length, technical, sourced, quantities, domains: domainCounts.size, topCategories };
   }, [inventory, service]);
   const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
 
@@ -169,10 +180,10 @@ export default function DefenceCatalogue() {
         <div><span>QUANTITY FIELDS</span><strong>{overviewStats.quantities.toLocaleString("en-IN")}</strong><small>Reported quantity values present</small></div>
       </div>
       <div className="inventory-overview-lower">
-        <div><span className="inventory-overview-subtitle">EQUIPMENT CATEGORIES</span><strong>{overviewStats.categories} categories</strong><small>In the current {service === "All" ? "tri-service and joint" : service} register</small></div>
+        <div><span className="inventory-overview-subtitle">EQUIPMENT DOMAINS</span><strong>{overviewStats.domains} domains</strong><small>In the current {service === "All" ? "tri-service and joint" : service} register</small></div>
         <div className="inventory-category-bars">{overviewStats.topCategories.map(category => <div className="inventory-category-bar" key={category.name}><span>{category.name}</span><i><b style={{width: (category.count / Math.max(1, overviewStats.topCategories[0]?.count ?? 1) * 100) + "%"}}/></i><strong>{category.count}</strong></div>)}</div>
       </div>
-      <p className="inventory-overview-note">These figures describe catalogue coverage only. Records, equipment types, class members and orders are not equivalent to active fleet totals, readiness or deployable strength. Unknown values remain unreported.</p>
+      <p className="inventory-overview-note">These figures describe catalogue coverage only. Records, equipment types, class members and orders are not equivalent to active fleet totals, readiness or deployable strength. Domain groups are navigation categories; original item classifications remain on each record. Unknown values remain unreported.</p>
     </section>
 
 
