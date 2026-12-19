@@ -18,6 +18,7 @@ type ProcurementItem = {
 };
 type Service = "All" | "Army" | "Navy" | "Air Force";
 type Mode = "inventory" | "procurement";
+type InventoryLayout = "table" | "cards";
 
 const services: Array<{ name: Service; code: string; detail: string; icon: typeof Shield }> = [
   { name: "Army", code: "IA", detail: "Land systems · Mobility · Fires · Air defence", icon: Shield },
@@ -46,6 +47,7 @@ const imageForPlatform = (item: InventoryItem) =>
 
 export default function DefenceCatalogue() {
   const [mode, setMode] = useState<Mode>("inventory");
+  const [layout, setLayout] = useState<InventoryLayout>("table");
   const [service, setService] = useState<Service>("All");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
@@ -84,6 +86,9 @@ export default function DefenceCatalogue() {
     (!query || [item.system,item.service,item.stage,item.notes,item.deliveryWindow].join(" ").toLowerCase().includes(query.toLowerCase()))
   ), [procurement, service, query]);
   const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
+  const activeCount = visibleInventory.filter(item => /in_service|active|inducted/i.test(item.quantityStatus)).length;
+  const orderedCount = visibleInventory.filter(item => /ordered|contract/i.test(item.quantityStatus)).length;
+  const knownQuantityCount = visibleInventory.filter(item => item.quantity !== null).length;
 
   return <section className="defence-catalogue">
     <div className="catalogue-masthead">
@@ -144,9 +149,10 @@ export default function DefenceCatalogue() {
       </button>; })}
     </div>
 
+    <div className="catalogue-inventory-pulse"><div><span>VISIBLE RECORDS</span><strong>{loading ? "—" : visibleInventory.length}</strong></div><div><span>ACTIVE-LABELLED</span><strong>{loading ? "—" : activeCount}</strong></div><div><span>ORDERED / CONTRACT</span><strong>{loading ? "—" : orderedCount}</strong></div><div><span>QUANTITY STATED</span><strong>{loading ? "—" : knownQuantityCount}</strong></div></div>
     <div className="catalogue-section-heading catalogue-results-heading">
       <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : "What comes"} <em>{mode === "inventory" ? "platforms." : "next."}</em></h2></div>
-      <div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>In-service & reference</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement & future</button></div>
+      <div className="catalogue-results-actions">{mode === "inventory" && <div className="catalogue-mode-switch"><button className={layout === "table" ? "active" : ""} onClick={() => setLayout("table")}>Table</button><button className={layout === "cards" ? "active" : ""} onClick={() => setLayout("cards")}>Cards</button></div>}<div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>Inventory</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement</button></div></div>
     </div>
     <div className="catalogue-filterbar">
       <label className="catalogue-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search platform, class, manufacturer or role…"/>{query && <button onClick={() => setQuery("")}>Clear</button>}</label>
@@ -155,7 +161,7 @@ export default function DefenceCatalogue() {
       <strong>{loading ? "Loading catalogue…" : mode === "inventory" ? visibleInventory.length + " platforms" : visibleProcurement.length + " programmes"}</strong>
     </div>
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
-    {mode === "inventory" ? <div className="catalogue-card-grid">
+    {mode === "inventory" ? (layout === "table" ? <div className="catalogue-inventory-table-wrap"><table className="catalogue-inventory-table"><thead><tr><th>Equipment</th><th>Service / category</th><th>Variant</th><th>Quantity</th><th>Lifecycle</th><th>Origin</th><th>Inducted</th><th>Source</th></tr></thead><tbody>{visibleInventory.map(item => <tr key={item.id}><td><details className="catalogue-row-dossier"><summary>{item.platform}<small>{item.manufacturer || item.role || "Open dossier"}</small></summary><div className="catalogue-row-details"><p>{item.capabilitySummary || item.definition}</p><p><b>Role:</b> {item.role || "Not stated"} · <b>Procurement:</b> {item.procurementYear || "Not stated"} · <b>Confidence:</b> {item.confidence || "Not stated"}</p>{item.technicalProfile && <div className="catalogue-row-specs">{Object.entries(item.technicalProfile).map(([key,value]) => <span key={key}><b>{label(key)}:</b> {value}</span>)}</div>}{item.dataLimitations && <p>{item.dataLimitations}</p>}<p><b>Record:</b> {item.id} · <b>Evidence:</b> {item.sourceId}</p></div></details></td><td>{item.service}<small>{item.category}</small></td><td>{item.variant || "—"}</td><td>{item.quantity == null ? "Not stated" : item.quantity.toLocaleString("en-IN")}</td><td><span className={"catalogue-verification " + statusTone(item.quantityStatus)}>{label(item.quantityStatus)}</span></td><td>{item.originCountry || "—"}</td><td>{item.inductedYear || "—"}</td><td>{item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noreferrer">Evidence <ArrowUpRight size={12}/></a> : "—"}</td></tr>)}</tbody></table></div> : <div className="catalogue-card-grid">
       {visibleInventory.map(item => <article className="catalogue-platform-card" key={item.id}>
         <div className="platform-card-visual">
           {imageForPlatform(item) ? <img src={imageForPlatform(item)} alt={item.platform} loading="lazy" referrerPolicy="no-referrer"/> : <div className="platform-card-placeholder"><Crosshair size={38}/><span>{item.category}</span></div>}
@@ -175,7 +181,7 @@ export default function DefenceCatalogue() {
           {(item.role || item.technicalProfile || item.dataLimitations) && <details className="platform-more"><summary>Role & technical details</summary><p><b>Role:</b> {item.role || "Not stated"}</p>{item.technicalProfile && <div>{Object.entries(item.technicalProfile).map(([key,value]) => <span key={key}><b>{label(key)}:</b> {value}</span>)}</div>}{item.dataLimitations && <p>{item.dataLimitations}</p>}</details>}
         </div>
       </article>)}
-    </div> : <div className="catalogue-procurement-grid">
+    </div>) : <div className="catalogue-procurement-grid">
       {visibleProcurement.map(item => <article className="catalogue-programme-card" key={item.id}>
         <div className="programme-card-top"><span>{item.service}</span><span className={"catalogue-verification " + statusTone(item.stage)}>{label(item.stage)}</span></div>
         <PackageCheck size={26}/><h3>{item.system}</h3><p>{item.notes || "Publicly reported acquisition entry. Refer to the linked source for the latest milestone."}</p>
