@@ -43,6 +43,7 @@ import Documents from "./features/documents/Documents";
 import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
 import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
+import IndiaCountryProfile from "./features/country/IndiaCountryProfile";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -1733,74 +1734,23 @@ function App({
       </div>
     </>
   );
-  const Forces = () => {
-    const [commandQuery, setCommandQuery] = useState("");
-    useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); const section = sessionStorage.getItem("raksha-search-section"); if (saved && section === "Commands") { setCommandQuery(saved); sessionStorage.removeItem("raksha-search-query"); sessionStorage.removeItem("raksha-search-target"); sessionStorage.removeItem("raksha-search-section"); } }, []);
-    return (
+  const Forces = () => (
     <section className="page-section">
-      <div className="page-hero">
-        <span className="section-kicker">FORCE MAP / PUBLIC RECORD</span>
-        <h1>
-          Services and <em>commands.</em>
-        </h1>
-        <p>
-          Choose a service domain. Inventory and programmes use public records and
-          reporting; they do not represent a classified order of battle.
-        </p>
-      </div>
-      <ForceCards />
+      <IndiaCountryProfile onOpenInventory={(service) => {
+        setActiveForce(service === "Air Force" ? "air-force" : service.toLowerCase());
+        navigate("inventory");
+      }} />
       <section className="content-section">
-        <SectionTitle
-          kicker="COMMAND DIRECTORY / PUBLIC RECORD"
-          title={<>Established and <em>joint structures.</em></>}
-        />
+        <SectionTitle kicker="COMMAND DIRECTORY / PUBLIC RECORD" title={<>Established and <em>joint structures.</em></>} />
         <p className="equipment-note">
           Service commands, joint operational commands, headquarters and agencies are kept in separate classifications.
           Proposed theatre-command structures are labelled as under study, not established.
         </p>
-        <label className="command-search"><Search size={15}/><input value={commandQuery} onChange={(event) => setCommandQuery(event.target.value)} placeholder="Search commands, services and headquarters"/></label>
-        {commandState === "ready" && <CommandDirectory records={commandRecords} query={commandQuery} />}
+        {commandState === "ready" && <CommandDirectory records={commandRecords} />}
         {commandState === "error" && <p className="equipment-note">Command directory is temporarily unavailable.</p>}
       </section>
-      <article className="force-detail-panel">
-        <div className="timeline-card-heading">
-          <div>
-            <span className="section-kicker">SELECTED DOMAIN</span>
-            <h2>{selectedForce.label}</h2>
-          </div>
-          <span>{selectedForce.metric}</span>
-        </div>
-        <p>{selectedForce.description}</p>
-        <div className="force-actions">
-          <button className="glass-btn" onClick={() => navigate("inventory")}>
-            View inventory <ArrowUpRight size={14} />
-          </button>
-          <button className="glass-btn" onClick={() => navigate("programmes")}>
-            View programmes <ArrowUpRight size={14} />
-          </button>
-          <button className="glass-btn" onClick={() => navigate("timeline")}>
-            Procurement timeline <ArrowUpRight size={14} />
-          </button>
-        </div>
-        <div className="force-modernization">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">SELECTED DOMAIN / MODERNIZATION</span>
-              <h2>Source-backed programme records</h2>
-            </div>
-            <button className="quiet-btn" onClick={() => navigate("programmes")}>
-              Open programme ledger <ChevronRight size={14} />
-            </button>
-          </div>
-          <p className="equipment-note">
-            The programme ledger uses source records and stated stages. It does not
-            display unsourced progress percentages.
-          </p>
-        </div>
-      </article>
     </section>
-    );
-  };
+  );
   const Pipeline = () => (
     <section className="page-section">
       <div className="page-hero">
