@@ -314,3 +314,8 @@ A new working branch, `feature/india-defence-intelligence-refresh`, was created 
 2. Fix any TypeScript/JSX or responsive regressions before adding more UI.
 3. Continue with service overview summaries and equipment dossier routing, using only supported fields from `server/inventory.json` and existing APIs.
 4. Validate every numeric total, source date, image attribution and lifecycle bucket before presenting it as fact.
+
+
+## Latest handoff
+
+- Service workspace inventory actions now open the shared catalogue pre-filtered to the selected Army, Navy or Air Force; no duplicate service data store was introduced.
