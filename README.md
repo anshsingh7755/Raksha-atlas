@@ -138,3 +138,8 @@ Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the cu
 - [Inventory data notes](INVENTORY-DATA.md)
 - [News pipeline](NEWS-PIPELINE.md)
 - [Telegram intelligence intake](apps/telegram-intel/README.md)
+
+
+## Latest implementation note
+
+- Connected the Army, Navy and Air Force workspace selection to the shared inventory catalogue so each service opens with its own filter applied.
