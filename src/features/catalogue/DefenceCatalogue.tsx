@@ -34,6 +34,7 @@ const label = (value: string) => value.replace(/_/g, " ").replace(/\b\w/g, (c) =
 const statusTone = (value: string) => /service|inducted|active/i.test(value) ? "current" : /ordered|contract/i.test(value) ? "ordered" : /planned|development|prototype/i.test(value) ? "planned" : "reported";
 const equipmentDomain = (item: InventoryItem) => {
   const value = `${item.category} ${item.platform} ${item.role}`.toLowerCase();
+  if (/torpedo|naval mine|sea mine/.test(value)) return "Naval weapons & anti-submarine warfare";
   if (/submarine|submersible/.test(value)) return "Submarine forces";
   if (/frigate|destroyer|corvette|aircraft carrier|landing ship|landing craft|patrol vessel|surface vessel|shipborne|warship|naval mine|uncrewed surface|unmanned surface/.test(value)) return "Surface fleet & naval systems";
   if (/fighter trainer|fighter aircraft|combat aircraft|trainer aircraft|trainer|transport aircraft|helicopter|aircraft|aerial refuell|maritime patrol aircraft|awacs|ae\s*&\s*c|uav|ucav|drone|remotely piloted|pseudo-satellite|rpas/.test(value)) return "Aviation & uncrewed air systems";
