@@ -502,6 +502,7 @@ function EquipmentDataExplorer() {
   useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); if (saved) { setQuery(saved); sessionStorage.removeItem("raksha-search-query"); } }, []);
   const [limit, setLimit] = useState(100);
   const [loading, setLoading] = useState(true);
+  const [inventoryError, setInventoryError] = useState("");
   useEffect(() => {
     Promise.all([
       apiGet<{ items?: typeof inventory }>("/api/equipment-catalog"),
@@ -511,7 +512,8 @@ function EquipmentDataExplorer() {
         setInventory(catalog.items ?? []);
         setProcurement(pipeline.items ?? []);
       })
-      .catch(() => {
+      .catch((reason: unknown) => {
+        setInventoryError(reason instanceof Error ? reason.message : "Equipment data is unavailable. Please try again.");
         setInventory([]);
         setProcurement([]);
       })
@@ -542,6 +544,7 @@ function EquipmentDataExplorer() {
   }, [mode, service, status, query]);
   return (
     <section className="class-table-section catalog-explorer">
+      {inventoryError && <p className="catalogue-error" role="alert">Equipment data could not be loaded: {inventoryError}</p>}
       <div className="section-heading">
         <div>
           <span className="section-kicker">

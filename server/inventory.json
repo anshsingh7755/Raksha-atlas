@@ -15,7 +15,36 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-ins-vikrant-commission",
-    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48",
+    "technicalProfile": {
+      "platformType": "Indigenous aircraft carrier",
+      "class": "Vikrant class",
+      "manufacturer": "Cochin Shipyard Limited",
+      "shipDesigner": "Indian Navy Warship Design Bureau",
+      "countryOfOrigin": "India",
+      "length": "262.5 m",
+      "beam": "61.6 m",
+      "displacementTonnes": "Approximately 43,000 t in the 2022 commissioning release; a 2025 PIB note reports approximately 45,000 t",
+      "propulsion": "Four gas turbines; approximately 88 MW combined (2025 PIB note)",
+      "maxSpeed": "28 knots (maximum designed speed)",
+      "range": "7,500 nautical miles",
+      "crew": "Approximately 1,600",
+      "aviationFacilities": "STOBAR flight operations; air wing designed for up to approximately 30 aircraft"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "PIB / Ministry of Defence — INS Vikrant commissioning release (2022)",
+        "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1856230&lang=2&reg=48",
+        "note": "The 2022 commissioning release states approximately 43,000 t displacement, 28 knots designed speed, 7,500 nautical miles endurance/range, and crew of around 1,600.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "PIB — INS Vikrant technical note (2025)",
+        "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155692&lang=1&reg=3",
+        "note": "Later PIB note reports approximately 45,000 t displacement and four gas turbines producing about 88 MW. The discrepancy in published displacement estimates is retained rather than silently reconciled.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "ins-vikramaditya",
@@ -359,7 +388,28 @@
     "definition": "System-level record; launcher and missile round counts are not published as one authoritative total.",
     "confidence": "high",
     "verificationStatus": "verified",
-    "sourceId": "indian-navy"
+    "sourceId": "indian-navy",
+    "technicalProfile": {
+      "platformType": "Supersonic cruise missile",
+      "manufacturer": "BrahMos Aerospace",
+      "countryOfOrigin": "Joint India–Russia programme",
+      "role": "Anti-ship and land-attack cruise missile family",
+      "propulsion": "Two-stage: solid-propellant booster followed by liquid-fuel ramjet",
+      "maxSpeed": "Approximately Mach 2.8 in cruise phase",
+      "range": "Up to 290 km on the general product page; variant-specific figures may differ",
+      "cruisingAltitude": "Up to 15 km",
+      "terminalAltitude": "As low as 5 m (general product page)",
+      "warhead": "Conventional warhead up to 200 kg (general product page)",
+      "launchPlatform": "Ship-based, land-based and air-launched configurations; air version integrated on Su-30MKI"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "BrahMos Aerospace — BRAHMOS missile",
+        "url": "https://www.brahmos.com/page/brahmos-missile",
+        "note": "Values are those on the general BrahMos product page; they should not be assumed to apply identically to every later variant.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "netra-aewc",
@@ -410,7 +460,33 @@
     "definition": "Indigenous air-defence system; launcher and missile inventory totals are not consolidated here.",
     "confidence": "high",
     "verificationStatus": "official",
-    "sourceId": "drdo"
+    "sourceId": "drdo",
+    "technicalProfile": {
+      "platformType": "Short-range surface-to-air missile system",
+      "manufacturer": "DRDO development; Bharat Dynamics Limited and Bharat Electronics Limited production agencies",
+      "countryOfOrigin": "India",
+      "role": "Mobile surface-to-air defence of vulnerable areas and points",
+      "range": "3–25 km (DRDO Products for Export 2021 brochure)",
+      "altitude": "3,000 m (DRDO Products for Export 2021 brochure)",
+      "propulsion": "Advanced solid integral ramjet (DRDO brochure)",
+      "launchPlatform": "Mobile launcher; trailer-mounted or high-mobility chassis",
+      "targetEngagement": "Multiple-target engagement; autonomous or group mode",
+      "sensors": "Networked weapon system with electronic counter-countermeasures"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Akash product page",
+        "url": "https://drdo.gov.in/drdo/en/offerings/products/akash",
+        "note": "DRDO describes Akash as a mobile short-range surface-to-air system, operational with both the Army and Air Force, with group or autonomous modes.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO — Products for Export 2021, Akash system",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/schemes_services/DRDO-Product-for-Export-2021_web.pdf",
+        "note": "The brochure lists the 3–25 km engagement range and 3,000 m altitude figure; treat these as the brochure's stated system values.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "bmp-2-sarath",
@@ -500,17 +576,36 @@
     "definition": "India contracted 36 Rafale aircraft for the Indian Air Force under the 2016 inter-governmental agreement. The fleet comprises single-seat and twin-seat variants; the contracted fleet quantity is not a readiness figure.",
     "capabilitySummary": "Twin-engine multirole combat aircraft used for air defence, interception and precision strike missions.",
     "technicalProfile": {
-      "platformType": "Combat aircraft",
-      "engineConfiguration": "Twin-engine",
+      "platformType": "Multirole fighter",
+      "engineConfiguration": "Two M88 turbofan engines",
       "crew": "1 or 2 depending on variant",
       "manufacturer": "Dassault Aviation",
-      "countryOfOrigin": "France"
+      "countryOfOrigin": "France",
+      "variant": "Rafale EH (single-seat) / DH (twin-seat) in Indian Air Force service",
+      "length": "15.30 m",
+      "wingspan": "10.90 m",
+      "height": "5.30 m",
+      "maxTakeOffWeight": "24.5 tonnes",
+      "externalPayload": "Up to 9.5 tonnes",
+      "maxSpeed": "Mach 1.8 (manufacturer-published family figure)",
+      "serviceCeiling": "50,000 ft",
+      "engineThrust": "2 × 7.5 tonnes thrust",
+      "hardpoints": "14 store stations; 5 heavy-wet stations",
+      "role": "Omnirole combat aircraft: air superiority, defence, reconnaissance and surface attack"
     },
     "dataLimitations": "Contracted fleet quantity is shown; serviceability, squadron availability and deployment are not represented.",
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-rafale-iga-2016",
-    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48",
+    "technicalProfileSources": [
+      {
+        "name": "Dassault Aviation — Rafale specifications",
+        "url": "https://www.dassault-aviation.com/en/defense/rafale/specifications-and-performance-data/",
+        "note": "Manufacturer-published Rafale family specifications. These are not a separate Indian Air Force EH/DH-only performance table; mission load and variant configuration can affect actual performance.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "mirage-2000-iaf",
@@ -844,15 +939,28 @@
     "definition": "Indigenous multi-barrel rocket launcher family developed by DRDO and used by the Indian Army. The family includes multiple rocket variants and guided developments.",
     "capabilitySummary": "Mobile rocket artillery system designed to deliver salvo fire using modular launcher and ammunition families.",
     "technicalProfile": {
-      "platformType": "Multiple rocket launcher",
-      "manufacturer": "DRDO / Indian industry",
-      "countryOfOrigin": "India"
+      "platformType": "Multi-barrel rocket launcher family",
+      "manufacturer": "DRDO / Armament Research & Development Establishment",
+      "countryOfOrigin": "India",
+      "calibre": "214 mm",
+      "variants": "Pinaka Mk-I, Mk-II, Mk-I Enhanced and Guided Pinaka",
+      "range": "Mk-I 37.5 km; Mk-II 60 km; Mk-I Enhanced 45 km; Guided Pinaka 75 km (DRDO Technology Focus, Dec 2019)",
+      "guidance": "Guided Pinaka variant incorporates guidance technology; family variants differ",
+      "role": "Area artillery rocket system"
     },
     "dataLimitations": "Launcher totals and ammunition stocks are not combined; variant-specific procurement records require separate sourcing.",
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "drdo",
-    "sourceUrl": "https://www.drdo.gov.in/"
+    "sourceUrl": "https://www.drdo.gov.in/",
+    "technicalProfileSources": [
+      {
+        "name": "DRDO Technology Focus — Artillery Rocket Systems (Vol. 27, Issue 6, Dec 2019)",
+        "url": "https://www.drdo.gov.in/drdo/sites/default/files/technology-focus-documrnt/TF_Dec_2019_Web.pdf",
+        "note": "Range values and 214 mm calibre refer to different Pinaka variants in the comparison table; the record deliberately preserves the variant breakdown.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "brahmos-army",
@@ -871,15 +979,31 @@
     "definition": "Land-based variant of the Indo-Russian BrahMos supersonic cruise missile family. The Army system is recorded separately from naval and air-launched variants.",
     "capabilitySummary": "Mobile land-based cruise-missile system; variant and service context are kept distinct in the catalogue.",
     "technicalProfile": {
-      "platformType": "Land-based cruise-missile system",
+      "platformType": "Land-based cruise missile system",
       "manufacturer": "BrahMos Aerospace",
-      "countryOfOrigin": "India / Russia"
+      "countryOfOrigin": "Joint India–Russia programme",
+      "role": "Land-attack and anti-ship cruise missile family",
+      "propulsion": "Two-stage: solid-propellant booster followed by liquid-fuel ramjet",
+      "maxSpeed": "Approximately Mach 2.8 in cruise phase",
+      "range": "Up to 290 km on the general product page; variant-specific figures may differ",
+      "cruisingAltitude": "Up to 15 km",
+      "terminalAltitude": "As low as 5 m (general product page)",
+      "warhead": "Conventional warhead up to 200 kg (general product page)",
+      "launchPlatform": "Land-based mobile launcher; ship, air and sub-surface configurations exist within the broader missile family"
     },
     "dataLimitations": "No launcher count, stockpile total, deployment location or operational readiness information is included.",
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "drdo",
-    "sourceUrl": "https://www.drdo.gov.in/"
+    "sourceUrl": "https://www.drdo.gov.in/",
+    "technicalProfileSources": [
+      {
+        "name": "BrahMos Aerospace — BRAHMOS missile",
+        "url": "https://www.brahmos.com/page/brahmos-missile",
+        "note": "General family characteristics; land system integration is shown separately from ship and air launch configurations.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "p8i-navy",
@@ -898,16 +1022,35 @@
     "definition": "Indian Navy maritime patrol aircraft based on the Boeing 737 airframe. Public Ministry of Defence material identifies the P-8I as part of India's maritime aviation capability.",
     "capabilitySummary": "Long-range maritime patrol aircraft designed for surface surveillance, search-and-rescue support and anti-submarine warfare roles.",
     "technicalProfile": {
-      "platformType": "Maritime patrol aircraft",
-      "engineConfiguration": "Twin turbofan engines",
+      "platformType": "Long-range maritime patrol and reconnaissance aircraft",
+      "engineConfiguration": "2 × CFM56-7B turbofan engines",
       "manufacturer": "Boeing",
-      "countryOfOrigin": "United States"
+      "countryOfOrigin": "United States",
+      "variant": "P-8I Neptune (Indian configuration)",
+      "wingspan": "37.6 m",
+      "length": "39.5 m",
+      "height": "12.8 m",
+      "maxTakeOffWeight": "85,820 kg (P-8 family published maximum gross take-off weight)",
+      "maxSpeed": "490 knots (manufacturer-published P-8 family figure)",
+      "serviceCeiling": "41,000 ft",
+      "range": "1,200+ nautical miles with more than 4 hours on station (manufacturer's published P-8 mission profile, not a P-8I ferry range)",
+      "sensors": "Acoustic sensor suite, sonobuoys, ESM, ISAR/SAR radar and EO/IR mission systems",
+      "armament": "Compatible with torpedoes and Harpoon anti-ship missile family; exact Indian fit is configuration-dependent",
+      "role": "Anti-submarine warfare, anti-surface warfare and maritime intelligence, surveillance and reconnaissance"
     },
     "dataLimitations": "No mission routes, patrol patterns, sensor performance details or deployment locations are included.",
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "indian-navy",
-    "sourceUrl": "https://www.indiannavy.nic.in/"
+    "sourceUrl": "https://www.indiannavy.nic.in/",
+    "technicalProfileSources": [
+      {
+        "name": "Boeing — P-8 Poseidon specifications and mission systems",
+        "url": "https://www.boeing.com/defense/patrol-early-warning-and-battle-management/p-8-poseidon",
+        "note": "Boeing lists India as a P-8 customer and provides P-8 family dimensions, performance and mission-system characteristics. P-8I mission configuration may differ; the 1,200+ NM figure includes 4+ hours on station.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "visakhapatnam-destroyer-class",
@@ -1500,15 +1643,31 @@
     "definition": "The Ministry of Defence summary records a March 2024 contract for 34 ALH Dhruv Mk III helicopters split between the Army (25) and Coast Guard (9). This entry records only the Army allocation.",
     "capabilitySummary": "25 is the Army contract allocation, not a delivered or mission-ready count.",
     "technicalProfile": {
-      "platformType": "Utility helicopter",
+      "platformType": "Advanced Light Helicopter",
       "manufacturer": "Hindustan Aeronautics Limited",
-      "countryOfOrigin": "India"
+      "countryOfOrigin": "India",
+      "variant": "ALH Mk III",
+      "engineConfiguration": "Shakti turboshaft engine",
+      "length": "15.9 m",
+      "rotorDiameter": "13.2 m",
+      "height": "4.98 m",
+      "maxTakeOffWeight": "5,500 kg (ALH Mk III)",
+      "neverExceedSpeed": "292 km/h (ALH Mk III)",
+      "role": "Utility helicopter; defence-service utility roles including high-altitude operations"
     },
     "dataLimitations": "Publicly documented programme/platform information only. No deployment, readiness, unit location or sensitive operational details are represented.",
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-defence-contracts-2024",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2088180&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2088180&lang=2&reg=48",
+    "technicalProfileSources": [
+      {
+        "name": "HAL — Dhruv / ALH product page",
+        "url": "https://hal-india.co.in/product/dhruv",
+        "note": "Technical values quoted for the ALH Mk III column; variant figures differ for the armed ALH Mk IV.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "su30mki-additional-contract",
@@ -2516,13 +2675,41 @@
     "capabilitySummary": "Public reference entry for HAL Tejas Mk 1.",
     "technicalProfile": {
       "platformType": "Light combat aircraft",
-      "variant": "Tejas Mk 1"
+      "variant": "Tejas Mk 1",
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "countryOfOrigin": "India",
+      "crew": "1 (single-seat IAF fighter variant)",
+      "length": "13.2 m",
+      "role": "4.5-generation, all-weather multi-role fighter; offensive air support, close combat and ground attack",
+      "engineConfiguration": "1 × GE F404-IN20 afterburning turbofan",
+      "engineThrust": "85 kN (afterburning thrust, HAL published figure)",
+      "maxSpeed": "1.6 Mach",
+      "maxTakeOffWeight": "13,500 kg",
+      "serviceCeiling": "50,000 ft",
+      "payload": "3,500 kg",
+      "hardpoints": "9",
+      "wingspan": "8.2 m",
+      "height": "4.4 m"
     },
     "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "technicalProfileSources": [
+      {
+        "name": "HAL — LCA Tejas official product page",
+        "url": "https://hal-india.co.in/product/lca",
+        "note": "HAL's published table: GE F404-IN20, 85 kN thrust, 1.6 Mach, 13,500 kg maximum take-off mass, 50,000 ft ceiling and 9 hard points; the page identifies the single-seat fighter variant.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "HAL — LCA Mk1A features & system brochure",
+        "url": "https://hal-india.co.in/backend/wp-content/uploads/2022/12/LCA.pdf",
+        "note": "HAL brochure lists the aircraft dimensions as 13.2 m length, 8.2 m span and 4.4 m height; figures are retained as published.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "mig29b-iaf",
@@ -2698,13 +2885,25 @@
     "capabilitySummary": "Public reference entry for HAL Tejas Mk 1 Trainer.",
     "technicalProfile": {
       "platformType": "Fighter trainer",
-      "variant": "Tejas Mk 1 Trainer"
+      "variant": "Tejas Mk 1 twin-seat trainer",
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "countryOfOrigin": "India",
+      "crew": "2 (twin-seat trainer variant)",
+      "role": "Twin-seat trainer variant of the LCA Tejas family"
     },
     "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "technicalProfileSources": [
+      {
+        "name": "HAL — LCA Tejas product page",
+        "url": "https://hal-india.co.in/product/lca",
+        "note": "HAL identifies a twin-seat trainer aircraft for the Air Force; single-seat fighter specifications are not copied across to this trainer record.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "jaguar-ib-trainer-iaf",
@@ -5822,7 +6021,31 @@
           "stage": "AoN"
         }
       ]
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Beyond-visual-range air-to-air missile",
+      "variant": "Astra Mk-II",
+      "developer": "Defence Research and Development Organisation",
+      "countryOfOrigin": "India",
+      "role": "Longer-range air-to-air engagement; acquisition proposal describes enhanced stand-off capability",
+      "status": "Acceptance of Necessity approved for procurement; detailed Mk-II performance figures not stated in the cited PIB note",
+      "launchPlatform": "Fighter aircraft; platform-specific Mk-II integration details not stated in the cited PIB note",
+      "range": "Enhanced range relative to Astra baseline; no final numeric Mk-II value recorded here"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "PIB / Ministry of Defence — Defence Acquisition Council approvals",
+        "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2209422&lang=2&reg=3",
+        "note": "The published AoN list includes Astra Mk-II missiles for the IAF and describes enhanced range; it does not provide a final numeric range or full technical specification.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "PIB / Ministry of Defence — Astra indigenous RF seeker flight test, 11 July 2025",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2144118&lang=2&reg=3",
+        "note": "The release confirms Astra's baseline family has range exceeding 100 km and was tested from Su-30 Mk-I with an indigenous RF seeker. These baseline figures are not presented as Mk-II performance.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "tejas-simulator-aon",
@@ -5958,7 +6181,33 @@
           "stage": "AoN"
         }
       ]
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Heavyweight anti-submarine torpedo",
+      "developer": "Naval Science and Technological Laboratory, DRDO",
+      "productionAgency": "Bharat Dynamics Limited",
+      "countryOfOrigin": "India",
+      "propulsion": "Electric propulsion using on-board batteries",
+      "maxSpeed": "Above 40 knots (DRDO export brochure)",
+      "weight": "Approximately 1,500 kg",
+      "guidance": "Acoustic homing; wide-angle conformal-array transducers",
+      "launchPlatform": "Ship-launched; compatible with anti-submarine warfare ships capable of firing heavyweight torpedoes",
+      "role": "Heavyweight anti-submarine warfare torpedo; this record tracks an additional procurement requirement, not a separate torpedo design"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Varunastra product page",
+        "url": "https://drdo.gov.in/drdo/en/offerings/products/varunastra",
+        "note": "DRDO confirms the ship-launched, electrically propelled heavyweight ASW torpedo and its induction into the Indian Navy in 2016.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO — Products for Export 2021, Varunastra",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/schemes_services/DRDO-Product-for-Export-2021_web.pdf",
+        "note": "DRDO lists acoustic homing, electric propulsion, speed above 40 knots and a weight of 1,500 kg. This is a class/system profile, not a statement of the extra order's quantity.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "aewc-aon-2025",
@@ -6938,7 +7187,33 @@
           "stage": "contract_signed"
         }
       ]
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Heavyweight anti-submarine torpedo",
+      "developer": "Naval Science and Technological Laboratory, DRDO",
+      "productionAgency": "Bharat Dynamics Limited",
+      "countryOfOrigin": "India",
+      "propulsion": "Electric propulsion using on-board batteries",
+      "maxSpeed": "Above 40 knots (DRDO export brochure)",
+      "weight": "Approximately 1,500 kg",
+      "guidance": "Acoustic homing; wide-angle conformal-array transducers",
+      "launchPlatform": "Ship-launched; compatible with anti-submarine warfare ships capable of firing heavyweight torpedoes",
+      "role": "Heavyweight anti-submarine warfare torpedo for engaging quiet submarines in deep and shallow waters"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Varunastra product page",
+        "url": "https://drdo.gov.in/drdo/en/offerings/products/varunastra",
+        "note": "DRDO confirms the ship-launched, electrically propelled heavyweight ASW torpedo and its induction into the Indian Navy in 2016.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO — Products for Export 2021, Varunastra",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/schemes_services/DRDO-Product-for-Export-2021_web.pdf",
+        "note": "DRDO lists acoustic homing, electric propulsion, speed above 40 knots and a weight of 1,500 kg.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "air-defence-tracked-system-aon-mar26",
@@ -8371,7 +8646,35 @@
       "quantity": 118,
       "quantityUnit": "tanks",
       "stageMeaning": "Wikipedia reports 118 on order; the in-service count is separately recorded."
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Main battle tank",
+      "variant": "Arjun Mk 1A",
+      "manufacturer": "Combat Vehicles Research & Development Establishment / DRDO; Heavy Vehicles Factory production",
+      "countryOfOrigin": "India",
+      "crew": "4",
+      "combatWeight": "Approximately 68–68.25 tonnes (published official descriptions)",
+      "mainArmament": "120 mm rifled gun",
+      "enginePower": "1,030 kW (DRDO export compendium MBT profile)",
+      "maxSpeed": "58 km/h road; 40 km/h cross-country (DRDO export compendium MBT profile)",
+      "protection": "Kanchan composite armour (publicly described)",
+      "fireControl": "Computer-controlled integrated fire-control system with stabilised sighting (DRDO newsletter summary of Mk1A features)",
+      "indigenousContent": "54.3% (DRDO newsletter summary of Mk1A)"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "DRDO — Products for Export 2025, Main Battle Tank profile",
+        "url": "https://drdo.gov.in/drdo/sites/default/files/inline-files/CompendiumProductForExport2025.pdf",
+        "note": "DRDO lists a 68-tonne MBT, four crew, a 120 mm rifled gun, 1,030 kW power and 58 km/h road speed. This is the published MBT profile; the page does not label every figure as Mk1A-only.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "DRDO newsletter — Arjun Mk1A overview (24 September 2021)",
+        "url": "https://www.drdo.gov.in/sites/default/files/drdo-news-documents/NPC24Sept2021.pdf",
+        "note": "DRDO newsletter summary reports Mk1A at 68.25 tonnes, 72 new features, 120 mm rifled gun, Kanchan armour and 54.3% indigenous content.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "arjun-mk1a-order-wiki",
@@ -9366,7 +9669,36 @@
       "stage": "ordered",
       "quantity": 141,
       "quantityUnit": "aircraft"
-    }
+    },
+    "technicalProfile": {
+      "platformType": "Light combat aircraft",
+      "variant": "Tejas Mk 1A",
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "countryOfOrigin": "India",
+      "engineConfiguration": "GE F404-IN20 turbofan family (HAL Mk1A brochure)",
+      "maxSpeed": "1.6 Mach",
+      "maxTakeOffWeight": "13,500 kg",
+      "serviceCeiling": "50,000 ft",
+      "length": "13.2 m",
+      "wingspan": "8.2 m",
+      "height": "4.4 m",
+      "avionics": "AESA radar, electronic warfare suite, digital map generator and updated cockpit systems",
+      "hardpoints": "9"
+    },
+    "technicalProfileSources": [
+      {
+        "name": "HAL — LCA Mk1A features & system brochure",
+        "url": "https://hal-india.co.in/backend/wp-content/uploads/2022/12/LCA.pdf",
+        "note": "HAL brochure lists 1.6 Mach, 13,500 kg MTOW, 50,000 ft ceiling and dimensions 13.2 × 8.2 × 4.4 m. This inventory record remains an order record, not an in-service fleet quantity.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "HAL — LCA Tejas product page",
+        "url": "https://hal-india.co.in/product/lca",
+        "note": "HAL describes Mk1A as the advanced LCA variant with AESA radar, EW suite and other avionics upgrades.",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   },
   {
     "id": "su30mki-12-future-wiki",

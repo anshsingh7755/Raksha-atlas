@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, PackageCheck } from "lucide-react";
 import { apiGet } from "../../services/api";
 import "./catalogue.css";
+import EquipmentProfile from "./EquipmentProfile";
+import EquipmentProfileVisual from "./EquipmentProfileVisual";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -9,7 +11,8 @@ type InventoryItem = {
   sourceId: string; sourceUrl?: string; originCountry: string; procurementYear: number | null;
   inductedYear: number | null; role: string; variant?: string; manufacturer?: string;
   capabilitySummary?: string; dataLimitations?: string; imageUrl?: string;
-  technicalProfile?: Record<string, string>;
+  technicalProfile?: Record<string, string | number>;
+  technicalProfileSources?: Array<{ name: string; url: string; note?: string; checkedAt?: string }>;
 };
 type ProcurementItem = {
   id: string; service: string; system: string; quantityText: string; quantity: number | null;
@@ -18,6 +21,7 @@ type ProcurementItem = {
 };
 type Service = "All" | "Army" | "Navy" | "Air Force";
 type Mode = "inventory" | "procurement";
+type InventoryLayout = "list" | "cards";
 
 const services: Array<{ name: Service; code: string; detail: string; icon: typeof Shield }> = [
   { name: "Army", code: "IA", detail: "Land systems · Mobility · Fires · Air defence", icon: Shield },
@@ -28,24 +32,22 @@ const services: Array<{ name: Service; code: string; detail: string; icon: typeo
 
 const label = (value: string) => value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 const statusTone = (value: string) => /service|inducted|active/i.test(value) ? "current" : /ordered|contract/i.test(value) ? "ordered" : /planned|development|prototype/i.test(value) ? "planned" : "reported";
-
-const visualReferences: Array<{ match: RegExp; src: string; alt: string }> = [
-  { match: /tejas|lca|fighter|combat aircraft|su-30|rafale|mig-29|mirage/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_(LA-5018)_of_Squadron_18_Flying_Bullets.jpg?width=1920", alt: "HAL Tejas light combat aircraft" },
-  { match: /amca|advanced medium combat/i, src: "https://imgeng.jagran.com/images/2025/06/19/article/image/Fighter-jet-1750343295680.webp", alt: "AMCA programme concept mock-up" },
-  { match: /imrh|helicopter|prachand|rudra|dhruv|rotary/i, src: "https://www.safran-group.com/sites/default/files/crops/highlight_news/public/node/2177529/2023-02/IMRH%C2%A9HAL.jpg?itok=BXw1Uyt6", alt: "HAL IMRH helicopter concept" },
-  { match: /carrier|vikrant|vikramaditya/i, src: "https://images.hindustantimes.com/img/2022/09/02/original/PTI08-25-2022-000224B-0_1662102535370_1662102535370.jpg", alt: "INS Vikrant aircraft carrier at sea" },
-  { match: /submarine|kalvari|ari[h]?ant|shishumar|sindhughosh/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/INS_Kalvari_(S21)_at_sea.jpg?width=1920", alt: "INS Kalvari submarine at sea" },
-  { match: /destroyer|frigate|corvette|warship|naval|ship/i, src: "https://laststandonzombieisland.com/wp-content/uploads/2024/01/indian-navy-destroyer-ins-kolkata-steams-during-malabar-2020.u.s.-navy-photo-by-drace-wilson.jpg?h=1146&w=1720", alt: "Indian Navy destroyer INS Kolkata" },
-  { match: /arjun|t-90|bhishma|tank|armou?r|mbt/i, src: "https://www.defensenews.com/resizer/v2/M2FRXJJ74NHO7JVKACO3X47F6E.jpg?auth=b0daa412a7013f3eaa59734bf7d8347ca5000ab2ca8864e9b513767440515e68&height=1800&width=2700", alt: "Indian Army T-90 Bhishma main battle tank" },
-  { match: /pinaka|rocket artillery|launcher/i, src: "https://www.globalsecurity.org/military/world/india/images/pinaka-image08.jpg", alt: "Pinaka multiple rocket launcher firing" },
-  { match: /brahmos|missile|akash|agni|astra|pralay|qrsam|ngarm|helina/i, src: "https://www.thehawk.in/_next/image?q=75&url=https%3A%2F%2Fd2py10ayqu2jji.cloudfront.net%2F80ba9845-bb37-4bcd-a933-1b11c857e5cb%2F20260120326f-83fe6a15-0f6c-4c9c-810f-561740e460e8.jpg&w=1920", alt: "BrahMos mobile missile launcher" },
-];
-const imageForPlatform = (item: InventoryItem) =>
-  item.imageUrl || visualReferences.find(({ match }) => match.test([item.platform,item.category,item.role,item.variant || ""].join(" ")))?.src;
-
+const equipmentDomain = (item: InventoryItem) => {
+  const value = `${item.category} ${item.platform} ${item.role}`.toLowerCase();
+  if (/torpedo|naval mine|sea mine/.test(value)) return "Naval weapons & anti-submarine warfare";
+  if (/submarine|submersible/.test(value)) return "Submarine forces";
+  if (/frigate|destroyer|corvette|aircraft carrier|landing ship|landing craft|patrol vessel|surface vessel|shipborne|warship|naval mine|uncrewed surface|unmanned surface/.test(value)) return "Surface fleet & naval systems";
+  if (/fighter trainer|fighter aircraft|combat aircraft|trainer aircraft|trainer|transport aircraft|helicopter|aircraft|aerial refuell|maritime patrol aircraft|awacs|ae\s*&\s*c|uav|ucav|drone|remotely piloted|pseudo-satellite|rpas/.test(value)) return "Aviation & uncrewed air systems";
+  if (/artillery|howitzer|rocket artillery|mortar|gun system|naval gun/.test(value)) return "Artillery & fires";
+  if (/missile|rocket|air defence|anti-tank guided|torpedo|loitering munition|munition|counter-uas|mine/.test(value)) return "Missiles & air defence";
+  if (/tank|armou?r|vehicle|mobility|ifv|apc|tracked|all-terrain|atv|bridge|recovery|logistics|truck|pickup/.test(value)) return "Land vehicles & armour";
+  if (/radar|sensor|electronic warfare|communications|intelligence|satellite|space|surveillance|elint|fire-control|acoustic/.test(value)) return "Sensors, networks & space";
+  return "Support & specialist systems";
+};
 
 export default function DefenceCatalogue() {
   const [mode, setMode] = useState<Mode>("inventory");
+  const [layout, setLayout] = useState<InventoryLayout>("list");
   const [service, setService] = useState<Service>("All");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
@@ -54,6 +56,7 @@ export default function DefenceCatalogue() {
   const [procurement, setProcurement] = useState<ProcurementItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedProfile, setSelectedProfile] = useState<InventoryItem | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -83,6 +86,29 @@ export default function DefenceCatalogue() {
     (service === "All" || item.service.toLowerCase() === service.toLowerCase()) &&
     (!query || [item.system,item.service,item.stage,item.notes,item.deliveryWindow].join(" ").toLowerCase().includes(query.toLowerCase()))
   ), [procurement, service, query]);
+  const groupedInventory = useMemo(() => {
+    const groups = new Map<string, InventoryItem[]>();
+    const sorted = [...visibleInventory].sort((a, b) =>
+      a.service.localeCompare(b.service) || a.category.localeCompare(b.category) || a.platform.localeCompare(b.platform)
+    );
+    for (const item of sorted) {
+      const key = `${item.service} · ${equipmentDomain(item)}`;
+      const group = groups.get(key) ?? [];
+      group.push(item);
+      groups.set(key, group);
+    }
+    return Array.from(groups, ([title, items]) => ({ title, items }));
+  }, [visibleInventory]);
+  const overviewStats = useMemo(() => {
+    const scoped = service === "All" ? inventory : inventory.filter(item => item.service.toLowerCase() === service.toLowerCase());
+    const technical = scoped.filter(item => item.technicalProfile && Object.keys(item.technicalProfile).length > 0).length;
+    const sourced = scoped.filter(item => Boolean(item.sourceUrl || item.sourceId)).length;
+    const quantities = scoped.filter(item => item.quantity !== null && item.quantity !== undefined).length;
+    const domainCounts = new Map<string, number>();
+    for (const item of scoped) { const domain = equipmentDomain(item); domainCounts.set(domain, (domainCounts.get(domain) ?? 0) + 1); }
+    const topCategories = Array.from(domainCounts, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 8);
+    return { total: scoped.length, technical, sourced, quantities, domains: domainCounts.size, topCategories };
+  }, [inventory, service]);
   const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
 
   return <section className="defence-catalogue">
@@ -144,6 +170,25 @@ export default function DefenceCatalogue() {
       </button>; })}
     </div>
 
+    <section className="inventory-overview" aria-label="Inventory data coverage overview">
+      <div className="inventory-overview-heading">
+        <div><span className="catalogue-eyebrow">PUBLIC INVENTORY REGISTER / DATA COVERAGE</span><h2>{service === "All" ? "All-services" : "Indian " + service} <em>inventory.</em></h2></div>
+        <span className="inventory-overview-asof">CURRENT DATASET · RECORD COUNTS, NOT FLEET STRENGTH</span>
+      </div>
+      <div className="inventory-overview-metrics">
+        <div><span>PLATFORM RECORDS</span><strong>{overviewStats.total.toLocaleString("en-IN")}</strong><small>Equipment and system entries</small></div>
+        <div><span>TECHNICAL PROFILES</span><strong>{overviewStats.technical.toLocaleString("en-IN")}</strong><small>Records with specifications</small></div>
+        <div><span>SOURCE-LINKED RECORDS</span><strong>{overviewStats.sourced.toLocaleString("en-IN")}</strong><small>At least one source reference</small></div>
+        <div><span>QUANTITY FIELDS</span><strong>{overviewStats.quantities.toLocaleString("en-IN")}</strong><small>Reported quantity values present</small></div>
+      </div>
+      <div className="inventory-overview-lower">
+        <div><span className="inventory-overview-subtitle">EQUIPMENT DOMAINS</span><strong>{overviewStats.domains} domains</strong><small>In the current {service === "All" ? "tri-service and joint" : service} register</small></div>
+        <div className="inventory-category-bars">{overviewStats.topCategories.map(category => <div className="inventory-category-bar" key={category.name}><span>{category.name}</span><i><b style={{width: (category.count / Math.max(1, overviewStats.topCategories[0]?.count ?? 1) * 100) + "%"}}/></i><strong>{category.count}</strong></div>)}</div>
+      </div>
+      <p className="inventory-overview-note">These figures describe catalogue coverage only. Records, equipment types, class members and orders are not equivalent to active fleet totals, readiness or deployable strength. Domain groups are navigation categories; original item classifications remain on each record. Unknown values remain unreported.</p>
+    </section>
+
+
     <div className="catalogue-section-heading catalogue-results-heading">
       <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : "What comes"} <em>{mode === "inventory" ? "platforms." : "next."}</em></h2></div>
       <div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>In-service & reference</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement & future</button></div>
@@ -152,14 +197,29 @@ export default function DefenceCatalogue() {
       <label className="catalogue-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search platform, class, manufacturer or role…"/>{query && <button onClick={() => setQuery("")}>Clear</button>}</label>
       {mode === "inventory" && <label className="catalogue-select"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(value => <option key={value}>{value}</option>)}</select><ChevronDown size={13}/></label>}
       {mode === "inventory" && <label className="catalogue-select"><span>Lifecycle</span><select value={status} onChange={e => setStatus(e.target.value)}>{statuses.map(value => <option key={value} value={value}>{label(value)}</option>)}</select><ChevronDown size={13}/></label>}
+      {mode === "inventory" && <div className="inventory-view-toggle" aria-label="Inventory display mode"><button className={layout === "list" ? "active" : ""} onClick={() => setLayout("list")}>List</button><button className={layout === "cards" ? "active" : ""} onClick={() => setLayout("cards")}>Cards</button></div>}
       <strong>{loading ? "Loading catalogue…" : mode === "inventory" ? visibleInventory.length + " platforms" : visibleProcurement.length + " programmes"}</strong>
     </div>
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
-    {mode === "inventory" ? <div className="catalogue-card-grid">
+    {mode === "inventory" ? (layout === "list" ? <div className="inventory-table-wrap"><table className="inventory-table">
+      <thead><tr><th>Equipment</th><th>Origin</th><th>Inducted</th><th>Reported quantity</th><th>Lifecycle</th><th>Evidence</th><th/></tr></thead>
+      {groupedInventory.map(group => <tbody key={group.title}>
+        <tr className="inventory-table-group"><th colSpan={7}>{group.title}<span>{group.items.length} records</span></th></tr>
+        {group.items.map(item => <tr key={item.id}>
+          <td><div className="inventory-table-equipment"><div className="inventory-table-thumb"><EquipmentProfileVisual name={item.platform} category={item.category} service={item.service} imageUrl={item.imageUrl}/></div><div><button className="inventory-table-name" type="button" onClick={() => setSelectedProfile(item)}>{item.platform}</button><small>{item.category}{item.variant ? " · " + item.variant : ""}</small><em>{item.service}</em></div></div></td>
+          <td>{item.originCountry || "—"}</td>
+          <td>{item.inductedYear || "—"}</td>
+          <td><strong>{item.quantity == null ? "—" : item.quantity.toLocaleString("en-IN")}</strong><small>{item.quantity == null ? "Not stated" : label(item.quantityStatus)}</small></td>
+          <td><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span></td>
+          <td>{item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noreferrer">Source <ArrowUpRight size={12}/></a> : "—"}</td>
+          <td><button className="inventory-table-open" type="button" onClick={() => setSelectedProfile(item)} aria-label={"Open " + item.platform + " profile"}><ArrowUpRight size={15}/></button></td>
+        </tr>)}
+      </tbody>)}
+    </table></div> : <div className="catalogue-card-grid">
       {visibleInventory.map(item => <article className="catalogue-platform-card" key={item.id}>
         <div className="platform-card-visual">
-          {imageForPlatform(item) ? <img src={imageForPlatform(item)} alt={item.platform} loading="lazy" referrerPolicy="no-referrer"/> : <div className="platform-card-placeholder"><Crosshair size={38}/><span>{item.category}</span></div>}
-          <span className="platform-service">{item.service}</span><span className="platform-lifecycle">{label(item.quantityStatus)}</span>
+          <EquipmentProfileVisual name={item.platform} category={item.category} service={item.service} imageUrl={item.imageUrl}/>
+          <span className="platform-lifecycle">{label(item.quantityStatus)}</span>
         </div>
         <div className="platform-card-content">
           <span className="platform-category">{item.category}{item.variant ? " / " + item.variant : ""}</span>
@@ -172,10 +232,11 @@ export default function DefenceCatalogue() {
             <div><span>Inducted</span><strong>{item.inductedYear || "—"}</strong></div>
           </div>
           <div className="platform-card-bottom"><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span><span>{item.confidence} confidence</span>{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Evidence <ArrowUpRight size={12}/></a>}</div>
+          <button className="platform-profile-open" type="button" onClick={() => setSelectedProfile(item)}>Open equipment profile <ArrowUpRight size={14}/></button>
           {(item.role || item.technicalProfile || item.dataLimitations) && <details className="platform-more"><summary>Role & technical details</summary><p><b>Role:</b> {item.role || "Not stated"}</p>{item.technicalProfile && <div>{Object.entries(item.technicalProfile).map(([key,value]) => <span key={key}><b>{label(key)}:</b> {value}</span>)}</div>}{item.dataLimitations && <p>{item.dataLimitations}</p>}</details>}
         </div>
       </article>)}
-    </div> : <div className="catalogue-procurement-grid">
+    </div>) : <div className="catalogue-procurement-grid">
       {visibleProcurement.map(item => <article className="catalogue-programme-card" key={item.id}>
         <div className="programme-card-top"><span>{item.service}</span><span className={"catalogue-verification " + statusTone(item.stage)}>{label(item.stage)}</span></div>
         <PackageCheck size={26}/><h3>{item.system}</h3><p>{item.notes || "Publicly reported acquisition entry. Refer to the linked source for the latest milestone."}</p>
@@ -184,6 +245,7 @@ export default function DefenceCatalogue() {
       </article>)}
     </div>}
     {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
+    {selectedProfile && <EquipmentProfile item={selectedProfile} onClose={() => setSelectedProfile(null)} />}
     {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
     <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
   </section>;

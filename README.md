@@ -11,6 +11,21 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 - **Migration work:** Next.js, Spring Boot, PostgreSQL, FastAPI and data-engineering components are staged as migration or supporting foundations. They are not automatically the live website request path.
 - **Release status:** code, automated checks, local runtime, deployment and production cutover are separate milestones. Do not treat one as proof of another.
 
+## Latest change note
+
+- Added a service-wide equipment register with a compact service/domain-grouped table, list/card switch, source-aware dossier for each record, category-specific specification checklist, and named-platform side-profile drawings. The canonical source remains `server/inventory.json`; all 363 records load into the common dossier. See [equipment profile database standard](docs/data/EQUIPMENT-PROFILE-DATABASE.md).
+
+## Equipment catalogue implementation note
+
+- **Dataset snapshot:** 363 inventory records: Army 145, Navy 121, Air Force 86, and Joint/Space/Cyber/Intelligence 11. These are catalogue records, not active fleet totals.
+- **Technical profile coverage:** 169 records contain non-empty technical profiles; 194 still need technical enrichment. 15 records currently carry 23 source-linked technical profile references. The populated records are not all complete engineering specification sheets.
+- **Profile system:** every record opens the same dossier with category-specific specification fields for aircraft, helicopters, surface ships, submarines, armour, vehicles, artillery, missiles, torpedoes, uncrewed systems, radar and support equipment.
+- **Visual families:** added separate 2D side profiles for tankers, AWACS, trainers and maritime-patrol aircraft; torpedoes are classified as naval weapons/ASW rather than submarines.
+- **Visual coverage:** 14 exact-name photo references have attribution/licence links. Major named platforms have individual explanatory side-profile drawings; other records use category-specific not-to-scale profiles. This is not yet 363 individually sourced photographs or engineering drawings.
+- **Local validation:** npm run build passed; npm test passed (49/49). npm run dev:full was started and the Inventory page plus Tejas dossier were opened in a local browser.
+- **Latest code commit:** `6a9137cb252bb588c6fbabe297c07cff377a0b99` (category-specific technical schema and torpedo classification).
+- **Theatre Atlas:** Theatre Atlas and radar/map implementation files were not changed.
+
 ## Website areas
 
 The current product brings together these public-information areas:
