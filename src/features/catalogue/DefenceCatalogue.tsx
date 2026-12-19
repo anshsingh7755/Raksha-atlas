@@ -3,6 +3,7 @@ import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, Pack
 import { apiGet } from "../../services/api";
 import "./catalogue.css";
 import EquipmentProfile from "./EquipmentProfile";
+import EquipmentProfileVisual from "./EquipmentProfileVisual";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -160,8 +161,8 @@ export default function DefenceCatalogue() {
     {mode === "inventory" ? <div className="catalogue-card-grid">
       {visibleInventory.map(item => <article className="catalogue-platform-card" key={item.id}>
         <div className="platform-card-visual">
-          {imageForPlatform(item) ? <img src={imageForPlatform(item)} alt={item.platform} loading="lazy" referrerPolicy="no-referrer"/> : <div className="platform-card-placeholder"><Crosshair size={38}/><span>{item.category}</span></div>}
-          <span className="platform-service">{item.service}</span><span className="platform-lifecycle">{label(item.quantityStatus)}</span>
+          <EquipmentProfileVisual name={item.platform} category={item.category} service={item.service} imageUrl={item.imageUrl}/>
+          <span className="platform-lifecycle">{label(item.quantityStatus)}</span>
         </div>
         <div className="platform-card-content">
           <span className="platform-category">{item.category}{item.variant ? " / " + item.variant : ""}</span>
