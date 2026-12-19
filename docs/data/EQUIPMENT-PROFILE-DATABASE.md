@@ -55,7 +55,7 @@ Use only fields applicable to the platform. Do not force one universal specifica
 
 ## Current dataset audit (branch snapshot)
 
-The current canonical file contains **363 records**: Army 145, Navy 121 and Air Force 86 (352 across the three armed services), plus 11 records across Joint, Space, Cyber and Intelligence domains. **161 records contain a technicalProfile object** and 202 do not yet have one. The JSON snapshot has no inline imageUrl fields; the active API may enrich records from the separate platform register. These are coverage counts, not claims that all populated technical profiles are complete or fully sourced.
+The canonical `server/inventory.json` contains **363 records**: Army 145, Navy 121 and Air Force 86 (352 across the three armed services), plus 11 records across Joint, Space, Cyber and Intelligence. **169 records contain non-empty technical profiles**; 194 still need technical enrichment. **15 records have 23 source-linked technical-profile references**. These are coverage metrics, not claims that the profiles are complete or that the quantity fields are active fleet totals.
 
 ## Visual profile coverage
 
@@ -64,6 +64,10 @@ The current canonical file contains **363 records**: Army 145, Navy 121 and Air 
 - Ten exact-name photo assets are registered with a direct file page, credit, and licence. A photograph is not attached to a different variant or whole category merely because the names are similar.
 - Photo requests can be rate-limited by remote hosts. If the image fails, the renderer falls back to the matching vector silhouette. This does not alter the inventory record.
 - The remaining catalogue uses the closest relevant class silhouette until a genuinely matching, licensed image is sourced.
+
+## Source-backed profile enrichment
+
+The current source-linked enrichment covers selected major records rather than claiming that all 363 specifications are complete. It currently includes Tejas Mk 1 and Mk1A, the Tejas trainer, Dhruv Mk III, INS Vikrant, BrahMos land/naval records, Akash, Pinaka, Arjun Mk1A, Astra Mk-II, Rafale, P-8I and Varunastra procurement records. Separate order/pipeline and in-service records remain separate. Numeric values retain the source's scope; for example, generic P-8 family specifications are labelled as such, and the Astra Mk-II record does not inherit Mk-I numeric performance figures.
 
 ## Category field dictionary
 
