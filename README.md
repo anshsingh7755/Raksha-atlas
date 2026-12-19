@@ -29,6 +29,8 @@ The presence of a feature does not mean every record is complete or independentl
 ## Current status and remaining work
 - **External equipment observations:** GlobalMilitary.net India aircraft/operator snapshot is stored separately with source attribution and can be imported into `equipment_source_observations`; it does not overwrite canonical inventory. Run `npm run db:import:globalmilitary` for a dry run, or add `-- --apply` with `DATABASE_URL` to import.
 
+- **Latest implementation commit:** `698ebb92fcd18664db7e4b9a8b4396bd74917beb` (equipment navigation, source-observation API and expandable aircraft snapshot). Theatre Atlas, radar and existing map layers are retained unchanged.
+
 
 ### Implemented foundations
 
