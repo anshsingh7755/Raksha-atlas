@@ -28,7 +28,7 @@ const verifiedPhotos: Array<{ match: RegExp; photo: PhotoReference }> = [
   { match: /^HAL Dhruv Mk I\/III$/i, photo: { url: "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Dhruv%2C_Indian_Army.jpg?width=1100", page: "https://commons.wikimedia.org/wiki/File:HAL_Dhruv,_Indian_Army.jpg", credit: "Akshay Daniel", licence: "CC BY-SA 4.0", note: "HAL Dhruv in Indian Army service." } },
 ];
 
-type Family = "fighter" | "transport-aircraft" | "helicopter" | "carrier" | "warship" | "submarine" | "tank" | "tracked-vehicle" | "wheeled-vehicle" | "artillery" | "missile" | "drone" | "radar" | "satellite" | "torpedo" | "robot" | "small-craft" | "support-system" | "generic";
+type Family = "fighter" | "trainer-aircraft" | "transport-aircraft" | "tanker" | "awacs" | "maritime-patrol" | "helicopter" | "carrier" | "warship" | "submarine" | "tank" | "tracked-vehicle" | "wheeled-vehicle" | "artillery" | "missile" | "drone" | "radar" | "satellite" | "torpedo" | "robot" | "small-craft" | "support-system" | "generic";
 
 function familyOf(name: string, category: string): Family {
   const c = category.toLowerCase();
@@ -38,8 +38,12 @@ function familyOf(name: string, category: string): Family {
   if (/submarine|submersible/.test(c) || /submarine|ins ari|ins arigh|ins aridhaman/.test(n)) return "submarine";
   if (/frigate|destroyer|corvette|warship|landing ship|amphibious|fleet replenishment|survey vessel|diving support|patrol vessel|harbour tug|heritage vessel/.test(c)) return "warship";
   if (/landing craft|fast attack craft|interceptor craft|shallow water vessel|uncrewed surface vessel|unmanned surface vessel|mine countermeasure vessel/.test(c)) return "small-craft";
+  if (/awacs|ae&w|airborne early warning/.test(c) || /awacs|netra|phalcon|a-50/.test(n)) return "awacs";
+  if (/tanker|refueller|aerial refuelling/.test(c) || /kc-135|kc-767|il-78|mrt[t]?|refueller/.test(n)) return "tanker";
+  if (/maritime patrol/.test(c) || /p-8i|poseidon|dornier 228/.test(n)) return "maritime-patrol";
+  if (/trainer aircraft|fighter trainer/.test(c) || /trainer|hawk|hjt-16|htt-40|hpt-32/.test(n)) return "trainer-aircraft";
   if (/fighter|combat aircraft|strike aircraft/.test(c) || /fighter|tejas|rafale|su-30|mig-|mirage|jaguar|amca/.test(n)) return "fighter";
-  if (/transport aircraft|tanker|refueller|reconnaissance aircraft|maritime patrol|trainer aircraft|vip transport|aerial refuelling|awacs|ae&w|early warning|light transport|strategic transport|tactical transport/.test(c)) return "transport-aircraft";
+  if (/transport aircraft|reconnaissance aircraft|vip transport|light transport|strategic transport|tactical transport/.test(c)) return "transport-aircraft";
   if (/helicopter|rotary/.test(c) || /helicopter|dhruv|rudra|prachand|apache|chinook|mi-17|chetak|cheetah/.test(n)) return "helicopter";
   if (/tank|mbt|light tank/.test(c) || /arjun|t-72|t-90|bhishma|zorawar|vijayanta/.test(n)) return "tank";
   if (/ifv|infantry fighting|armoured personnel|apc|tank destroyer|mortar carrier|mine-laying vehicle|mine-clearing vehicle|armoured recovery|bridging vehicle|tracked air defence|tracked anti-tank/.test(c)) return "tracked-vehicle";
@@ -85,6 +89,10 @@ function ProfileShape({ family, name }: { family: Family; name: string }) {
   if (family === "warship" && /shivalik|nilgiri|frigate|satpura|sahyadri/.test(platform)) return <g><path d="M42 128 L454 128 L414 156 L91 156Z"/><path d="M145 126 L162 93 L334 93 L350 128Z"/><path d="M210 93 L211 69 L257 69 L257 94Z"/><path d="M230 68 L235 49 L241 49 L245 69Z"/><path d="M286 93 L297 73 L306 73 L309 95Z"/><path d="M91 156 Q246 174 414 156" fill="none" stroke="#9bb8c2" strokeWidth="4"/></g>;
   if (family === "missile" && /brahmos/.test(platform)) return <g><path d="M34 125 L375 125 L459 131 L375 137 L34 137 L14 131Z"/><path d="M139 125 L173 85 L190 85 L174 125Z"/><path d="M139 137 L173 177 L190 177 L174 137Z"/><path d="M360 125 L395 103 L407 103 L382 131Z"/><path d="M360 137 L395 159 L407 159 L382 131Z"/></g>;
   switch (family) {
+    case "trainer-aircraft": return <g><path d="M48 123 L183 112 L260 55 L279 55 L248 115 L451 123 L469 135 L248 143 L202 172 L186 172 L205 143 L48 132Z"/><path d="M175 114 Q188 83 211 86 L225 89 L244 114Z"/><path d="M206 114 Q221 87 241 90 L255 96 L249 118Z"/><path d="M270 55 L287 35 L303 36 L288 59Z"/></g>;
+    case "tanker": return <g><path d="M35 115 Q52 100 104 104 L450 113 L458 128 L100 138 Q51 135 35 125Z"/><path d="M190 112 L233 44 L252 44 L247 115Z"/><path d="M214 128 L246 170 L266 170 L248 131Z"/><path d="M355 110 L384 80 L402 81 L398 114Z"/><path d="M425 129 L456 147 L455 151 L419 134Z" fill="none" stroke="#c2d0d2" strokeWidth="4"/><path d="M409 131 L429 154" stroke="#c2d0d2" strokeWidth="2"/></g>;
+    case "awacs": return <g><path d="M36 117 Q57 101 100 104 L451 113 L458 128 L98 137 Q51 135 36 125Z"/><path d="M187 112 L227 48 L249 48 L246 115Z"/><path d="M215 129 L248 170 L267 170 L248 132Z"/><path d="M150 102 Q152 72 250 72 Q348 72 350 102 Q250 91 150 102Z"/><path d="M164 100 Q167 77 250 77 Q333 77 336 100" fill="none" stroke="#d4dfdf" strokeWidth="3"/><path d="M427 114 L446 85 L458 87 L450 118Z"/></g>;
+    case "maritime-patrol": return <g><path d="M35 116 Q52 100 104 104 L451 113 L458 128 L98 138 Q51 136 35 125Z"/><path d="M188 112 L233 43 L253 43 L248 115Z"/><path d="M214 129 L247 171 L266 171 L248 132Z"/>{[125,339].map(x=><g key={x}><path d={`M${x} 107 L${x+10} 89 L${x+27} 90 L${x+28} 112Z`}/><circle cx={x+22} cy="106" r="7" fill="none" stroke="#c1d2d4" strokeWidth="2"/></g>)}<path d="M83 106 L96 91 L106 91 L105 109Z"/><path d="M449 111 L463 104 L470 106 L460 116Z"/></g>;
     case "fighter": return <g><path d="M54 108 L190 101 L247 38 L268 38 L245 102 L421 111 L456 124 L245 132 L207 176 L190 176 L202 132 L54 119Z"/><path d="M205 102 L221 75 L237 76 L230 104Z" opacity=".55"/><path d="M63 108 L30 99 L30 105 L56 116Z"/><path d="M255 105 L274 86 L284 87 L273 109Z"/></g>;
     case "transport-aircraft": return <g><path d="M45 110 Q58 98 92 101 L387 106 Q422 108 454 119 L454 128 L88 132 Q53 130 45 121Z"/><path d="M183 108 L238 42 L260 42 L242 109Z"/><path d="M184 128 L238 178 L259 178 L242 129Z"/><path d="M83 105 L112 70 L127 70 L119 106Z"/><path d="M385 108 L414 82 L424 83 L416 112Z"/></g>;
     case "helicopter": return <g><path d="M91 117 Q111 89 187 91 L278 99 L318 116 L309 137 L193 145 L120 137Z"/><path d="M273 105 L342 67 L352 73 L319 123Z"/><path d="M343 69 L426 66 L426 72 L343 76Z"/><path d="M166 90 L178 74 L194 75 L204 94Z"/><path d="M151 73 L289 69 L289 74 L151 79Z"/><path d="M190 143 L194 166 L202 166 L207 144Z"/><path d="M283 135 L299 156 L307 156 L300 132Z"/></g>;
