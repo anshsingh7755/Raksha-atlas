@@ -189,3 +189,11 @@ Reuse existing `DefenceCatalogue`, `TheatreAtlas`, `AtlasNavigation`, `SectionTi
 - No unsupported global rankings, fleet totals, score values or operational claims are introduced.
 - Visual system is consistent, responsive and accessible.
 - Root README and living handoff record the work; build/tests are reported with actual outcomes.
+
+
+### Implementation progress
+- [x] India country/service profile using existing inventory and procurement APIs.
+- [x] Starter exact-match platform image manifest with attribution and licence links.
+- [x] Dedicated in-app equipment dossier from inventory rows/cards, with available technical/evidence fields.
+- [ ] Complete image coverage, shareable dossier URLs, update history, source-backed country context and service events/evolution.
+- [ ] Run build, test suite and responsive browser review on the latest commit.
