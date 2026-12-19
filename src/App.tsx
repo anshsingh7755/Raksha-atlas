@@ -1509,12 +1509,11 @@ function App({
 
   const navigationItems: Array<[View, string]> = [
     ["overview", "Overview"],
-    ["forces", "India"],
     ["inventory", "Inventory"],
     ["register", "Equipment"],
     ["programmes", "Programmes"],
     ["atlas", "Theatre Atlas"],
-    ["signals", "Intelligence"],
+    ["signals", "Articles"],
     ["sources", "Sources"],
   ];
   const Header = () => (
@@ -1539,7 +1538,7 @@ function App({
   );
   const ForceCards = () => (
     <div className="force-grid">
-      {forces.map((force) => {
+      {forces.filter((force) => ["army", "navy", "air-force"].includes(force.id)).map((force) => {
         const Icon = force.icon;
         return (
           <button
@@ -1548,7 +1547,7 @@ function App({
             key={force.id}
             onClick={() => {
               setActiveForce(force.id);
-              navigate("forces");
+              navigate("inventory");
             }}
           >
             <div className="force-icon">
@@ -1592,23 +1591,10 @@ function App({
           </div>
         </div>
       </section>
-      <section className="overview-metrics" aria-label="India defence at a glance">
-        <div>
-          <span>MILITARY AIRCRAFT</span>
-          <strong>2,183</strong>
-          <small>All services · includes tankers · FlightGlobal 2026</small>
-        </div>
-        <div>
-          <span>NAVY FORCE LEVEL</span>
-          <strong>140</strong>
-          <small>Ships & submarines · Govt. data, Sep 2025</small>
-        </div>
-        <div>
-          <span>ARMY PERSONNEL IN POSITION</span>
-          <strong>1.14M</strong>
-          <small>Held strength · Oct 2024 parliamentary data</small>
-        </div>
-      </section>
+      <IndiaCountryProfile onOpenInventory={(service) => {
+        setActiveForce(service === "Air Force" ? "air-force" : service.toLowerCase());
+        navigate("inventory");
+      }} />
       <section className="overview-dashboard-grid">
         <section className="overview-equipment-panel">
           <div className="overview-panel-heading">
@@ -1667,7 +1653,7 @@ function App({
             </>
           }
           action={
-            <button className="quiet-btn" onClick={() => navigate("forces")}>
+            <button className="quiet-btn" onClick={() => navigate("atlas")}>
               Open Theatre Atlas <ChevronRight size={15} />
             </button>
           }
@@ -1734,23 +1720,8 @@ function App({
       </div>
     </>
   );
-  const Forces = () => (
-    <section className="page-section">
-      <IndiaCountryProfile onOpenInventory={(service) => {
-        setActiveForce(service === "Air Force" ? "air-force" : service.toLowerCase());
-        navigate("inventory");
-      }} />
-      <section className="content-section">
-        <SectionTitle kicker="COMMAND DIRECTORY / PUBLIC RECORD" title={<>Established and <em>joint structures.</em></>} />
-        <p className="equipment-note">
-          Service commands, joint operational commands, headquarters and agencies are kept in separate classifications.
-          Proposed theatre-command structures are labelled as under study, not established.
-        </p>
-        {commandState === "ready" && <CommandDirectory records={commandRecords} />}
-        {commandState === "error" && <p className="equipment-note">Command directory is temporarily unavailable.</p>}
-      </section>
-    </section>
-  );
+  // Backward compatibility for old #forces links: India is now the Overview, not a separate page.
+  const Forces = () => <Overview />;
   const Pipeline = () => (
     <section className="page-section">
       <div className="page-hero">
