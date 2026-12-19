@@ -20,8 +20,10 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 - **Dataset snapshot:** 363 inventory records: Army 145, Navy 121, Air Force 86, and Joint/Space/Cyber/Intelligence 11. These are catalogue records, not active fleet totals.
 - **Technical profile coverage:** 169 records contain non-empty technical profiles; 194 still need technical enrichment. 15 records currently carry 23 source-linked technical profile references. The populated records are not all complete engineering specification sheets.
 - **Profile system:** every record opens the same dossier with category-specific specification fields for aircraft, helicopters, surface ships, submarines, armour, vehicles, artillery, missiles, torpedoes, uncrewed systems, radar and support equipment.
+- **Visual families:** added separate 2D side profiles for tankers, AWACS, trainers and maritime-patrol aircraft; torpedoes are classified as naval weapons/ASW rather than submarines.
 - **Visual coverage:** 14 exact-name photo references have attribution/licence links. Major named platforms have individual explanatory side-profile drawings; other records use category-specific not-to-scale profiles. This is not yet 363 individually sourced photographs or engineering drawings.
 - **Local validation:** npm run build passed; npm test passed (49/49). npm run dev:full was started and the Inventory page plus Tejas dossier were opened in a local browser.
+- **Latest code commit:** `6a9137cb252bb588c6fbabe297c07cff377a0b99` (category-specific technical schema and torpedo classification).
 - **Theatre Atlas:** Theatre Atlas and radar/map implementation files were not changed.
 
 ## Website areas
