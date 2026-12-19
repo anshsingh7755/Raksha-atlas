@@ -2687,7 +2687,9 @@
       "maxTakeOffWeight": "13,500 kg",
       "serviceCeiling": "50,000 ft",
       "payload": "3,500 kg",
-      "hardpoints": "9"
+      "hardpoints": "9",
+      "wingspan": "8.2 m",
+      "height": "4.4 m"
     },
     "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
     "confidence": "medium",
@@ -2696,15 +2698,15 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
     "technicalProfileSources": [
       {
-        "name": "HAL — LCA Tejas product page",
-        "url": "https://hal-india.co.in/product/lca",
-        "note": "HAL lists the single-seat fighter variant and the published 13.2 m length; the product page also lists trainer and naval variants.",
-        "checkedAt": "2026-12-20"
-      },
-      {
         "name": "HAL — LCA Tejas official product page",
         "url": "https://hal-india.co.in/product/lca",
         "note": "HAL's published table: GE F404-IN20, 85 kN thrust, 1.6 Mach, 13,500 kg maximum take-off mass, 50,000 ft ceiling and 9 hard points; the page identifies the single-seat fighter variant.",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "HAL — LCA Mk1A features & system brochure",
+        "url": "https://hal-india.co.in/backend/wp-content/uploads/2022/12/LCA.pdf",
+        "note": "HAL brochure lists the aircraft dimensions as 13.2 m length, 8.2 m span and 4.4 m height; figures are retained as published.",
         "checkedAt": "2026-12-20"
       }
     ]
