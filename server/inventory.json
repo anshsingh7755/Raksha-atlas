@@ -121,14 +121,14 @@
     "inductedYear": null,
     "role": "Light multirole fighter",
     "asOfDate": "2026-12-22",
-    "definition": "141 single-seat Tejas Mk1A fighters contracted: 73 under the January 2021 contract plus 68 under the September 2025 contract. This is an order quantity, not delivered or inducted aircraft.",
+    "definition": "141 single-seat Tejas Mk1A fighters contracted: 73 under the January 2021 contract plus 68 under the September 2025 contract. The separate 39 twin-seat trainers bring the combined Mk1A order to 180 aircraft. This is not the Tejas Mk2 programme.",
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "ddpmod-lca-tejas",
     "supportingSourceIds": [
       "pib-tejas-contract-83"
     ],
-    "sourceUrl": "https://www.ddpmod.gov.in/en/resources/products/lca-tejas",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
     "imageAttribution": "Indian Air Force · Wikimedia Commons",
     "technicalProfile": {
@@ -145,7 +145,19 @@
       "orderBreakdown": "73 fighters (2021) + 68 fighters (2025) = 141 single-seat fighters"
     },
     "dataLimitations": "The 39 twin-seat trainers are recorded separately. Do not describe the 180-aircraft Mk1A order as 180 fighters: it comprises 141 single-seat fighters and 39 trainers. Tejas Mk2 is a separate programme and is not included.",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg"
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg",
+    "additionalSources": [
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1694844&lang=2&reg=48",
+        "sourceName": "PIB — first 83-aircraft contract, 2021",
+        "official": true
+      },
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
+        "sourceName": "PIB — second 97-aircraft contract, 2025",
+        "official": true
+      }
+    ]
   },
   {
     "id": "su-30mki",
@@ -535,14 +547,14 @@
     "inductedYear": null,
     "role": "Twin-seat conversion / training aircraft",
     "asOfDate": "2026-12-22",
-    "definition": "39 twin-seat Tejas Mk1A trainers contracted: 10 under the January 2021 contract plus 29 under the September 2025 contract. Separate from the 141 single-seat fighters.",
+    "definition": "39 twin-seat Tejas Mk1A trainers contracted: 10 under the January 2021 contract plus 29 under the September 2025 contract. Combined with 141 single-seat fighters, total Mk1A contracts equal 180 aircraft.",
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "ddpmod-lca-tejas",
     "supportingSourceIds": [
       "pib-tejas-contract-83"
     ],
-    "sourceUrl": "https://www.ddpmod.gov.in/en/resources/products/lca-tejas",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
     "imageAttribution": "Indian Air Force · Wikimedia Commons",
     "technicalProfile": {
@@ -550,7 +562,19 @@
       "manufacturer": "Hindustan Aeronautics Limited",
       "orderBreakdown": "10 trainers (2021) + 29 trainers (2025) = 39"
     },
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg"
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg",
+    "additionalSources": [
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1694844&lang=2&reg=48",
+        "sourceName": "PIB — first 83-aircraft contract, 2021",
+        "official": true
+      },
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
+        "sourceName": "PIB — second 97-aircraft contract, 2025",
+        "official": true
+      }
+    ]
   },
   {
     "id": "rafale-iaf",
@@ -8322,7 +8346,9 @@
           "stage": "contract_signed"
         }
       ]
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate 31-aircraft MQ-9B tri-service contract row; counted once in the primary tri-service procurement record."
   },
   {
     "id": "su30mki-12-contract-2024",
@@ -8359,7 +8385,9 @@
           "stage": "contract_signed"
         }
       ]
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate row for the same 12-aircraft Su-30MKI additional contract; counted once in the primary contract record."
   },
   {
     "id": "su30mki-al31fp-engine-contract-2024",
@@ -8578,7 +8606,9 @@
     "variant": "T-90S/SK",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/T-90-Bhisma.jpg?width=1600",
     "imageAttribution": "Ministry of Defence, Government of India · Wikimedia Commons",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:T-90-Bhisma.jpg"
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:T-90-Bhisma.jpg",
+    "rollupTreatment": "exclude",
+    "rollupReason": "Historical 2019 T-90S/SK indent may already be reflected in later fleet estimates; excluded until deliveries are reconciled."
   },
   {
     "id": "t72-ajeya-wiki",
@@ -10469,7 +10499,7 @@
     "platform": "Pinaka — six-regiment launcher contract",
     "variant": "114 launchers + 45 command posts",
     "quantity": 114,
-    "quantityStatus": "ordered",
+    "quantityStatus": "historical_contract",
     "verificationStatus": "official",
     "confidence": "high",
     "sourceId": "pib-pinaka-six-regiments-2020",
@@ -10484,6 +10514,8 @@
     "dataLimitations": "114 is the contracted launcher count, not a current operational total. The six-regiment contract is not interchangeable with later guided rocket ammunition orders.",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
     "imageAttribution": "Jjamwal · CC BY 3.0",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg"
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg",
+    "rollupTreatment": "exclude",
+    "rollupReason": "2020 six-regiment contract may already be represented in the later in-service launcher estimate; historical contract retained but not added to current or future totals."
   }
 ]
