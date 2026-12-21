@@ -51,3 +51,16 @@ test("does not silently resolve ambiguous platform register keys", () => {
   assert.equal(report.ambiguous, 1);
   assert.equal(report.rows[0].matchedRegisterId, null);
 });
+
+test("normalizes INS prefixes and class suffixes without collapsing model variants", () => {
+  const register = [
+    { id: "visakhapatnam", service: "Navy", className: "Visakhapatnam class" },
+    { id: "tejas-mk1a", service: "Air Force", className: "Tejas Mk1A" },
+  ];
+  const report = buildReconciliation([
+    { id: "ship", service: "Navy", platform: "INS Visakhapatnam", sourceId: "s1" },
+    { id: "fighter", service: "Air Force", platform: "Tejas Mk1A", sourceId: "s2" },
+  ], register);
+  assert.equal(report.exactMatches, 2);
+  assert.deepEqual(report.rows.map((row) => row.matchedRegisterId), ["visakhapatnam", "tejas-mk1a"]);
+});
