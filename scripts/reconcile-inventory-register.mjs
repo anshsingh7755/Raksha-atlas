@@ -5,9 +5,9 @@ import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const normalize = (value) => String(value ?? "")
-  .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
-  .toLowerCase().replace(/\\b(ins|class|mk)\\b/g, " ")
-  .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+  .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/\b(ins|class|mk)\b/g, " ")
+  .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 
 const SERVICE_ALIASES = {
   "Army Aviation": "Army",
@@ -107,7 +107,7 @@ async function main() {
     fs.readFile(path.join(root, "server/platform-register.json"), "utf8").then(JSON.parse),
   ]);
   const report = buildReconciliation(inventory, platforms);
-  process.stdout.write(JSON.stringify(report, null, 2) + "\\n");
+  process.stdout.write(JSON.stringify(report, null, 2) + "\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
