@@ -41,23 +41,46 @@ const visualReferences: Array<{ match: RegExp; src: string; alt: string }> = [
   { match: /c-17|globemaster/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_C-17_Globemaster_III,_Indian_Air_Force.jpg?width=1600", alt: "Indian Air Force C-17 Globemaster III" },
   { match: /c-295/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/C-295_Indian_Air_Force.jpg?width=1600", alt: "Indian Air Force C-295" },
   { match: /prachand|light combat helicopter|lch/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Prachand_during_a_flight.jpg?width=1600", alt: "HAL Prachand light combat helicopter" },
-  { match: /amca|advanced medium combat/i, src: "https://www.drdo.gov.in/", alt: "AMCA programme reference" },
-  { match: /imrh/i, src: "https://www.safran-group.com/sites/default/files/crops/highlight_news/public/node/2177529/2023-02/IMRH%C2%A9HAL.jpg?itok=BXw1Uyt6", alt: "HAL IMRH helicopter concept" },
-  { match: /carrier|vikrant|vikramaditya/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/INS_Vikrant_(R11)_at_sea.jpg?width=1600", alt: "Indian aircraft carrier" },
-  { match: /submarine|kalvari|ari[h]?ant|shishumar|sindhughosh/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/INS_Kalvari_(S21)_at_sea.jpg?width=1600", alt: "Indian Navy submarine" },
-  { match: /destroyer|frigate|corvette|warship|naval|ship/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Navy_ship_at_sea.jpg?width=1600", alt: "Indian Navy surface combatant" },
-  { match: /arjun|t-90|bhishma|tank|armou?r|mbt/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/Arjun_MK1A_field_trials.jpg?width=1600", alt: "Indian Army armoured vehicle" },
-  { match: /pinaka|rocket artillery|launcher/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka_Multiple_Barrel_Rocket_Launcher.jpg?width=1600", alt: "Indian rocket artillery system" },
-  { match: /brahmos|missile|akash|agni|astra|pralay|qrsam|ngarm|helina/i, src: "https://commons.wikimedia.org/wiki/Special:FilePath/BrahMos_missile.jpg?width=1600", alt: "Indian missile system" },
 ];
 const imageForPlatform = (item: InventoryItem) =>
-  item.imageUrl || visualReferences.find(({ match }) => match.test([item.platform,item.category,item.role,item.variant || ""].join(" ")))?.src;  const categoryOrder = [
+  item.imageUrl || visualReferences.find(({ match }) => match.test([item.platform,item.category,item.role,item.variant || ""].join(" ")))?.src;
+
+export default function DefenceCatalogue() {
+  const [mode, setMode] = useState<Mode>("inventory");
+  const [service, setService] = useState<Service>("All");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All categories");
+  const [status, setStatus] = useState("All statuses");
+  const [inventory, setInventory] = useState<InventoryItem[]>([]);
+  const [procurement, setProcurement] = useState<ProcurementItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
+  useEffect(() => { if (!selectedItem) return; const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedItem(null); }; window.addEventListener("keydown", closeOnEscape); return () => window.removeEventListener("keydown", closeOnEscape); }, [selectedItem]);
+
+  useEffect(() => {
+    let alive = true;
+    Promise.all([
+      apiGet<{ items?: InventoryItem[] }>("/api/inventory"),
+      apiGet<{ items?: ProcurementItem[] }>("/api/future-procurement"),
+    ]).then(([catalog, pipeline]) => {
+      if (!alive) return;
+      setInventory(catalog.items ?? []);
+      setProcurement(pipeline.items ?? []);
+    }).catch((reason: unknown) => {
+      if (!alive) return;
+      setError(reason instanceof Error ? reason.message : "Catalogue data is unavailable.");
+    }).finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, []);
+
+  const categoryOrder = [
     "Fighter aircraft","Multirole fighter","Light combat aircraft","Strike aircraft","Fighter aircraft procurement","Multirole fighter procurement",
     "AEW&C / AWACS","AEW&C aircraft","Airborne early warning and control aircraft","Aerial refuelling","Aerial refuelling aircraft","Tanker / refueller",
     "Transport aircraft","Strategic transport aircraft","Tactical transport aircraft","Light transport aircraft","VIP transport aircraft",
     "Trainer aircraft","Basic trainer aircraft","Fighter trainer","Maritime patrol aircraft","Reconnaissance aircraft","Attack helicopter","Light combat helicopter","Utility helicopter","Transport helicopter","Naval helicopter","Light utility helicopter","UAV","UCAV","Remotely piloted aircraft","Uncrewed aerial system",
     "Aircraft carrier","Destroyer","Frigate","Corvette","Submarine","Attack submarine","Diesel-electric attack submarine","Ballistic missile submarine","Nuclear ballistic missile submarine","Nuclear-powered attack submarine","Amphibious assault ship","Amphibious transport dock","Landing ship tank","Fleet replenishment ship","Patrol vessel","Shallow water vessel","Survey vessel","Mine countermeasure vessel",
-    "Tank","Main battle tank","Light tank","Tracked IFV","Tracked infantry fighting vehicle","Wheeled IFV","Armoured personnel carrier","Armoured vehicle","Artillery","Self-propelled artillery","Towed artillery","Ultra-light howitzer","Rocket artillery","Multiple rocket launcher",
+    "Tank","Main battle tank","Light tank","Tracked IFV","Tracked infantry fighting vehicle","Wheeled IFV","Armoured personnel carrier","Artillery","Self-propelled artillery","Towed artillery","Ultra-light howitzer","Rocket artillery","Multiple rocket launcher",
     "Air defence system","Air defence missile system","Air defence missile","Air defence radar","Air surveillance radar","Radar system","Missile","Anti-ship missile","Air-to-air missile","Anti-tank guided missile","Surface-to-surface missile","Heavyweight torpedo","Small arms"
   ];
   const categoryRank = (value: string) => { const i = categoryOrder.findIndex(x => x.toLowerCase() === value.toLowerCase()); return i < 0 ? 999 : i; };
@@ -87,6 +110,89 @@ const imageForPlatform = (item: InventoryItem) =>
   };
   const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
   const serviceTotals = useMemo(() => summarizeRows(inventory.filter(item => service === "All" || item.service.toLowerCase() === service.toLowerCase())), [inventory, service]);
+
+  const visibleProcurement = useMemo(() => procurement.filter(item =>
+    (service === "All" || item.service.toLowerCase() === service.toLowerCase()) &&
+    (!query || [item.system,item.service,item.stage,item.notes,item.deliveryWindow].join(" ").toLowerCase().includes(query.toLowerCase()))
+  ), [procurement, service, query]);
+  const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
+  const serviceTotals = useMemo(() => {
+    const rows = inventory.filter(item => service === "All" || item.service.toLowerCase() === service.toLowerCase());
+    const sum = (pattern: RegExp) => rows.reduce((total,item) => total + (pattern.test(item.quantityStatus) && Number.isFinite(item.quantity) ? Number(item.quantity) : 0),0);
+    return { current:sum(/in_service|active|operational/i), ordered:sum(/ordered|contract|in_production/i), reported:rows.filter(item=>/reported|unverified|disputed/i.test(item.verificationStatus)).length };
+  },[inventory,service]);
+
+  return <section className="defence-catalogue">
+    <div className="catalogue-masthead">
+      <div className="catalogue-masthead-copy">
+        <span className="catalogue-eyebrow"><i/> RAKSHA ATLAS · DEFENCE INDUSTRY & CAPABILITY DIRECTORY</span>
+        <h1>India’s defence<br/><em>capability catalogue.</em></h1>
+        <p>Explore the equipment in service, the systems being built, and the programmes shaping the next generation of India’s armed forces.</p>
+        <div className="catalogue-hero-actions">
+          <button className={mode === "inventory" ? "selected" : ""} onClick={() => setMode("inventory")}>Explore inventory <ArrowUpRight size={15}/></button>
+          <button className={mode === "procurement" ? "selected" : ""} onClick={() => setMode("procurement")}>Future acquisitions <ArrowUpRight size={15}/></button>
+        </div>
+      </div>
+      <div className="catalogue-hero-panel">
+        <div className="catalogue-panel-top"><span>CAPABILITY DIRECTORY</span><span>IND / 2026</span></div>
+        <div className="catalogue-emblem"><Crosshair size={56} strokeWidth={1}/></div>
+        <strong>FROM INVENTORY<br/>TO INDUSTRIAL CAPABILITY</strong>
+        <p>Platforms · Programmes · Procurement · Indigenous production</p>
+        <div className="catalogue-tricolour"><i/><i/><i/></div>
+      </div>
+    </div>
+
+    <section className="catalogue-aerospace-feature" aria-label="Featured Indian aerospace programmes">
+      <div className="aerospace-feature-heading">
+        <span className="catalogue-eyebrow">FEATURED / INDIGENOUS AEROSPACE</span>
+        <h2>India’s next chapter <em>takes flight.</em></h2>
+        <p>Explore current platforms and future programme concepts. Images are illustrative and do not imply operational service.</p>
+      </div>
+      <div className="aerospace-feature-grid">
+        <a className="aerospace-feature-card tejas-feature" href="https://www.ddpmod.gov.in/en/resources/products/lca-tejas" target="_blank" rel="noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/HAL_Tejas_%28LA-5018%29_of_Squadron_18_Flying_Bullets.jpg/1280px-HAL_Tejas_%28LA-5018%29_of_Squadron_18_Flying_Bullets.jpg" alt="HAL Tejas light combat aircraft in flight" loading="lazy"/>
+          <span className="aerospace-feature-meta">IN SERVICE / LIGHT COMBAT AIRCRAFT</span><strong>TEJAS</strong><small>Explore official platform details ↗</small>
+        </a>
+        <a className="aerospace-feature-card amca-feature" href="https://www.drdo.gov.in/" target="_blank" rel="noreferrer">
+          <img src="https://static.langimg.com/nbt/thumb/121518500/advanced-medium-combat-aircraft.jpg?height=1200&imgsize=169622&resizemode=75&width=1920" alt="AMCA programme aircraft concept display" loading="lazy"/>
+          <span className="aerospace-feature-meta">DEVELOPMENT PROGRAMME / STEALTH FIGHTER</span><strong>AMCA</strong><small>Programme concept imagery · DRDO ↗</small>
+        </a>
+        <a className="aerospace-feature-card imrh-feature" href="https://www.safran-group.com/pressroom/safran-hal-vont-creer-coentreprise-concevoir-produire-inde-moteurs-helicoptere-nouvelle-generation-2023-07-14" target="_blank" rel="noreferrer">
+          <img src="https://www.safran-group.com/sites/default/files/crops/highlight_news/public/node/2177529/2023-02/IMRH%C2%A9HAL.jpg?itok=BXw1Uyt6" alt="HAL Indian Multi Role Helicopter programme concept" loading="lazy"/>
+          <span className="aerospace-feature-meta">DEVELOPMENT PROGRAMME / MULTI-ROLE HELICOPTER</span><strong>IMRH</strong><small>HAL concept image · Safran ↗</small>
+        </a>
+      </div>
+    </section>
+
+    <div className="catalogue-statline">
+      <div><span>CATALOGUE RECORDS</span><strong>{loading ? "—" : inventory.length.toLocaleString("en-IN")}</strong><small>Equipment entries</small></div>
+      <div><span>ACQUISITION TRACKER</span><strong>{loading ? "—" : procurement.length.toLocaleString("en-IN")}</strong><small>Procurement entries</small></div>
+      <div><span>FORCE COVERAGE</span><strong>03</strong><small>Army · Navy · Air Force</small></div>
+      <div><span>DATA STANDARD</span><strong>OPEN</strong><small>Public sources only</small></div>
+    </div>
+
+    <div className="catalogue-section-heading">
+      <div><span className="catalogue-eyebrow">01 / SERVICE DIRECTORY</span><h2>Choose a <em>service.</em></h2></div>
+      <p>Browse by force first. Equipment, lifecycle and acquisition details appear inside each catalogue entry.</p>
+    </div>
+    <div className="catalogue-service-grid">
+      {services.map(item => { const Icon = item.icon; return <button key={item.name} className={service === item.name ? "catalogue-service-card active" : "catalogue-service-card"} onClick={() => { setService(item.name); setCategory("All categories"); }}>
+        <span className="service-card-code">{item.code}</span><Icon size={25}/><strong>{item.name === "All" ? "All services" : "Indian " + item.name}</strong><small>{item.detail}</small><span className="service-card-count">{serviceCount(item.name)} entries <ArrowUpRight size={13}/></span>
+      </button>; })}
+    </div>
+
+    <div className="catalogue-section-heading catalogue-results-heading">
+      <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : "What comes"} <em>{mode === "inventory" ? "platforms." : "next."}</em></h2></div>
+      <div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>In-service & reference</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement & future</button></div>
+    </div>
+    {mode === "inventory" && <div className="catalogue-service-totals"><div><span>{service === "All" ? "ALL SERVICES" : service.toUpperCase()} · KNOWN IN-SERVICE QUANTITY</span><strong>{serviceTotals.current.toLocaleString("en-IN")}</strong><small>Numeric records only; identified duplicate variant and tranche rows are excluded. Not a readiness count.</small></div><div><span>KNOWN ORDERED / IN-PRODUCTION</span><strong>{serviceTotals.ordered.toLocaleString("en-IN")}</strong><small>Contracted quantities only where a numeric source record exists. Planned requirements are excluded.</small></div><div><span>DATA COVERAGE</span><strong>{serviceTotals.numeric.toLocaleString("en-IN")}</strong><small>Numeric records · {serviceTotals.unknown} quantities undisclosed · {serviceTotals.excluded} duplicate rows excluded.</small></div></div>}
+    <div className="catalogue-filterbar">
+      <label className="catalogue-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search platform, class, manufacturer or role…"/>{query && <button onClick={() => setQuery("")}>Clear</button>}</label>
+      {mode === "inventory" && <label className="catalogue-select"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(value => <option key={value}>{value}</option>)}</select><ChevronDown size={13}/></label>}
+      {mode === "inventory" && <label className="catalogue-select"><span>Lifecycle</span><select value={status} onChange={e => setStatus(e.target.value)}>{statuses.map(value => <option key={value} value={value}>{label(value)}</option>)}</select><ChevronDown size={13}/></label>}
+      <strong>{loading ? "Loading catalogue…" : mode === "inventory" ? visibleInventory.length + " platforms" : visibleProcurement.length + " programmes"}</strong>
+    </div>
+    {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
     {mode === "inventory" ? <div className="catalogue-inventory-groups">
       {inventoryGroups.map((group,index) => { const totals = summarizeRows(group.items); return <section className="catalogue-category-section" key={group.name}>
         <header className="catalogue-category-heading"><div><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} catalogue records</small></div><div className="catalogue-category-totals"><span><b>{totals.current.toLocaleString("en-IN")}</b> listed in service</span><span><b>{totals.ordered.toLocaleString("en-IN")}</b> ordered / in production</span></div></header>
@@ -120,4 +226,21 @@ const imageForPlatform = (item: InventoryItem) =>
         <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={13}/></a>
       </article>)}
     </div>}
-
+    {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
+    {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
+    {selectedItem && <div className="platform-profile-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedItem(null); }}>
+      <section className="platform-profile-modal" role="dialog" aria-modal="true" aria-labelledby="platform-profile-title">
+        <button type="button" className="platform-profile-close" onClick={() => setSelectedItem(null)} aria-label="Close platform profile">×</button>
+        <div className="platform-profile-visual">{imageForPlatform(selectedItem) ? <img src={imageForPlatform(selectedItem)} alt={selectedItem.platform} referrerPolicy="no-referrer"/> : <Crosshair size={54}/>}<span>{selectedItem.service} / {selectedItem.category}</span></div>
+        <div className="platform-profile-body"><span className="catalogue-eyebrow">PLATFORM PROFILE / PUBLIC RECORD</span><h2 id="platform-profile-title">{selectedItem.platform}</h2>
+          <p>{selectedItem.capabilitySummary || selectedItem.definition || "Public platform record."}</p>{selectedItem.rollupReason && <p className="platform-profile-limitation">Excluded from roll-up: {selectedItem.rollupReason}</p>}
+          <div className="platform-profile-stats"><div><span>Listed quantity</span><strong>{selectedItem.quantity == null ? "Not stated" : selectedItem.quantity.toLocaleString("en-IN")}</strong></div><div><span>Lifecycle</span><strong>{label(selectedItem.quantityStatus)}</strong></div><div><span>Inducted</span><strong>{selectedItem.inductedYear || "Not stated"}</strong></div><div><span>Origin</span><strong>{selectedItem.originCountry || "Not stated"}</strong></div><div><span>Manufacturer</span><strong>{selectedItem.manufacturer || selectedItem.technicalProfile?.manufacturer || "Not stated"}</strong></div><div><span>Role</span><strong>{selectedItem.role || "Not stated"}</strong></div></div>
+          {selectedItem.technicalProfile && <><h3>Technical profile</h3><div className="platform-profile-tech">{Object.entries(selectedItem.technicalProfile).map(([key,value]) => <div key={key}><span>{label(key)}</span><strong>{String(value)}</strong></div>)}</div></>}
+          <div className="platform-profile-evidence"><span className={"catalogue-verification " + statusTone(selectedItem.verificationStatus)}>{label(selectedItem.verificationStatus)} · {selectedItem.confidence} confidence</span><span>As of {selectedItem.asOfDate || "date not stated"}</span>{selectedItem.sourceUrl && <a href={selectedItem.sourceUrl} target="_blank" rel="noreferrer">Open evidence source <ArrowUpRight size={13}/></a>}{selectedItem.imageAttribution && <span className="platform-image-credit">Image: {selectedItem.imageAttribution}</span>}</div>
+          {selectedItem.dataLimitations && <p className="platform-profile-limitation">{selectedItem.dataLimitations}</p>}
+        </div>
+      </section>
+    </div>}
+    <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
+  </section>;
+}
