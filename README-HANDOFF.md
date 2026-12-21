@@ -1,3 +1,11 @@
+### Installation directory next pass — 22 December 2026
+
+- Added independent Aviation / Naval / Public directory and Verified / Unverified filters.
+- Public directory and supplied source-register endpoints now load independently. One endpoint failure no longer suppresses records from the other endpoint.
+- Corrected `GET /api/installations` service/type filtering to include explicit aviation/naval domain values.
+- Commits: `fe67bae` (resilient loading and filters), `f0774cf` (filter styling), `d964f0f` (API filter correction).
+- Validation intentionally deferred at the user's request. Do not claim build, test or browser validation for this pass.
+
 
 ### Aircraft showcase imagery and profile pass — 22 December 2026
 
