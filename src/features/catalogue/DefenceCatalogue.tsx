@@ -5,6 +5,7 @@ import "./catalogue.css";
 import AircraftFleetRegister from "../aircraft/AircraftFleetRegister";
 import MaritimeFleetRegister from "../navy/MaritimeFleetRegister";
 import ArmyEquipmentRegister from "../army/ArmyEquipmentRegister";
+import StrategicSystemsRegister from "../strategic/StrategicSystemsRegister";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -159,6 +160,7 @@ export default function DefenceCatalogue() {
     {service === "Air Force" && mode === "inventory" && <AircraftFleetRegister />}
     {service === "Navy" && mode === "inventory" && <MaritimeFleetRegister />}
     {service === "Army" && mode === "inventory" && <ArmyEquipmentRegister />}
+    {service === "All" && mode === "inventory" && <StrategicSystemsRegister />}
     <div className="catalogue-masthead">
       <div className="catalogue-masthead-copy">
         <span className="catalogue-eyebrow"><i/> RAKSHA ATLAS · DEFENCE INDUSTRY & CAPABILITY DIRECTORY</span>
