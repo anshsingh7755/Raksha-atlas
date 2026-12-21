@@ -5,11 +5,11 @@ import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const normalize = (value) => String(value ?? "")
-  .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
+  .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase()
-  .replace(/^ins\\s+/, "")
-  .replace(/\\s+class$/, "")
-  .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+  .replace(/^ins\s+/, "")
+  .replace(/\s+class$/, "")
+  .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 
 const SERVICE_ALIASES = {
   "Army Aviation": "Army",
