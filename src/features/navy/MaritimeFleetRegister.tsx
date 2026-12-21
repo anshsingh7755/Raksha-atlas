@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { apiGet } from "../../services/api";
-import "./aircraft-fleet-register.css";
+import "./maritime-fleet-register.css";
 
 type MaritimeRecord = {
   id: string; service: string; category: string; platform: string;
@@ -35,27 +35,27 @@ export default function MaritimeFleetRegister() {
     return () => { active = false; };
   },[]);
 
-  const aircraft = useMemo(() => records.filter(item =>
+  const fleetRecords = useMemo(() => records.filter(item =>
     maritimePattern.test([item.category,item.platform,item.role || ""].join(" "))
   ),[records]);
-  const visible = useMemo(() => aircraft.filter(item =>
+  const visible = useMemo(() => fleetRecords.filter(item =>
     (status === "All stages" || (status === "Operational" ? /in_service/i.test(item.quantityStatus) :
       status === "Ordered / production" ? /ordered|production/i.test(item.quantityStatus) :
       /planned|pipeline|development|aon|tender/i.test(item.quantityStatus))) &&
     [item.platform,item.category,item.role,item.originCountry,item.definition,item.sourceId].join(" ").toLowerCase().includes(query.toLowerCase())
-  ).sort((a,b) => a.platform.localeCompare(b.platform)),[aircraft,status,query]);
+  ).sort((a,b) => a.platform.localeCompare(b.platform)),[fleetRecords,status,query]);
 
   const totals = useMemo(() => ({
     operational: aircraft.filter(x => /in_service/i.test(x.quantityStatus)).length,
     contracted: aircraft.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
     pipeline: aircraft.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
-  }),[aircraft]);
+  }),[fleetRecords]);
 
   return <section className="maritime-register-section">
     <div className="maritime-register-heading">
       <div><span className="maritime-register-kicker">INDIAN NAVY / PUBLIC REGISTER</span><h3>Fleet & <em>maritime systems</em></h3>
       <p>Platform-level records from the shared Navy inventory, including surface combatants, submarines, auxiliaries and naval aviation. Operational, contracted and proposed entries remain separate.</p></div>
-      <div className="maritime-register-count"><b>{loading ? "—" : aircraft.length}</b><span>source records</span></div>
+      <div className="maritime-register-count"><b>{loading ? "—" : fleetRecords.length}</b><span>source records</span></div>
     </div>
     <div className="maritime-register-stats">
       <div><b>{loading ? "—" : totals.operational}</b><span>Operational records</span></div>
@@ -64,7 +64,7 @@ export default function MaritimeFleetRegister() {
     </div>
     <div className="maritime-register-toolbar">
       <label><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search ship, class, role, source…" /></label>
-      <select value={status} onChange={e=>setStatus(e.target.value)} aria-label="Filter aircraft lifecycle"><option>All stages</option><option>Operational</option><option>Ordered / production</option><option>Planned / pipeline</option></select>
+      <select value={status} onChange={e=>setStatus(e.target.value)} aria-label="Filter naval platform lifecycle"><option>All stages</option><option>Operational</option><option>Ordered / production</option><option>Planned / pipeline</option></select>
       <span>{visible.length} records</span>
     </div>
     {error && <p className="maritime-register-error">{error}</p>}
