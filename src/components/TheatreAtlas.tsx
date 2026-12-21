@@ -7,6 +7,7 @@ import { mapNavalSpaceInventory, type InventoryRecord } from "../features/theatr
 type Place = {
   id:string; name:string; country:string; kind:string; status:string; detail:string;
   source:string; sourceLabel:string; lat:number; lng:number; group:"india"|"partner"; evidenceStatus?:string; lastReviewed?:string; coordinatePrecision?:string;
+  service?:string; baseRecordId?:string; confidence?:string; asOfDate?:string; dataLimitations?:string; command?:string;
 };
 type LeafletMap = any;
 type EquipmentPlacement = { id: string; catalogueId: string; lat: number; lng: number; visible: boolean; manualRangeKm?: number; groupId?: string; groupRole?: string };
@@ -39,7 +40,7 @@ const fallbackPlaces:Place[] = [
  {id:"seychelles",name:"Port Victoria",country:"Seychelles",kind:"Partner port / naval visits",status:"Port calls and maritime cooperation",detail:"Indian naval and Coast Guard deployments have made public port calls in Seychelles. A port call or EEZ mission is not a listening post or permanent base.",source:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2126198&lang=2&reg=48",sourceLabel:"PIB — IOS SAGAR, May 2025",lat:-4.62,lng:55.45,group:"partner"},
  {id:"bagram",name:"Bagram Air Base",country:"Afghanistan",kind:"External reference / not an Indian facility",status:"Not an Indian base",detail:"Shown only as an excluded external reference. It is not listed as an Indian overseas base.",source:"https://factcheck.afp.com/doc.afp.com.39VY2ZP",sourceLabel:"AFP Fact Check",lat:34.94,lng:69.26,group:"partner"}
 ];
-const layers=["All locations","Indian commands","Indian infrastructure","Partner access, ports & exclusions"];
+const layers=["All locations","Indian commands","Air Force bases","Naval bases","Indian infrastructure","Strategic infrastructure","Partner access, ports & exclusions"];
 
 type RegionCommand={service:string;command:string;headquarters:string;note:string;source:string};
 const regionCommands:Record<string,RegionCommand[]> = {
@@ -133,9 +134,36 @@ export default function TheatreAtlas(){
     source:item.sourceUrl,sourceLabel:item.sourceName,lat:item.latitude,lng:item.longitude,
     group:item.country==="India"?"india":"partner"
    }));
-   if(mapped.length){setPlaces(mapped);setSelected(current=>mapped.some(item=>item.id===current)?current:mapped[0].id);}
+   if(mapped.length){
+    setPlaces(current=>[...mapped,...current.filter(item=>item.baseRecordId)]);
+    setSelected(current=>mapped.some(item=>item.id===current)?current:mapped[0].id);
+   }
    setRegisterAsOf(payload.asOf??null);setRegisterPolicy(payload.policy??"");
   }).catch(()=>{if(active)setMapError("Using bundled fallback records because the location register could not be loaded");});
+  return()=>{active=false;};
+ },[]);
+ useEffect(()=>{
+  let active=true;
+  apiGet<{items?:Array<{id:string;name:string;service:string;city:string;state:string;role:string;command?:string;sourceUrl:string;sourceName:string;verificationStatus:string;confidence?:string;asOfDate?:string;dataLimitations?:string;mapLatitude:number;mapLongitude:number;mapCoordinatePrecision?:string}>}>("/api/bases")
+   .then(payload=>{
+    if(!active||!Array.isArray(payload.items))return;
+    const mappedBases:Place[]=payload.items
+     .filter(item=>Number.isFinite(item.mapLatitude)&&Number.isFinite(item.mapLongitude))
+     .map(item=>({
+      id:"base-"+item.id,baseRecordId:item.id,name:item.name,
+      country:item.city+", "+item.state+", India",
+      kind:item.service==="Air Force"?"Air Force station":"Naval establishment",
+      status:item.verificationStatus,detail:item.role,
+      source:item.sourceUrl,sourceLabel:item.sourceName,
+      lat:item.mapLatitude,lng:item.mapLongitude,group:"india",
+      service:item.service,command:item.command,evidenceStatus:item.verificationStatus,
+      coordinatePrecision:item.mapCoordinatePrecision||"city_approximate",
+      confidence:item.confidence,asOfDate:item.asOfDate,dataLimitations:item.dataLimitations
+     }));
+    setPlaces(current=>[...current.filter(item=>!item.baseRecordId),...mappedBases]);
+    setSelected(current=>current==="anc"||mappedBases.some(item=>item.id===current)?current:mappedBases[0]?.id||current);
+   })
+   .catch(()=>{if(active)setMapError("The public base directory could not be loaded; other public map locations remain available.");});
   return()=>{active=false;};
  },[]);
  useEffect(()=>{
@@ -255,7 +283,16 @@ export default function TheatreAtlas(){
   window.addEventListener("pointerup",onPointerUp);
   return()=>{window.removeEventListener("pointermove",onPointerMove);window.removeEventListener("pointerup",onPointerUp);};
  },[]);
- const visible=useMemo(()=>places.filter(p=>(layer==="All locations"||(layer==="Indian commands"&&p.id==="anc")||(layer==="Indian infrastructure"&&p.group==="india"&&p.id!=="anc")||(layer==="Partner access, ports & exclusions"&&p.group==="partner"))&&[p.name,p.country,p.kind,p.status].join(" ").toLowerCase().includes(query.toLowerCase())),[layer,query]);
+ const visible=useMemo(()=>places.filter(p=>{
+  const matchesLayer=layer==="All locations"
+   ||(layer==="Indian commands"&&(p.kind.toLowerCase().includes("command")||p.id==="anc"))
+   ||(layer==="Air Force bases"&&p.service==="Air Force")
+   ||(layer==="Naval bases"&&p.service==="Navy")
+   ||(layer==="Indian infrastructure"&&p.group==="india"&&!p.service&&!p.kind.toLowerCase().includes("command"))
+   ||(layer==="Strategic infrastructure"&&p.id==="varsha")
+   ||(layer==="Partner access, ports & exclusions"&&p.group==="partner");
+  return matchesLayer&&[p.name,p.country,p.kind,p.status,p.service||"",p.command||""].join(" ").toLowerCase().includes(query.toLowerCase());
+ }),[places,layer,query]);
  const active=places.find(p=>p.id===selected);
  useEffect(()=>{
   let disposed=false;
@@ -322,10 +359,18 @@ export default function TheatreAtlas(){
  useEffect(()=>{
   const map=mapRef.current;if(!map||!window.L)return;
   const L=window.L;Object.values(markerRefs.current).forEach(marker=>marker.remove());markerRefs.current={};
+  const cityMarkers=new Map<string,Place>();
   visible.forEach(place=>{
-   const marker=L.marker([place.lat,place.lng],{icon:markerIcon(L,place.group,place.id===selected),title:place.name,alt:place.name}).addTo(map);
-   marker.bindTooltip(place.name,{direction:"top",offset:[0,-9]});
-   marker.on("click",()=>setSelected(place.id));markerRefs.current[place.id]=marker;
+   const key=place.lat.toFixed(3)+":"+place.lng.toFixed(3);
+   if(!cityMarkers.has(key))cityMarkers.set(key,place);
+  });
+  cityMarkers.forEach(place=>{
+   const cityRecords=visible.filter(item=>item.lat.toFixed(3)===place.lat.toFixed(3)&&item.lng.toFixed(3)===place.lng.toFixed(3));
+   const names=cityRecords.map(item=>item.name).join(" · ");
+   const marker=L.marker([place.lat,place.lng],{icon:markerIcon(L,place.group,cityRecords.some(item=>item.id===selected)),title:names,alt:names}).addTo(map);
+   marker.bindTooltip(names,{direction:"top",offset:[0,-9]});
+   marker.on("click",()=>setSelected(cityRecords.find(item=>item.id===selected)?.id||cityRecords[0].id));
+   cityRecords.forEach(item=>{markerRefs.current[item.id]=marker;});
   });
   // Keep the strategic map framed on India; filters must not zoom out to partner locations.
  },[visible,selected,mapReady]);
@@ -357,7 +402,7 @@ export default function TheatreAtlas(){
  const selectedProfiles=selectedRange?equipmentCatalogue.filter(item=>item.systemId===selectedRange.systemId):[];
  const selectedTechnicalProfile=Object.entries(selectedRange?.details?.technicalProfile||{}).filter(([,value])=>value!==null&&value!==undefined&&value!=="").slice(0,10);
  return <section className="page-section theatre-atlas-page">
-  <div className="section-heading"><div><span className="section-kicker">GEOGRAPHY / COMMANDS / MARITIME ACCESS</span><h2>India & the Indian Ocean</h2><p>Explore public command and infrastructure references, then place equipment profiles on the same geographic map to compare their stated ranges.</p></div></div>
+  <div className="section-heading"><div><span className="section-kicker">GEOGRAPHY / COMMANDS / MARITIME ACCESS</span><h2>India & the Indian Ocean</h2><p>Explore public commands, Air Force stations and naval establishments at city level. The map does not show facility boundaries, unit deployments or readiness.</p></div></div>
   <div className="theatre-atlas-toolbar">
    <label className="theatre-search"><MapPin size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search command, place or country"/></label>
    <div className="theatre-layer-tabs">{layers.map(x=><button key={x} className={layer===x?"active":""} onClick={()=>setLayer(x)}>{x}</button>)}</div>
@@ -394,7 +439,7 @@ export default function TheatreAtlas(){
   </section>
   <div className="theatre-atlas-grid">
    <div className="theatre-map-card">
-    <div className="theatre-map-legend"><span><i className="india-dot"/> Indian public command / location</span><span><i className="partner-dot"/> Partner / access</span><span><i style={{background:"#79d7b0"}}/> Geodesic equipment range</span><span className="map-live-indicator">{mapReady?"MAP READY":"LOADING MAP"}</span></div>
+    <div className="theatre-map-legend"><span><i className="india-dot"/> Indian command / public city marker</span><span><i className="india-dot"/> Air Force / Navy bases · city-level</span><span><i className="partner-dot"/> Partner / access</span><span><i style={{background:"#79d7b0"}}/> Geodesic equipment range</span><span className="map-live-indicator">{mapReady?"MAP READY":"LOADING MAP"}</span></div>
     <div className={`theatre-live-map${armedEquipmentId||carrierGroupArmed?" placement-armed":""}`} ref={mapNode} onDragOverCapture={event=>event.preventDefault()} onDropCapture={handleMapDrop} aria-label="Interactive India map for live equipment placement"/>
     {(armedEquipmentId||carrierGroupArmed)&&<div className="theatre-place-prompt"><MapPin size={14}/>{carrierGroupArmed?"Illustrative carrier group selected · click or tap an ocean location":`${armedEquipment?.name} selected · click or tap a map location to place`}</div>}
     {mapError&&<div className="theatre-map-error"><Info size={14}/>{mapError}</div>}
@@ -451,8 +496,8 @@ export default function TheatreAtlas(){
       })}
      </div>
     </section>
-    <div className="theatre-region-profile"><span className="section-kicker">REGIONAL COMMAND REFERENCE</span><h3>{selectedRegion}</h3><p>Publicly documented command headquarters associated with this state/region. This is a reference association, not a live deployment or exact operational-area map.</p>{(regionCommands[selectedRegion]||[]).length?regionCommands[selectedRegion].map((item,index)=><article className="theatre-region-command" key={item.service+index}><small>{item.service}</small><strong>{item.command}</strong><span>HQ · {item.headquarters}</span><p>{item.note}</p><a href={item.source} target="_blank" rel="noreferrer">Reference source <ArrowUpRight size={12}/></a></article>):<p className="theatre-region-empty">No state-specific command mapping is published in this reference yet. Select another state or use the established command markers.</p>}</div><div className="theatre-place-list">{visible.map(p=><button key={p.id} className={selected===p.id?"selected":""} onClick={()=>focus(p)}><span className={p.group==="india"?"place-symbol india":"place-symbol partner"}>{p.group==="india"?<Shield size={14}/>:<Anchor size={14}/>}</span><span><strong>{p.name}</strong><small>{p.country} · {p.kind}</small></span></button>)}</div>
-    {active&&<div className="theatre-place-detail"><button className="theatre-detail-close" onClick={()=>setSelected("")} aria-label="Close detail"><X size={14}/></button><span className="section-kicker">LOCATION PROFILE</span><h3>{active.name}</h3><p className="place-status">{active.status}</p><p>{active.detail}</p><p className="place-status">Evidence: {(active.evidenceStatus||"source-linked").replace(/_/g," ")} · {active.coordinatePrecision?.replace(/_/g," ")||"approximate public marker"}{active.lastReviewed?` · reviewed ${active.lastReviewed}`:""}</p><a href={active.source} target="_blank" rel="noreferrer">Source: {active.sourceLabel} <ArrowUpRight size={13}/></a></div>}
+    <div className="theatre-region-profile"><span className="section-kicker">REGIONAL COMMAND REFERENCE</span><h3>{selectedRegion}</h3><p>Publicly documented command headquarters associated with this state/region. This is a reference association, not a live deployment or exact operational-area map.</p>{(regionCommands[selectedRegion]||[]).length?regionCommands[selectedRegion].map((item,index)=><article className="theatre-region-command" key={item.service+index}><small>{item.service}</small><strong>{item.command}</strong><span>HQ · {item.headquarters}</span><p>{item.note}</p><a href={item.source} target="_blank" rel="noreferrer">Reference source <ArrowUpRight size={12}/></a></article>):<p className="theatre-region-empty">No state-specific command mapping is published in this reference yet. Select another state or use the established command markers.</p>}</div><div className="theatre-place-list">{visible.map(p=><button key={p.id} className={selected===p.id?"selected":""} onClick={()=>focus(p)}><span className={p.group==="india"?"place-symbol india":"place-symbol partner"}>{p.group==="india"?<Shield size={14}/>:<Anchor size={14}/>}</span><span><strong>{p.name}</strong><small>{p.service ? p.service+" · " : ""}{p.country} · {p.kind}</small></span></button>)}</div>
+    {active&&<div className="theatre-place-detail"><button className="theatre-detail-close" onClick={()=>setSelected("")} aria-label="Close detail"><X size={14}/></button><span className="section-kicker">LOCATION PROFILE</span><h3>{active.name}</h3><p className="place-status">{active.status}</p><p>{active.detail}</p>{active.service&&<dl className="theatre-base-profile-facts"><div><dt>Service</dt><dd>{active.service}</dd></div><div><dt>Public city reference</dt><dd>{active.country}</dd></div><div><dt>Command reference</dt><dd>{active.command||"Not stated"}</dd></div><div><dt>Confidence</dt><dd>{active.confidence||"Not stated"}</dd></div><div><dt>Record reviewed</dt><dd>{active.asOfDate||"Not stated"}</dd></div></dl>}<p className="place-status">Evidence: {(active.evidenceStatus||"source-linked").replace(/_/g," ")} · {active.coordinatePrecision?.replace(/_/g," ")||"approximate public marker"}{active.lastReviewed?` · reviewed ${active.lastReviewed}`:""}</p>{active.dataLimitations&&<p className="place-status">{active.dataLimitations}</p>}<a href={active.source} target="_blank" rel="noreferrer">Source: {active.sourceLabel} <ArrowUpRight size={13}/></a></div>}
    </aside>
   </div>
   <section className="command-structure-directory"><div className="section-heading"><div><span className="section-kicker">DEFENCE ORGANISATION / PUBLIC REFERENCE</span><h2>Command structure <em>of India.</em></h2><p>Established service commands, their public headquarters and the organisational chain. Functional commands are distinguished from operational commands.</p></div></div><div className="command-structure-grid">{commandDirectory.map(group=><article className="command-structure-card" key={group.service}><header><span>{group.service}</span><small>{group.type}</small></header><div className="command-structure-list">{group.commands.map(([name,hq])=><div className="command-structure-row" key={name}><strong>{name}</strong><span>{hq}</span></div>)}</div><p className="command-chain">{group.chain}</p><p className="command-structure-detail">{group.detail}</p></article>)}</div><p className="command-structure-source">Reference basis: Indian Navy command organisation; Government of India / CGDA Air Force manuals; public Army command references. Command boundaries and unit deployments are not inferred from state selection.</p></section><div className="theatre-status-note"><Shield size={17}/><p><strong>Classification and location policy.</strong> India’s Andaman & Nicobar Command is an established tri-service command. Proposed theatre structures are not depicted as active commands. {registerPolicy} {registerAsOf&&<span> Register reviewed: {registerAsOf}.</span>}</p></div>
