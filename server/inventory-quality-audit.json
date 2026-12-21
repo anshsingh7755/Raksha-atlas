@@ -8,8 +8,8 @@
     "duplicateIds": 0,
     "exactPlatformNameGroups": 4,
     "recordsInExactNameGroups": 8,
-    "reportedVerificationRecords": 189,
-    "officialVerificationRecords": 146,
+    "reportedVerificationRecords": 181,
+    "officialVerificationRecords": 154,
     "verifiedRecords": 26,
     "unverifiedRecords": 4,
     "recordsMissingId": 0,
@@ -73,5 +73,48 @@
     "189 records use reported verification status, so source-quality review should prioritize primary-source confirmation rather than bulk promotion.",
     "All 365 records have an ID, platform name, source reference and as-of date in this snapshot.",
     "Service domains include Army, Navy, Air Force, Joint, Cyber, Intelligence and Space; preserve non-service domains rather than coercing them into one of the three armed services."
-  ]
+  ],
+  "primarySourceVerification": {
+    "asOf": "2026-12-22",
+    "confirmedRecords": [
+      "ins-arighaat",
+      "ins-kalvari",
+      "ins-khanderi",
+      "ins-karanj",
+      "ins-vela",
+      "ins-vagir",
+      "ins-vagsheer",
+      "ins-tushil"
+    ],
+    "sources": [
+      {
+        "id": "pib-p75-submarine-commissioning-2025",
+        "name": "PIB / Ministry of Defence — Project 75 submarine commissioning milestones",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
+      },
+      {
+        "id": "pib-ins-arighaat-commissioning-2024",
+        "name": "PIB / Ministry of Defence — INS Arighaat commissioning",
+        "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2049870&lang=2&reg=48"
+      },
+      {
+        "id": "pib-ins-tushil-commissioning-2024",
+        "name": "PIB / Ministry of Defence — INS Tushil commissioning",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088180&lang=1&reg=6"
+      }
+    ],
+    "scope": "Primary-source confirmation of commissioning/platform identity only. Does not validate readiness, availability, patrol status, deployment, classified characteristics or inventory totals.",
+    "notPromoted": [
+      "ins-arihan",
+      "ins-aridhaman",
+      "pinaka-mbrl-wiki",
+      "tejas-mk1-iaf"
+    ],
+    "notes": [
+      "Six Project 75 submarine commissioning milestones confirmed by official PIB/MoD source.",
+      "INS Arighaat commissioning confirmed by official PIB/MoD release.",
+      "INS Tushil commissioning confirmed by official PIB/MoD year-end review.",
+      "Other records remain at their existing evidence status unless the specific claim is independently supported."
+    ]
+  }
 }
