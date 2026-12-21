@@ -107,3 +107,16 @@ test("equipment catalogue groups synonymous source categories into a canonical t
   assert.match(catalogue, /Promise\.allSettled\(/);
   assert.match(catalogue, /Source ID: \{selectedItem\.sourceId/);
 });
+
+test("Air Force aircraft register is source-driven and preserves lifecycle and evidence distinctions", () => {
+  const register = fs.readFileSync(path.join(root, "src/features/aircraft/AircraftFleetRegister.tsx"), "utf8");
+  const catalogue = fs.readFileSync(path.join(root, "src/features/catalogue/DefenceCatalogue.tsx"), "utf8");
+  assert.match(register, /apiGet<\{items\?:AircraftRecord\[\]\}>\("\/api\/inventory\?service=Air%20Force"\)/);
+  assert.match(register, /quantityStatus/);
+  assert.match(register, /verificationStatus/);
+  assert.match(register, /technicalProfile/);
+  assert.match(register, /dataLimitations/);
+  assert.match(register, /sourceUrl/);
+  assert.match(register, /selected\.quantity \?\? "Not stated"/);
+  assert.match(catalogue, /service === "Air Force" && mode === "inventory" && <AircraftFleetRegister \/>/);
+});
