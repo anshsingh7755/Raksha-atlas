@@ -46,9 +46,9 @@ export default function ArmyEquipmentRegister() {
   ).sort((a,b) => a.platform.localeCompare(b.platform)),[equipmentRecords,status,query]);
 
   const totals = useMemo(() => ({
-    operational: fleetRecords.filter(x => /in_service/i.test(x.quantityStatus)).length,
-    contracted: fleetRecords.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
-    pipeline: fleetRecords.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
+    operational: equipmentRecords.filter(x => /in_service/i.test(x.quantityStatus)).length,
+    contracted: equipmentRecords.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
+    pipeline: equipmentRecords.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
   }),[equipmentRecords]);
 
   return <section className="army-register-section">
