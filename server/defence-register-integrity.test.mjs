@@ -145,3 +145,15 @@ test("Army equipment register is source-driven and exposes land-system dossiers"
   assert.match(register, /sourceUrl/);
   assert.match(catalogue, /service === "Army" && mode === "inventory" && <ArmyEquipmentRegister \/>/);
 });
+
+test("Strategic systems register remains source-driven and distinguishes public lifecycle records", () => {
+  const register = fs.readFileSync(path.join(root, "src/features/strategic/StrategicSystemsRegister.tsx"), "utf8");
+  const catalogue = fs.readFileSync(path.join(root, "src/features/catalogue/DefenceCatalogue.tsx"), "utf8");
+  assert.match(register, /apiGet<\{items\?:StrategicRecord\[\]\}>\("\/api\/inventory"\)/);
+  assert.match(register, /ballistic missile\|cruise missile\|hypersonic/);
+  assert.match(register, /verificationStatus/);
+  assert.match(register, /dataLimitations/);
+  assert.match(register, /sourceUrl/);
+  assert.match(register, /nuclear role or current deployment/);
+  assert.match(catalogue, /service === "All" && mode === "inventory" && <StrategicSystemsRegister \/>/);
+});
