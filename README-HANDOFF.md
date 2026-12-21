@@ -14,6 +14,13 @@
 - Added regression tests for individual-to-class review, quantity conflict and lifecycle conflict. No database writes or imports were performed.
 - Latest validation: GitHub Actions run pending for the reconciliation code and tests; verify its final result before treating this milestone as passed.
 
+### Inventory taxonomy audit — 22 December 2026
+
+- Added `scripts/audit-inventory-taxonomy.mjs` and `npm run data:audit:inventory-taxonomy` as a read-only classification report over `server/inventory.json`.
+- The report separates aviation/uncrewed systems, naval platforms, land platforms/vehicles, weapon/missile systems, sensors/electronics, space assets, support equipment, procurement/modernisation and capability/non-platform records. Unmapped records remain explicit review items.
+- Added tests for category classification, record preservation and human-review flags. No quantities, lifecycle values, source evidence, or inventory rows were rewritten; this is an audit aid, not source verification.
+- Validation is pending in GitHub Actions; do not treat the taxonomy as migrated or the report as authoritative until reviewed.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
