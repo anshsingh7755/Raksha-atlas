@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Installation API filter correction (2026-12-22):** service and type filters now include the explicit aviation/naval domain field, so `service=aviation`, `service=naval`, `type=aviation` and `type=naval` correctly filter source-register records even while their specific installation classifications remain unverified.
+
 - **Installation directory filters (2026-12-22):** added independent Aviation / Naval / Public directory and Verified / Unverified filters. Directory and supplied-register requests now load independently, so one unavailable API does not blank the other dataset; visible totals and verification labels are preserved.
 
 - **Installation profile interactions (2026-12-22):** each installation directory row now expands into a structured source profile showing designation, type, establishment, supplied runway/association values, verification state and limitations; public-directory entries retain their source links.
