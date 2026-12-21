@@ -1,3 +1,14 @@
+### Indian Navy fleet and submarine dossier register — 22 December 2026
+
+- Added `src/features/navy/MaritimeFleetRegister.tsx` and responsive styling in `src/features/navy/maritime-fleet-register.css`.
+- The register is powered by `GET /api/inventory?service=Navy` and filters existing source rows for aircraft carriers, destroyers, frigates, corvettes, submarines, missile systems, patrol/shallow-water craft, landing/amphibious vessels, survey and diving-support vessels, auxiliaries and naval aviation.
+- Search and lifecycle filters separate in-service, ordered/production and planned/pipeline entries. Counts are source-record counts, not a consolidated fleet strength.
+- Clicking a row opens a dossier with category, source quantity, lifecycle, origin, procurement/induction years, verification/confidence, source ID, technical-profile fields (including class, commissioning year and displacement where present), limitations, source link and image credit.
+- Unknown values remain unstated. Class/programme totals and individual ship records are not silently combined; reported entries retain their source verification state.
+- Integrated into the existing catalogue when Navy + inventory are selected. Added regression coverage for source endpoint, platform categories, evidence and catalogue integration.
+- Commits: `2f0f81f` (register), `6137955` (catalogue integration), `a8bcbef` (styles), `ab531b2` and `6715e32` (register refinements), `a76ea48` (initial regression coverage), `7b836d7` and `dfe802a` (accessibility/test refinement).
+- Validation intentionally deferred at the user's request. No build, test or browser result is claimed for this pass.
+
 - Follow-up commit `526cc94`: corrected the aircraft register search input font declaration; no data changes.
 
 ### Air Force aircraft profile register — 22 December 2026
