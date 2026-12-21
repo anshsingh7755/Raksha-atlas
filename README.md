@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Installation directory filters (2026-12-22):** added independent Aviation / Naval / Public directory and Verified / Unverified filters. Directory and supplied-register requests now load independently, so one unavailable API does not blank the other dataset; visible totals and verification labels are preserved.
+
 - **Installation profile interactions (2026-12-22):** each installation directory row now expands into a structured source profile showing designation, type, establishment, supplied runway/association values, verification state and limitations; public-directory entries retain their source links.
 
 - **Installation directory UI (2026-12-22):** the existing Air & Naval Bases page now loads the 82 aviation and 15 naval source rows alongside the existing 18 public city-reference entries. It displays supplied runway/year/association fields, preserves unknowns, and labels source rows unverified; no unverified coordinates are mapped.
