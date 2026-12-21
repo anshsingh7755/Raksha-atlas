@@ -1,3 +1,5 @@
+- Follow-up commit `526cc94`: corrected the aircraft register search input font declaration; no data changes.
+
 ### Air Force aircraft profile register — 22 December 2026
 
 - Added `src/features/aircraft/AircraftFleetRegister.tsx`, a data-driven directory powered by the existing `GET /api/inventory?service=Air Force` endpoint.
