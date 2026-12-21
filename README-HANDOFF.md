@@ -17,7 +17,7 @@ The work in this pass is a **targeted audit and partial implementation**, not co
 
 - Inventory directory now supports a compact list layout alongside the card grid, per-category collapse/expand controls, and a one-click reset for search/category/lifecycle filters.
 - Platform imagery quality: removed ten known mismatched images from the platform register (including wrong aircraft, ship-class and vehicle photos). Where an exact image could not be confidently matched, the catalogue falls back to its platform-specific reference or neutral placeholder rather than presenting an incorrect vehicle as fact.
-- These GitHub commits are implementation changes only. The new UI has **not yet been confirmed by CI or a live browser session**; check the workflow for the latest branch HEAD before treating it as validated.
+- Added regression tests for the new layout controls and for the rule that an image flagged as mismatched must remain blank. These tests are committed but have **not yet been confirmed by CI**. The UI has not been exercised in a live browser session.
 
 ### Changes committed in this pass
 
