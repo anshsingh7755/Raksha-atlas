@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, PackageCheck, Grid3X3, List, RotateCcw } from "lucide-react";
 import { apiGet } from "../../services/api";
 import "./catalogue.css";
+import AircraftFleetRegister from "../aircraft/AircraftFleetRegister";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -153,6 +154,7 @@ export default function DefenceCatalogue() {
   ), [procurement, service, query]);
 
   return <section className="defence-catalogue">
+    {service === "Air Force" && mode === "inventory" && <AircraftFleetRegister />}
     <div className="catalogue-masthead">
       <div className="catalogue-masthead-copy">
         <span className="catalogue-eyebrow"><i/> RAKSHA ATLAS · DEFENCE INDUSTRY & CAPABILITY DIRECTORY</span>
