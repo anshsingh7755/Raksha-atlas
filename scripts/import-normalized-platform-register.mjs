@@ -223,6 +223,15 @@ async function main() {
       categories = result.rows;
       const plan = buildPlan(platforms, sources, categories);
       process.stdout.write(JSON.stringify({ mode: "apply-preflight", ...plan, rows: plan.rows.map(({ issues, ...row }) => ({ ...row, issues })) }, null, 2) + "\n");
+      const sourceIds = [...new Set(plan.rows.map((row) => row.sourceId).filter(Boolean))];
+      const dbSources = await pool.query("SELECT id FROM sources WHERE id = ANY($1::text[])", [sourceIds]);
+      const dbSourceIds = new Set(dbSources.rows.map((row) => row.id));
+      for (const row of plan.rows) {
+        if (row.sourceId && !dbSourceIds.has(row.sourceId)) row.issues.push("Source missing from database: " + row.sourceId);
+      }
+      plan.blockedRecords = plan.rows.filter((row) => row.issues.length > 0).length;
+      plan.readyRecords = plan.rows.length - plan.blockedRecords;
+      plan.issues = plan.rows.flatMap((row) => row.issues.map((issue) => ({ record: row.canonicalName, issue })));
       const applied = await applyPlan(pool, plan);
       process.stdout.write(JSON.stringify({ mode: "apply", ...applied }, null, 2) + "\n");
     } finally { await pool.end(); }
