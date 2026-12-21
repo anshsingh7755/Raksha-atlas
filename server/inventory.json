@@ -15,7 +15,10 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-ins-vikrant-commission",
-    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Vikrant.jpg?width=1600",
+    "imageAttribution": "Aswin Krishna Poyil · CC BY-SA 4.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Vikrant.jpg"
   },
   {
     "id": "ins-vikramaditya",
@@ -50,7 +53,10 @@
     "definition": "Programme total: six submarines contracted. All six boats have been delivered/commissioned; this is a historical programme quantity, not six still awaiting delivery.",
     "confidence": "high",
     "verificationStatus": "official",
-    "sourceId": "indian-navy"
+    "sourceId": "indian-navy",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Kalvari%20(S21)%20at%20sea.jpg?width=1600",
+    "imageAttribution": "Indian Navy · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Kalvari_(S21)_at_sea.jpg"
   },
   {
     "id": "kolkata-destroyer-class",
@@ -271,11 +277,16 @@
     "procurementYear": 2017,
     "inductedYear": 2020,
     "role": "Tracked self-propelled artillery",
-    "asOfDate": "2026-11-04",
-    "definition": "Publicly documented initial inducted quantity; additional procurement is reported separately.",
+    "asOfDate": "2026-10-27",
+    "definition": "Janes reports 100 K9 Vajra-T guns in service from the first order. The figure is a reported fleet count, not a readiness return.",
     "confidence": "medium",
-    "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "verificationStatus": "reported",
+    "sourceId": "wikipedia-indian-armed-forces",
+    "sourceUrl": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/indian-army-orders-100-additional-k9-howitzers",
+    "dataLimitations": "Current serviceability is not published. Do not infer that all 100 are mission-ready.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/K9%20Vajra-T%20in%202022.jpg?width=1600",
+    "imageAttribution": "Indian Army Southern Command · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:K9_Vajra-T_in_2022.jpg"
   },
   {
     "id": "dhanush-towed-artillery",
@@ -394,7 +405,10 @@
     "definition": "System-level record; launcher and missile round counts are not published as one authoritative total.",
     "confidence": "high",
     "verificationStatus": "verified",
-    "sourceId": "indian-navy"
+    "sourceId": "indian-navy",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20BrahMos%20missile%20fired%20from%20an%20upgraded%20modular%20launcher%20on%20INS%20Delhi%20on%2020%20April%202022%20-%201.jpg?width=1600",
+    "imageAttribution": "Indian Navy / Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:The_BrahMos_missile_fired_from_an_upgraded_modular_launcher_on_INS_Delhi_on_20_April_2022_-_1.jpg"
   },
   {
     "id": "netra-aewc",
@@ -918,7 +932,10 @@
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "drdo",
-    "sourceUrl": "https://www.drdo.gov.in/"
+    "sourceUrl": "https://www.drdo.gov.in/",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
   },
   {
     "id": "brahmos-army",
@@ -945,7 +962,10 @@
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "drdo",
-    "sourceUrl": "https://www.drdo.gov.in/"
+    "sourceUrl": "https://www.drdo.gov.in/",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
   },
   {
     "id": "p8i-navy",
@@ -1001,7 +1021,10 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-project-15b",
-    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025123716101.pdf"
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025123716101.pdf",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Visakhapatnam.jpg?width=1600",
+    "imageAttribution": "Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Visakhapatnam.jpg"
   },
   {
     "id": "nilgiri-frigate-class",
@@ -3540,7 +3563,10 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Kalvari%20(S21)%20at%20sea.jpg?width=1600",
+    "imageAttribution": "Indian Navy · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Kalvari_(S21)_at_sea.jpg"
   },
   {
     "id": "ins-khanderi",
@@ -4352,7 +4378,10 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Visakhapatnam.jpg?width=1600",
+    "imageAttribution": "Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Visakhapatnam.jpg"
   },
   {
     "id": "ins-kolkata",
@@ -4376,11 +4405,14 @@
       "commissioningYear": "2014",
       "displacementTonnes": "7400"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
+    "dataLimitations": "The attached image is of the related Visakhapatnam-class destroyer, not INS Kolkata; replace with an exact Kolkata-class image before claiming a platform-specific photo.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Visakhapatnam.jpg?width=1600",
+    "imageAttribution": "Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Visakhapatnam.jpg"
   },
   {
     "id": "ins-kochi",
@@ -8450,7 +8482,7 @@
     "category": "Main battle tank",
     "platform": "Arjun Mk 1A",
     "quantity": 2,
-    "quantityStatus": "in_service",
+    "quantityStatus": "reported",
     "originCountry": "Not stated",
     "manufacturer": null,
     "procurementYear": null,
@@ -8459,9 +8491,9 @@
     "asOfDate": "2026-11-23",
     "definition": "Wikipedia table lists 2 Mk 1A in service and 118 on order. The two figures are kept separately.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: Arjun Mk 1A.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "The listed quantity of two is not supported here by a dated MoD induction record; do not treat as a confirmed operational count.",
+    "confidence": "low",
+    "verificationStatus": "unverified",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
     "acquisition": {
@@ -8475,7 +8507,7 @@
     "id": "arjun-mk1a-order-wiki",
     "service": "Army",
     "category": "Main battle tank",
-    "platform": "Arjun Mk 1A — order",
+    "platform": "Arjun Mk1A — 118-tank order",
     "quantity": 118,
     "quantityStatus": "ordered",
     "originCountry": "Not stated",
@@ -8483,19 +8515,22 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
-    "definition": "118 Mk 1A tanks on order according to the cited equipment table.",
+    "asOfDate": "2021-09-23",
+    "definition": "The Ministry of Defence placed an order for 118 Arjun Mk1A main battle tanks on 23 September 2021. This is a contracted quantity, not delivered or operational fleet strength.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: Arjun Mk 1A — order.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "The order figure is official. Current delivery and serviceability totals are not established by this record.",
+    "confidence": "high",
+    "verificationStatus": "official",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1757320&lang=2&reg=48",
     "acquisition": {
       "stage": "ordered",
       "quantity": 118,
       "quantityUnit": "tanks"
-    }
+    },
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arjun%20Tank.jpg?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Arjun_Tank.jpg"
   },
   {
     "id": "t90s-bhishma-wiki",
@@ -8509,11 +8544,11 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2024-12-31",
     "definition": "Wikipedia table lists 1,300 T-90S in service.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: T-90S Bhishma.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
+    "dataLimitations": "The 1,300 figure is a secondary-source estimate. Public official releases confirm procurement and induction but do not establish a current serviceable fleet count. Treat as reported, not verified.",
+    "confidence": "low",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
@@ -8522,7 +8557,7 @@
     "id": "t90mk3-order-wiki",
     "service": "Army",
     "category": "Main battle tank",
-    "platform": "T-90 Bhishma Mk III — order",
+    "platform": "T-90S/SK — 2019 order",
     "quantity": 464,
     "quantityStatus": "ordered",
     "originCountry": "Not stated",
@@ -8530,20 +8565,24 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
-    "definition": "464 Mk III tanks ordered in 2019; 10 deliveries were reported as of 2024.",
+    "asOfDate": "2019-11-30",
+    "definition": "Official Ministry of Defence release states an indent for 464 T-90S/SK tanks in November 2019. The release does not identify this as a T-90M/Mk III order.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: T-90 Bhishma Mk III — order.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "Keep separate from existing T-90S fleet estimates; do not relabel the 464-unit order as T-90M or Mk III.",
+    "confidence": "high",
+    "verificationStatus": "official",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1595028&lang=1&reg=3",
     "acquisition": {
       "stage": "ordered",
       "stageDate": "2019",
       "quantity": 464,
       "quantityUnit": "tanks"
-    }
+    },
+    "variant": "T-90S/SK",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/T-90-Bhisma.jpg?width=1600",
+    "imageAttribution": "Ministry of Defence, Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:T-90-Bhisma.jpg"
   },
   {
     "id": "t72-ajeya-wiki",
@@ -8557,11 +8596,11 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2024-12-31",
     "definition": "Wikipedia table lists 2,418 T-72s in service and describes ongoing armour, engine and fire-control upgrades.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: T-72M1 Ajeya / upgraded variants.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
+    "dataLimitations": "The 2,418 figure is a secondary-source estimate and may combine variants and lifecycle states. Not an official current serviceable fleet count.",
+    "confidence": "low",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
@@ -9031,7 +9070,7 @@
     "id": "k9-vajra-additional-wiki",
     "service": "Army",
     "category": "Self-propelled artillery",
-    "platform": "K9 Vajra-T — additional order",
+    "platform": "K9 Vajra-T — second 100-gun contract",
     "quantity": 100,
     "quantityStatus": "ordered",
     "originCountry": "Not stated",
@@ -9039,19 +9078,22 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Self-propelled artillery",
-    "asOfDate": "2026-11-23",
-    "definition": "Wikipedia reports 100 delivered, 100 on order and another 100 planned.",
+    "asOfDate": "2026-10-27",
+    "definition": "Janes, citing Hanwha, reports a second order for 100 additional K9 Vajra-T guns. The Ministry of Defence confirms a December 2024 K9 contract with L&T, but its public release does not state the quantity.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: K9 Vajra-T — additional order.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
+    "dataLimitations": "Quantity is secondary-source reported; contract existence is official. Do not label this quantity as directly confirmed by the PIB contract release.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "sourceUrl": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/indian-army-orders-100-additional-k9-howitzers",
     "acquisition": {
       "stage": "ordered",
       "quantity": 100,
       "quantityUnit": "guns"
-    }
+    },
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/K9%20Vajra-T%20in%202022.jpg?width=1600",
+    "imageAttribution": "Indian Army Southern Command · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:K9_Vajra-T_in_2022.jpg"
   },
   {
     "id": "k9-vajra-future-wiki",
@@ -9068,9 +9110,9 @@
     "asOfDate": "2026-11-23",
     "definition": "A further 100 K9 Vajra-T guns are reported planned beyond the 100 delivered and 100 on order.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: K9 Vajra-T — additional planned.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "A further 100-unit proposal is a planning/industry discussion, not a signed contract. Excluded from ordered totals.",
+    "confidence": "low",
+    "verificationStatus": "unverified",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
     "acquisition": {
@@ -9311,14 +9353,17 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Rocket artillery",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2024-12-31",
     "definition": "Wikipedia lists 126+ launchers as of 2026 and seven regiments active as of March 2026.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: Pinaka MBRL.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
+    "dataLimitations": "The 126-launcher figure is a secondary-source inventory estimate. Official sources confirm six-regiment procurement of 114 launchers in 2020, but do not provide a current in-service total in this record.",
+    "confidence": "low",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
   },
   {
     "id": "smerch-mbrl-wiki",
@@ -10396,5 +10441,53 @@
     "sourceId": "indiatoday-army-apache-delivery-2025",
     "sourceUrl": "https://www.indiatoday.in/india/story/final-batch-of-3-us-made-apache-ah-64e-attack-helicopters-land-at-hindon-will-join-armys-jodhpur-squadron-2836759-2025-12-16",
     "dataLimitations": "Delivery completion is reported by India Today citing the Army's December 2025 receipt of the final three aircraft. This is not an independently audited availability figure."
+  },
+  {
+    "id": "arjun-mk1-historical-inducted",
+    "service": "Army",
+    "category": "Main battle tank",
+    "platform": "Arjun Mk1 — historical induction baseline",
+    "variant": "Mk1",
+    "quantity": 122,
+    "quantityStatus": "historical_inducted",
+    "verificationStatus": "official",
+    "confidence": "high",
+    "sourceId": "pib-arjun-mk1-2015",
+    "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=124303",
+    "originCountry": "India",
+    "procurementYear": 2015,
+    "inductedYear": null,
+    "role": "Main battle tank",
+    "manufacturer": "Heavy Vehicles Factory / DRDO",
+    "asOfDate": "2015-08-04",
+    "definition": "The Ministry of Defence reported that 122 Arjun Mk-I tanks had been produced and inducted into the Army by August 2015, against an indented quantity of 124.",
+    "dataLimitations": "Historical official induction baseline only. It is not a current serviceability count and is not added to the current fleet roll-up.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arjun%20Tank.jpg?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Arjun_Tank.jpg"
+  },
+  {
+    "id": "pinaka-six-regiments-2020",
+    "service": "Army",
+    "category": "Multiple rocket launcher",
+    "platform": "Pinaka — six-regiment launcher contract",
+    "variant": "114 launchers + 45 command posts",
+    "quantity": 114,
+    "quantityStatus": "ordered",
+    "verificationStatus": "official",
+    "confidence": "high",
+    "sourceId": "pib-pinaka-six-regiments-2020",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1650038&lang=2&reg=48",
+    "originCountry": "India",
+    "procurementYear": 2020,
+    "inductedYear": null,
+    "role": "Multiple-launch rocket system",
+    "manufacturer": "Tata Power / L&T / BEML",
+    "asOfDate": "2020-08-31",
+    "definition": "The 2020 MoD contract covered six Pinaka regiments comprising 114 launchers with automated gun-aiming and positioning systems, 45 command posts and 330 vehicles.",
+    "dataLimitations": "114 is the contracted launcher count, not a current operational total. The six-regiment contract is not interchangeable with later guided rocket ammunition orders.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
   }
 ]
