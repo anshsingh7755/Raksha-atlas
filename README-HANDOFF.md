@@ -36,6 +36,11 @@
 - Source rows are explicitly labelled unverified and show location as awaiting verification. They are not plotted on Theatre Atlas because their coordinates remain null.
 - No existing city-reference markers were modified.
 
+### Installation source profiles — 22 December 2026
+
+- Added expandable structured profiles to the Air & Naval Bases directory. Supplied rows expose the source designation, installation type, establishment year, runway count where applicable, aircraft/vessel association strings, verification state and data limitations.
+- Existing public-source records retain their source links. The source register remains separate from the mapped city-reference dataset; no unverified coordinates are plotted.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
