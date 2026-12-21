@@ -2213,5 +2213,38 @@
     "reliabilityNotes": "Secondary curated defence news publisher covering policy, national security, diplomacy, aerospace, cyberspace, reconnaissance, defence infrastructure/business, technology and indigenous manufacturing. Preserve bylines, labels and underlying source attribution; corroborate consequential claims.",
     "termsReviewedAt": null,
     "lastCheckedAt": null
+  },
+  {
+    "id": "pib-p75-submarine-commissioning-2025",
+    "name": "PIB / Ministry of Defence — Project 75 submarine commissioning milestones",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3",
+    "sourceType": "official",
+    "official": true,
+    "defaultStatus": "official",
+    "language": "en",
+    "active": true,
+    "reliabilityNotes": "Official Ministry of Defence/PIB backgrounder lists all six Project 75 submarines and their commissioning months/years. Supports platform identity, class membership and commissioning milestones; does not establish current serviceability or readiness."
+  },
+  {
+    "id": "pib-ins-arighaat-commissioning-2024",
+    "name": "PIB / Ministry of Defence — INS Arighaat commissioning",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2049870&lang=2&reg=48",
+    "sourceType": "official",
+    "official": true,
+    "defaultStatus": "official",
+    "language": "en",
+    "active": true,
+    "reliabilityNotes": "Official Ministry of Defence release confirms INS Arighaat commissioning on 29 August 2024. Does not disclose readiness, patrol status or sensitive operational details."
+  },
+  {
+    "id": "pib-ins-tushil-commissioning-2024",
+    "name": "PIB / Ministry of Defence — INS Tushil commissioning",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088180&lang=1&reg=6",
+    "sourceType": "official",
+    "official": true,
+    "defaultStatus": "official",
+    "language": "en",
+    "active": true,
+    "reliabilityNotes": "Official Ministry of Defence year-end review confirms INS Tushil commissioned on 9 December 2024. Does not establish current availability or readiness."
   }
 ]
