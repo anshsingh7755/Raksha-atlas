@@ -10,7 +10,7 @@ type InventoryItem = {
   sourceId: string; sourceUrl?: string; originCountry: string; procurementYear: number | null;
   inductedYear: number | null; role: string; variant?: string; manufacturer?: string;
   capabilitySummary?: string; dataLimitations?: string; imageUrl?: string;
-  technicalProfile?: Record<string, string>;
+  technicalProfile?: Record<string, string>; orderedQuantity?: number | null; retirementStatus?: string;
 };
 type ProcurementItem = {
   id: string; service: string; system: string; quantityText: string; quantity: number | null;
@@ -95,6 +95,7 @@ export default function DefenceCatalogue() {
         <div className="catalogue-hero-actions">
           <button className={mode === "inventory" ? "selected" : ""} onClick={() => setMode("inventory")}>Explore inventory <ArrowUpRight size={15}/></button>
           <button className={mode === "procurement" ? "selected" : ""} onClick={() => setMode("procurement")}>Future acquisitions <ArrowUpRight size={15}/></button>
+          {(service === "Navy" || service === "Air Force") && <button className={mode === "bases" ? "selected" : ""} onClick={() => setMode("bases")}>Base directory <ArrowUpRight size={15}/></button>}
           {(service === "Navy" || service === "Air Force") && <button className={mode === "bases" ? "selected" : ""} onClick={() => setMode("bases")}>Base directory <ArrowUpRight size={15}/></button> }
         </div>
       </div>
@@ -119,13 +120,13 @@ export default function DefenceCatalogue() {
       <p>Browse by force first. Equipment, lifecycle and acquisition details appear inside each catalogue entry.</p>
     </div>
     <div className="catalogue-service-grid">
-      {services.map(item => { const Icon = item.icon; return <button key={item.name} className={service === item.name ? "catalogue-service-card active" : "catalogue-service-card"} onClick={() => { setService(item.name); setCategory("All categories"); }}>
+      {services.map(item => { const Icon = item.icon; return <button key={item.name} className={service === item.name ? "catalogue-service-card active" : "catalogue-service-card"} onClick={() => { setService(item.name); setCategory("All categories"); setMode("inventory"); }}>
         <span className="service-card-code">{item.code}</span><Icon size={25}/><strong>{item.name === "All" ? "All services" : "Indian " + item.name}</strong><small>{item.detail}</small><span className="service-card-count">{serviceCount(item.name)} entries <ArrowUpRight size={13}/></span>
       </button>; })}
     </div>
 
     <div className="catalogue-section-heading catalogue-results-heading">
-      <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : "What comes"} <em>{mode === "inventory" ? "platforms." : "next."}</em></h2></div>
+      <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : mode === "bases" ? "BASE DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : mode === "bases" ? "Public infrastructure" : "What comes"} <em>{mode === "inventory" ? "platforms." : mode === "bases" ? "register." : "next."}</em></h2></div>
       <div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>In-service & reference</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement & future</button></div>
     </div>
     <div className="catalogue-filterbar">
@@ -141,7 +142,8 @@ export default function DefenceCatalogue() {
           <div className="inventory-detail-panel"><p>{item.capabilitySummary || item.definition}</p><div className="inventory-detail-grid"><span><b>Role</b>{item.role || "Not stated"}</span><span><b>Manufacturer</b>{item.manufacturer || item.technicalProfile?.manufacturer || "Not stated"}</span><span><b>Procurement year</b>{item.procurementYear ?? "Not stated"}</span><span><b>Confidence</b>{item.confidence || "Not assessed"}</span></div>{item.technicalProfile && <dl>{Object.entries(item.technicalProfile).map(([key,value]) => <div key={key}><dt>{label(key)}</dt><dd>{value}</dd></div>)}</dl>}{item.dataLimitations && <p className="inventory-caveat">{item.dataLimitations}</p>}{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={12}/></a>}</div>
         </details></td><td>{item.service}</td><td>{item.originCountry || "—"}</td><td>{item.inductedYear || "—"}</td><td><strong className="inventory-quantity">{item.quantity == null ? "—" : item.quantity.toLocaleString("en-IN")}</strong>{item.orderedQuantity != null && <small className="inventory-ordered">+{item.orderedQuantity.toLocaleString("en-IN")} ordered</small>}</td><td><span className={"inventory-status " + tone}>{retiring ? "Phasing out" : label(item.quantityStatus)}</span></td><td><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span>{item.sourceUrl && <a className="inventory-source-link" href={item.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>}</td>
       </tr>; })}
-    </tbody></table></div> : <div className="catalogue-procurement-grid">    {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
+    </tbody></table></div> : <div className="catalogue-procurement-grid">{visibleProcurement.map(item => <article className="catalogue-programme-card" key={item.id}><div className="programme-card-top"><span>{item.service}</span><span className={"catalogue-verification " + statusTone(item.stage)}>{label(item.stage)}</span></div><PackageCheck size={24}/><h3>{item.system}</h3><p>{item.notes || "Public acquisition record. Open the source for the latest milestone."}</p><div className="programme-card-facts"><div><span>Quantity</span><strong>{item.quantityText || "Not stated"}</strong></div><div><span>Milestone</span><strong>{item.stageDate || "Not stated"}</strong></div><div><span>Delivery</span><strong>{item.deliveryWindow || "Not stated"}</strong></div></div>{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={12}/></a>}</article>)}</div>}
+    {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
     {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
     <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
   </section>;
