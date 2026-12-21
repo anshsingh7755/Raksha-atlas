@@ -8,7 +8,7 @@ type InventoryItem = {
   quantityStatus: string; definition: string; confidence: string; verificationStatus: string;
   sourceId: string; sourceUrl?: string; originCountry: string; procurementYear: number | null;
   inductedYear: number | null; role: string; variant?: string; manufacturer?: string;
-  capabilitySummary?: string; dataLimitations?: string; imageUrl?: string;
+  capabilitySummary?: string; dataLimitations?: string; imageUrl?: string; asOfDate?: string;
   technicalProfile?: Record<string, string>;
 };
 type ProcurementItem = {
@@ -87,6 +87,11 @@ export default function DefenceCatalogue() {
     (!query || [item.system,item.service,item.stage,item.notes,item.deliveryWindow].join(" ").toLowerCase().includes(query.toLowerCase()))
   ), [procurement, service, query]);
   const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
+  const serviceTotals = useMemo(() => {
+    const rows = inventory.filter(item => service === "All" || item.service.toLowerCase() === service.toLowerCase());
+    const sum = (pattern: RegExp) => rows.reduce((total,item) => total + (pattern.test(item.quantityStatus) && Number.isFinite(item.quantity) ? Number(item.quantity) : 0),0);
+    return { current:sum(/in_service|active|operational/i), ordered:sum(/ordered|contract|in_production/i), reported:rows.filter(item=>/reported|unverified|disputed/i.test(item.verificationStatus)).length };
+  },[inventory,service]);
 
   return <section className="defence-catalogue">
     <div className="catalogue-masthead">
@@ -151,6 +156,7 @@ export default function DefenceCatalogue() {
       <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : "What comes"} <em>{mode === "inventory" ? "platforms." : "next."}</em></h2></div>
       <div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>In-service & reference</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement & future</button></div>
     </div>
+    {mode === "inventory" && <div className="catalogue-service-totals"><div><span>{service === "All" ? "ALL SERVICES" : service.toUpperCase()} · LISTED ACTIVE QUANTITY</span><strong>{serviceTotals.current.toLocaleString("en-IN")}</strong><small>Sum of rows explicitly marked in service; unknown counts excluded.</small></div><div><span>ORDERED / IN PRODUCTION</span><strong>{serviceTotals.ordered.toLocaleString("en-IN")}</strong><small>Separate from current inventory; not treated as delivered.</small></div><div><span>REPORTED / UNVERIFIED ROWS</span><strong>{serviceTotals.reported.toLocaleString("en-IN")}</strong><small>Requires source review; not a confidence-weighted total.</small></div></div>}
     <div className="catalogue-filterbar">
       <label className="catalogue-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search platform, class, manufacturer or role…"/>{query && <button onClick={() => setQuery("")}>Clear</button>}</label>
       {mode === "inventory" && <label className="catalogue-select"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(value => <option key={value}>{value}</option>)}</select><ChevronDown size={13}/></label>}
