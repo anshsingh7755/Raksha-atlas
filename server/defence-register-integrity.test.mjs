@@ -81,3 +81,17 @@ test("inventory directory exposes accessible grid/list and category collapse con
   assert.match(catalogue, /setSelectedItem\(item\)/);
   assert.match(catalogue, /platform-profile-modal/);
 });
+
+
+test("aircraft showcase uses distinct attributable programme imagery and opens a detailed profile", () => {
+  const showcase = fs.readFileSync(path.join(root, "src/features/aircraft/AircraftShowcase.tsx"), "utf8");
+  assert.match(showcase, /TejasMark1A\.jpg/);
+  assert.match(showcase, /Tejas%20MKII\.jpg/);
+  assert.match(showcase, /AMCA%20model%20at%20Aero%20India%202013\.jpg/);
+  assert.match(showcase, /imageSourceUrl/);
+  assert.match(showcase, /programmeSourceUrl/);
+  assert.match(showcase, /role="dialog"/);
+  assert.match(showcase, /aria-modal="true"/);
+  assert.match(showcase, /setProfileOpen\(true\)/);
+  assert.doesNotMatch(showcase, /raksha-aerospace-bg\.webp/);
+});
