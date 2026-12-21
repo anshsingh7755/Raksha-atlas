@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Equipment taxonomy and register view (2026-12-22):** the catalogue now consolidates 140+ source category labels into a smaller canonical service taxonomy, separates procurement/development/upgrade rows from physical equipment groups, and opens in compact list mode. Original source category labels remain visible on each equipment row and in its profile; no inventory quantities or source records were rewritten.
+
 > Active branch: `work/vercel-api-adaptation` · Latest implementation commit: `95e35d0bcb72632c00c907ce7045e5c1b3bb3b0c`
 
 - **Installation API filter correction (2026-12-22):** service and type filters now include the explicit aviation/naval domain field, so `service=aviation`, `service=naval`, `type=aviation` and `type=naval` correctly filter source-register records even while their specific installation classifications remain unverified.
