@@ -22,6 +22,8 @@ const statusLabel = (value = "reported") => value.replace(/_/g, " ").replace(/\b
 export default function BasesDirectory() {
   const [service, setService] = useState<"All" | "Air Force" | "Navy">("All");
   const [query, setQuery] = useState("");
+  const [recordType, setRecordType] = useState<"All" | "Aviation" | "Naval" | "Public directory">("All");
+  const [verification, setVerification] = useState<"All" | "Verified" | "Unverified">("All");
   const [records, setRecords] = useState<BaseRecord[]>([]);
   const [supplied, setSupplied] = useState<SuppliedInstallation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -29,39 +31,51 @@ export default function BasesDirectory() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([
-      apiGet<{ items?: BaseRecord[] }>("/api/bases"),
-      apiGet<{ items?: SuppliedInstallation[] }>("/api/installations"),
-    ])
-      .then(([data, sourceData]) => { if (alive) { setRecords(data.items ?? []); setSupplied(sourceData.items ?? []); } })
-      .catch((reason: unknown) => {
-        if (!alive) return;
-        setError(reason instanceof Error ? reason.message : "Base directory could not be loaded.");
-        setRecords([]);
-      })
-      .finally(() => { if (alive) setLoading(false); });
+    const load = async () => {
+      const [directoryResult, sourceResult] = await Promise.allSettled([
+        apiGet<{ items?: BaseRecord[] }>("/api/bases"),
+        apiGet<{ items?: SuppliedInstallation[] }>("/api/installations"),
+      ]);
+      if (!alive) return;
+      const errors: string[] = [];
+      if (directoryResult.status === "fulfilled") setRecords(directoryResult.value.items ?? []);
+      else errors.push("Public directory: " + (directoryResult.reason instanceof Error ? directoryResult.reason.message : "unavailable"));
+      if (sourceResult.status === "fulfilled") setSupplied(sourceResult.value.items ?? []);
+      else errors.push("Supplied installation register: " + (sourceResult.reason instanceof Error ? sourceResult.reason.message : "unavailable"));
+      setError(errors.join(" · "));
+      setLoading(false);
+    };
+    void load();
     return () => { alive = false; };
   }, []);
 
   const visible = useMemo(() => {
-    const verifiedDirectory = records
+    const publicRows = records
       .filter(x => (service === "All" || x.service === service) &&
+        (recordType === "All" || recordType === "Public directory") &&
+        (verification === "All" || (verification === "Verified" ? ["official","verified"].includes(x.verificationStatus || "") : !["official","verified"].includes(x.verificationStatus || ""))) &&
         [x.name, x.city, x.state, x.role, x.command].join(" ").toLowerCase().includes(query.toLowerCase()))
       .map(x => ({ ...x, recordKind: "public_directory" as const }));
-    const suppliedDirectory = supplied
+    const sourceRows = supplied
       .filter(x => {
         const matchesService = service === "All" ||
           (service === "Air Force" && x.installationDomain === "aviation") ||
           (service === "Navy" && x.installationDomain === "naval");
-        return matchesService && [x.name, x.city, x.state, x.installationType, x.sourceClassification, x.sourceAssociatedAircraft, x.sourceAssociatedVessels].filter(Boolean).join(" ").toLowerCase().includes(query.toLowerCase());
+        const matchesType = recordType === "All" ||
+          (recordType === "Aviation" && x.installationDomain === "aviation") ||
+          (recordType === "Naval" && x.installationDomain === "naval");
+        const matchesVerification = verification === "All" || verification === "Unverified";
+        const searchable = [x.name, x.city, x.state, x.installationType, x.sourceClassification, x.sourceAssociatedAircraft, x.sourceAssociatedVessels].filter(Boolean).join(" ").toLowerCase();
+        return matchesService && matchesType && matchesVerification && searchable.includes(query.toLowerCase());
       })
       .map(x => ({ ...x, recordKind: "supplied_source" as const }));
-    return [...verifiedDirectory, ...suppliedDirectory].sort((a,b) => a.name.localeCompare(b.name));
-  }, [records, supplied, service, query]);
+    return [...publicRows, ...sourceRows].sort((a,b) => a.name.localeCompare(b.name));
+  }, [records, supplied, service, recordType, verification, query]);
 
   const airForceCount = supplied.filter(x => x.installationDomain === "aviation").length;
   const navyCount = supplied.filter(x => x.installationDomain === "naval").length;
-  const officialCount = records.filter(x => x.verificationStatus === "official").length;
+  const officialCount = records.filter(x => ["official","verified"].includes(x.verificationStatus || "")).length;
+  const suppliedCount = supplied.length;
   const lastUpdated = records.map(x => x.asOfDate).filter(Boolean).sort().slice(-1)[0];
 
   return <section className="page-section bases-directory">
@@ -71,23 +85,25 @@ export default function BasesDirectory() {
       <p>Search publicly identified Air Force stations, naval air stations, bases and command headquarters. This is an institutional reference—not a live deployment, readiness or security map.</p>
     </div>
     <div className="bases-summary">
-      <div><span>PUBLIC RECORDS</span><strong>{loading ? "—" : records.length}</strong><small>Source register + public directory</small></div>
-      <div><span>AIR FORCE</span><strong>{loading ? "—" : airForceCount}</strong><small>82 supplied source rows</small></div>
-      <div><span>INDIAN NAVY</span><strong>{loading ? "—" : navyCount}</strong><small>15 supplied naval rows</small></div>
-      <div><span>OFFICIAL SOURCE RECORDS</span><strong>{loading ? "—" : officialCount}</strong><small>Verification labels retained</small></div>
+      <div><span>PUBLIC RECORDS</span><strong>{loading ? "—" : records.length + suppliedCount}</strong><small>{records.length} public · {suppliedCount} supplied rows</small></div>
+      <div><span>AIR FORCE</span><strong>{loading ? "—" : airForceCount}</strong><small>Aviation source rows</small></div>
+      <div><span>INDIAN NAVY</span><strong>{loading ? "—" : navyCount}</strong><small>Naval source rows</small></div>
+      <div><span>OFFICIAL SOURCE RECORDS</span><strong>{loading ? "—" : officialCount}</strong><small>Public records marked verified</small></div>
     </div>
     <div className="bases-toolbar">
       <div className="bases-tabs">{(["All", "Air Force", "Navy"] as const).map(x =>
         <button key={x} className={service === x ? "active" : ""} aria-pressed={service === x} onClick={() => setService(x)}>{x === "All" ? "All services" : x}</button>
       )}</div>
       <label><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search base, city, state or command" aria-label="Search public base directory"/></label>
+      <select value={recordType} onChange={e => setRecordType(e.target.value as typeof recordType)} aria-label="Filter installation type"><option>All</option><option>Aviation</option><option>Naval</option><option>Public directory</option></select>
+      <select value={verification} onChange={e => setVerification(e.target.value as typeof verification)} aria-label="Filter verification status"><option>All</option><option>Verified</option><option>Unverified</option></select>
       <strong>{loading ? "Loading…" : visible.length + " locations"}</strong>
     </div>
     {error && <div className="bases-error" role="alert">{error}</div>}
     {!loading && !error && visible.length === 0 && <div className="bases-empty">No public base records match this search.</div>}
     <div className="bases-grid">{visible.map(x => <article className="base-card" key={x.id || x.name}>
       <div className="base-card-top">{("installationDomain" in x ? x.installationDomain === "naval" : x.service === "Navy") ? <Ship/> : <Plane/>}<span>{"installationDomain" in x ? (x.installationDomain === "naval" ? "NAVAL INSTALLATION" : "AVIATION INSTALLATION") : x.service}</span><small>{"installationDomain" in x ? x.installationType.replace(/_/g," ") : x.command || "Service reference"}</small></div>
-      <div className="base-card-status"><span className={"base-verification " + (x.verificationStatus === "official" ? "official" : "reported")}>{statusLabel(x.verificationStatus)}</span><span>{x.confidence || "Confidence not assessed"}</span></div>
+      <div className="base-card-status"><span className={"base-verification " + (x.verificationStatus === "official" ? "official" : "reported")}>{statusLabel(x.verificationStatus || ("installationDomain" in x ? "unverified" : "reported"))}</span><span>{x.confidence || "Confidence not assessed"}</span></div>
       <h2>{x.name}</h2>
       <div className="base-location"><MapPin size={14}/>{"city" in x && x.city ? x.city + (x.state ? ", " + x.state : "") : "Location awaiting public-source verification"}</div>
       {"installationDomain" in x ? <>
