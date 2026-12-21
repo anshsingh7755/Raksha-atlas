@@ -157,3 +157,14 @@ test("Strategic systems register remains source-driven and distinguishes public 
   assert.match(register, /nuclear role or current deployment/);
   assert.match(catalogue, /service === "All" && mode === "inventory" && <StrategicSystemsRegister \/>/);
 });
+
+test("Inventory quality audit documents source conflicts without silently merging records", () => {
+  const audit = JSON.parse(fs.readFileSync(path.join(root, "server/inventory-quality-audit.json"), "utf8"));
+  assert.equal(audit.summary.duplicateIds, 0);
+  assert.equal(audit.summary.exactPlatformNameGroups, 4);
+  assert.equal(audit.duplicateGroups.length, 4);
+  assert.ok(audit.duplicateGroups.some(group => group.key === "tata-kestrel" && /Conflicting lifecycle/.test(group.classification)));
+  assert.ok(audit.duplicateGroups.some(group => group.key === "mq9b-contract" && /excluded/.test(group.treatment)));
+  assert.ok(audit.normalizationRules.some(rule => /Do not merge records solely/.test(rule)));
+  assert.ok(audit.normalizationRules.some(rule => /Unknown values remain null/.test(rule)));
+});
