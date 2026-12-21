@@ -59,3 +59,27 @@ test("rejects duplicate normalized platform records", () => {
   assert.equal(plan.blockedRecords, 1);
   assert.ok(plan.rows[1].issues.some((issue) => issue.includes("Duplicate normalized")));
 });
+
+test("resolves article links through one unique registered publisher homepage", () => {
+  const plan = buildPlan([{
+    service: "Navy", category: "Corvettes", className: "Publisher-root example",
+    platform: "Corvette", status: "in_service", sourceUrl: "https://navy.example/ships/example",
+  }], [
+    { id: "navy-home", url: "https://navy.example/", official: true, defaultStatus: "official" },
+    { id: "other-publisher", url: "https://other.example/", official: true, defaultStatus: "official" },
+  ], categories);
+  assert.equal(plan.readyRecords, 1);
+  assert.equal(plan.rows[0].sourceId, "navy-home");
+});
+
+test("does not guess when a publisher has multiple registered non-root sources", () => {
+  const plan = buildPlan([{
+    service: "Navy", category: "Corvettes", className: "Ambiguous publisher example",
+    platform: "Corvette", status: "in_service", sourceUrl: "https://navy.example/ships/example",
+  }], [
+    { id: "navy-a", url: "https://navy.example/ships/" },
+    { id: "navy-b", url: "https://navy.example/news/" },
+  ], categories);
+  assert.equal(plan.blockedRecords, 1);
+  assert.ok(plan.rows[0].issues.some((issue) => issue.includes("does not resolve")));
+});
