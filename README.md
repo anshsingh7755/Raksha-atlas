@@ -4,6 +4,9 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 
 > **Project handoff:** This README is a concise project overview. For detailed implementation status, validation gaps and next steps, read [README-HANDOFF.md](README-HANDOFF.md) and the [delivery roadmap](docs/roadmap/README.md). Check the current Git branch and worktree before relying on any status summary.
 
+
+- **Inventory directory upgrade (2026-12-22):** added platform profile pop-outs, curated category ordering, separate current/ordered rollups, and a source-labelled public Air Force/Naval base directory backed by `server/bases.json` and `/api/bases`; Postgres profile/base schema is staged in migration `002` and has not been applied.
+
 ## Project at a glance
 
 - **Current product:** React + TypeScript + Vite website with a Node.js API, maintained at the repository root.
