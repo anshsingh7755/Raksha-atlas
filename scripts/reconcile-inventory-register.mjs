@@ -45,7 +45,7 @@ export function buildReconciliation(inventory, platforms) {
     if (candidates.length === 1) {
       const candidate = candidates[0];
       candidateRegisterId = candidate.id ?? candidate.className;
-      const isIndividualShip = /^ins\\s+/i.test(String(record.platform ?? ""));
+      const isIndividualShip = /^ins\s+/i.test(String(record.platform ?? ""));
       if (isIndividualShip) {
         matchStatus = "individual_to_class_candidate";
         issues.push("individual_ship_to_class_review");
