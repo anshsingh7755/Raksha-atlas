@@ -47,6 +47,7 @@ const imageForPlatform = (item: InventoryItem) =>
 
 const canonicalCategory = (raw: string) => {
   const value = raw.toLowerCase();
+  if (/procurement|programme|program|upgrade|overhaul|modernization|modernisation|development/.test(value)) return "Programmes & upgrades";
   if (/fighter|multirole fighter|light combat aircraft|strike aircraft/.test(value)) return "Combat aircraft";
   if (/trainer aircraft|trainer$|transport aircraft|tanker|refuelling|aerial refuelling|aew|early warning|awacs|maritime patrol|reconnaissance aircraft|vip transport/.test(value)) return "Support & surveillance aircraft";
   if (/helicopter/.test(value)) return "Helicopters";
@@ -60,7 +61,6 @@ const canonicalCategory = (raw: string) => {
   if (/air defence|air defense|radar|counter-uas|electronic warfare|electronic intelligence|acoustic|surveillance|fire-control|weapon sight|cbrn/.test(value)) return "Air defence, sensors & EW";
   if (/satellite|space/.test(value)) return "Space systems";
   if (/communications|command|capability|infrastructure|test infrastructure|simulator|training|power generation|propulsion|engine|safety system|protective equipment|bridging equipment/.test(value)) return "Support, C4ISR & infrastructure";
-  if (/procurement|programme|program|upgrade|overhaul|modernization|modernisation|development/.test(value)) return "Programmes & upgrades";
   return "Other equipment";
 };
 const canonicalCategoryOrder = [
