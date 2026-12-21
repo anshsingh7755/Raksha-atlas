@@ -123,8 +123,8 @@
       "pib-tejas-contract-83"
     ],
     "sourceUrl": "https://www.ddpmod.gov.in/en/resources/products/lca-tejas",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL%20Tejas%20of%20India%20Air%20Force%20Squadron%2018%20Flying%20Bullets.jpg?width=1600",
-    "imageAttribution": "Indian Air Force · Wikimedia Commons (Government of India image)",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
     "technicalProfile": {
       "platformType": "Light multirole fighter",
       "manufacturer": "Hindustan Aeronautics Limited",
@@ -138,7 +138,8 @@
       "radar": "AESA radar (Mk1A configuration)",
       "orderBreakdown": "73 fighters (2021) + 68 fighters (2025) = 141 single-seat fighters"
     },
-    "dataLimitations": "The 39 twin-seat trainers are recorded separately. Do not describe the 180-aircraft Mk1A order as 180 fighters: it comprises 141 single-seat fighters and 39 trainers. Tejas Mk2 is a separate programme and is not included."
+    "dataLimitations": "The 39 twin-seat trainers are recorded separately. Do not describe the 180-aircraft Mk1A order as 180 fighters: it comprises 141 single-seat fighters and 39 trainers. Tejas Mk2 is a separate programme and is not included.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg"
   },
   {
     "id": "su-30mki",
@@ -156,9 +157,10 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-indian-armed-forces",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi%20Su%2030%20MKI.jpg?width=1600",
-    "imageAttribution": "Sanil Nath · CC BY 4.0 · Wikimedia Commons",
-    "dataLimitations": "Class-level record with no separate numeric quantity. A separate secondary-source row carries a 258-aircraft estimate; this class row is not added to it."
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi_Su_30_MKI.jpg?width=1600",
+    "imageAttribution": "Sanil Nath · CC BY 4.0",
+    "dataLimitations": "Class-level record with no separate numeric quantity. A separate secondary-source row carries a 258-aircraft estimate; this class row is not added to it.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Sukhoi_Su_30_MKI.jpg"
   },
   {
     "id": "c-17-globemaster",
@@ -177,8 +179,8 @@
     "verificationStatus": "official",
     "sourceId": "pib-c17-2013",
     "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=3&relid=99048",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing%20C-17%20Globemaster%20III%2C%20Indian%20Air%20Force.jpg?width=1600",
-    "imageAttribution": "Indian Air Force · Government Open Data License (India) · Wikimedia Commons",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_C-17_Globemaster_III%2C_Indian_Air_Force.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Government Open Data License (India)",
     "technicalProfile": {
       "platformType": "Strategic heavy-lift transport aircraft",
       "manufacturer": "Boeing",
@@ -187,7 +189,8 @@
       "payload": "About 75 tonnes (PIB)",
       "unrefuelledRange": "About 2,400 nautical miles (PIB release, 2013)"
     },
-    "dataLimitations": "Ten aircraft were procured; no current serviceability, readiness or aircraft-by-aircraft status is inferred."
+    "dataLimitations": "Ten aircraft were procured; no current serviceability, readiness or aircraft-by-aircraft status is inferred.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Boeing_C-17_Globemaster_III,_Indian_Air_Force.jpg"
   },
   {
     "id": "il-78mki",
@@ -418,7 +421,8 @@
       "missionSystem": "DRDO/CABS indigenous AEW&C mission suite",
       "fleetQuantity": "3 delivered in IOC configuration (DRDO)"
     },
-    "dataLimitations": "DRDO product page confirms three deliveries in IOC configuration. A separate secondary inventory table also lists three; that duplicate row is excluded from totals."
+    "dataLimitations": "DRDO product page confirms three deliveries in IOC configuration. A separate secondary inventory table also lists three; that duplicate row is excluded from totals.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:NetraAwacs.jpg"
   },
   {
     "id": "s400-triumf",
@@ -525,13 +529,14 @@
       "pib-tejas-contract-83"
     ],
     "sourceUrl": "https://www.ddpmod.gov.in/en/resources/products/lca-tejas",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL%20Tejas%20of%20India%20Air%20Force%20Squadron%2018%20Flying%20Bullets.jpg?width=1600",
-    "imageAttribution": "Indian Air Force · Wikimedia Commons (Government of India image)",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
     "technicalProfile": {
       "platformType": "Twin-seat conversion trainer",
       "manufacturer": "Hindustan Aeronautics Limited",
       "orderBreakdown": "10 trainers (2021) + 29 trainers (2025) = 39"
-    }
+    },
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg"
   },
   {
     "id": "rafale-iaf",
@@ -561,8 +566,9 @@
     "verificationStatus": "official",
     "sourceId": "pib-rafale-iga-2016",
     "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Air%20Force%20Rafale.jpg?width=1600",
-    "imageAttribution": "Indian Air Force · Wikimedia Commons (Government of India image)"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Air_Force_Rafale.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Indian_Air_Force_Rafale.jpg"
   },
   {
     "id": "mirage-2000-iaf",
@@ -709,8 +715,9 @@
     "verificationStatus": "official",
     "sourceId": "pib-c295-2021",
     "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1753260&lang=2&reg=48",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/C-295%20Indian%20Air%20Force.jpg?width=1600",
-    "imageAttribution": "Government of India / Indian Air Force · Government Open Data License (India) · Wikimedia Commons"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/C-295_Indian_Air_Force.jpg?width=1600",
+    "imageAttribution": "Government of India / Indian Air Force · GODL-India",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:C-295_Indian_Air_Force.jpg"
   },
   {
     "id": "apache-ah64e-iaf",
@@ -824,7 +831,10 @@
     "confidence": "medium",
     "verificationStatus": "official",
     "sourceId": "hal-india",
-    "sourceUrl": "https://hal-india.co.in/"
+    "sourceUrl": "https://hal-india.co.in/",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Prachand_during_a_flight.jpg?width=1600",
+    "imageAttribution": "Hindustan Aeronautics Limited · GODL-India",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Prachand_during_a_flight.jpg"
   },
   {
     "id": "arjun-mk1a-army",
@@ -2577,18 +2587,27 @@
     "procurementYear": null,
     "inductedYear": 2015,
     "role": "Light combat aircraft",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2026-12-22",
     "definition": "Source table reports 30 in service.",
     "capabilitySummary": "Public reference entry for HAL Tejas Mk 1.",
     "technicalProfile": {
       "platformType": "Light combat aircraft",
-      "variant": "Tejas Mk 1"
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "engine": "GE F404-IN20",
+      "maxSpeed": "Mach 1.6",
+      "serviceCeiling": "50,000 ft",
+      "ferryRange": "Over 1,700 km (PIB, Tejas IOC-2)",
+      "combatRadius": "Up to 500 km; mission-dependent (PIB, Tejas IOC-2)",
+      "dimensions": "Length 13.2 m · span 8.2 m · height 4.4 m"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
+    "dataLimitations": "The range figures are published Tejas IOC-2 family specifications and are not a guaranteed combat radius for every loadout, altitude, reserve or mission profile. Listed fleet quantity is a secondary-source count, not an official current serviceability return.",
     "confidence": "medium",
     "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceId": "pib-tejas-ioc-2013",
+    "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=102056",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg"
   },
   {
     "id": "mig29b-iaf",
@@ -2672,8 +2691,9 @@
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi%20Su%2030%20MKI.jpg?width=1600",
-    "imageAttribution": "Sanil Nath · CC BY 4.0 · Wikimedia Commons"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi_Su_30_MKI.jpg?width=1600",
+    "imageAttribution": "Sanil Nath · CC BY 4.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Sukhoi_Su_30_MKI.jpg"
   },
   {
     "id": "jaguar-im-iaf",
@@ -3378,7 +3398,9 @@
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_LCH_Prachand.jpg?width=1600"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Prachand_during_a_flight.jpg?width=1600",
+    "imageAttribution": "Hindustan Aeronautics Limited · GODL-India",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Prachand_during_a_flight.jpg"
   },
   {
     "id": "insv-kaundinya",
