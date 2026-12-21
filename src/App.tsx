@@ -209,7 +209,8 @@ const signal = {
 
 function PlatformRegister() {
   const [category, setCategory] = useState("all");
-  const [items, setItems] = useState<PlatformRegisterItem[]>([]);\n  const [inventoryError, setInventoryError] = useState<string | null>(null);
+  const [items, setItems] = useState<PlatformRegisterItem[]>([]);
+  const [inventoryError, setInventoryError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); const section = sessionStorage.getItem("raksha-search-section"); if (saved && (section === "Platform classes" || section === "Reference equipment catalogue")) { setQuery(saved); sessionStorage.removeItem("raksha-search-query"); sessionStorage.removeItem("raksha-search-target"); sessionStorage.removeItem("raksha-search-section"); } }, []);
   const visibleItems = items.filter((item) => [item.className,item.platform,item.category,item.service,item.origin,item.status,item.role,item.futureOrders].join(" ").toLowerCase().includes(query.toLowerCase()));
@@ -260,7 +261,8 @@ function PlatformRegister() {
         <label className="command-search"><Search size={15}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search platform, class, service or role"/></label>
         <strong className="inventory-count">{visibleItems.length} class records</strong>
       </div>
-      {inventoryError && <div role="alert" style={{ margin: "12px 0", padding: "12px 14px", border: "1px solid rgba(190, 100, 100, .45)", borderRadius: "8px", color: "var(--text)", background: "rgba(190, 100, 100, .08)" }}>Platform inventory could not be loaded: {inventoryError}</div>}\n      <div className="class-table-wrap">
+      {inventoryError && <div role="alert" style={{ margin: "12px 0", padding: "12px 14px", border: "1px solid rgba(190, 100, 100, .45)", borderRadius: "8px", color: "var(--text)", background: "rgba(190, 100, 100, .08)" }}>Platform inventory could not be loaded: {inventoryError}</div>}
+      <div className="class-table-wrap">
         <table className="class-table platform-register-table">
           <thead>
             <tr>
