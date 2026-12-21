@@ -25,3 +25,47 @@
 .airshow-stage .stage-label{z-index:4}
 @media(max-width:850px){.aircraft-render.aircraft-photo{height:300px}}
 @media(max-width:560px){.aircraft-render.aircraft-photo{height:240px}}
+
+
+/* Sourced aircraft gallery and accessible profile pop-out */
+.airshow-stage .aircraft-render.aircraft-photo{
+  appearance:none;border:0;padding:24px;background:transparent;cursor:zoom-in;
+  width:min(94%,920px);height:clamp(260px,32vw,440px);z-index:3;
+}
+.airshow-stage .aircraft-photo img{object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 20px 22px rgba(0,0,0,.28))}
+.stage-open-profile{
+  position:absolute;z-index:5;right:22px;bottom:58px;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,255,255,.5);background:rgba(7,20,29,.78);color:#fff;
+  padding:9px 12px;font:9px "DM Mono";letter-spacing:.08em;cursor:pointer;
+}
+.airshow-sources{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px clamp(20px,4vw,52px) 0;padding-top:14px;border-top:1px solid rgba(210,225,230,.15);color:#8298a2;font:9px "DM Mono";letter-spacing:.06em}
+.airshow-sources a{color:#e0b16b;text-decoration:underline;text-underline-offset:3px}
+.airshow-sources a svg{vertical-align:middle}
+.aircraft-profile-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(2,9,15,.82);backdrop-filter:blur(8px)}
+.aircraft-profile-modal{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);width:min(1040px,100%);max-height:min(86vh,760px);overflow:auto;background:#0c1a25;border:1px solid rgba(185,211,223,.3);box-shadow:0 28px 90px rgba(0,0,0,.55)}
+.aircraft-profile-close{position:absolute;top:14px;right:14px;z-index:4;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);background:rgba(5,16,24,.82);color:#fff;cursor:pointer}
+.aircraft-profile-image{display:grid;place-items:center;min-height:390px;padding:28px;background:radial-gradient(ellipse at center,#38576c,#142a3a 68%,#0c1a25)}
+.aircraft-profile-image img{display:block;width:100%;max-height:500px;object-fit:contain}
+.aircraft-profile-content{padding:clamp(24px,4vw,44px);align-self:center}
+.aircraft-profile-content h3{margin:12px 0 5px;color:#edf3f4;font:600 clamp(28px,4vw,42px)/1.05 "Space Grotesk"}
+.aircraft-profile-role{color:#d9aa69;font:10px "DM Mono";letter-spacing:.08em}
+.aircraft-profile-content p{margin:20px 0;color:#a8bac2;font-size:13px;line-height:1.8}
+.aircraft-profile-specs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.aircraft-profile-specs>div{display:grid;gap:7px;padding:12px 0;border-bottom:1px solid rgba(210,225,230,.15)}
+.aircraft-profile-specs span{color:#8298a2;font:8px "DM Mono";letter-spacing:.1em}
+.aircraft-profile-specs b{color:#e2e9eb;font:11px "DM Mono"}
+.aircraft-profile-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+.aircraft-profile-links a{display:inline-flex;align-items:center;gap:6px;color:#e0b16b;font:9px "DM Mono";letter-spacing:.06em;text-decoration:none}
+.aircraft-profile-links a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .aircraft-profile-modal{grid-template-columns:1fr;max-height:90vh}
+ .aircraft-profile-image{min-height:230px;max-height:300px}
+ .aircraft-profile-image img{max-height:250px}
+ .aircraft-profile-content{padding:24px}
+ .stage-open-profile{right:12px;bottom:48px;font-size:8px}
+}
+@media(max-width:560px){
+ .airshow-sources{flex-direction:column}
+ .aircraft-profile-backdrop{padding:10px}
+ .aircraft-profile-specs{grid-template-columns:1fr 1fr}
+}
