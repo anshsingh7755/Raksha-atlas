@@ -1,0 +1,110 @@
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import { apiGet } from "../../services/api";
+import "./aircraft-fleet-register.css";
+
+type AircraftRecord = {
+  id: string; service: string; category: string; platform: string;
+  quantity: number | null; quantityStatus: string; originCountry?: string;
+  procurementYear?: number | null; inductedYear?: number | null; role?: string;
+  definition?: string; confidence?: string; verificationStatus?: string;
+  sourceId?: string; sourceUrl?: string; imageUrl?: string;
+  imageAttribution?: string; imageAttributionUrl?: string;
+  technicalProfile?: Record<string,string>; dataLimitations?: string;
+  asOfDate?: string; rollupTreatment?: string; rollupReason?: string;
+};
+
+const aircraftPattern = /aircraft|fighter|trainer|helicopter|aerial refuell|tanker|awacs|aew&c|early warning|uav|ucav|rpas|pseudo-satellite|maritime patrol|reconnaissance aircraft/i;
+const statusLabel = (value: string) => value.replace(/_/g," ").replace(/\b\w/g, c => c.toUpperCase());
+const statusClass = (value: string) => /service/i.test(value) ? "current" : /order|production|contract/i.test(value) ? "ordered" : /planned|pipeline|development|aon|tender/i.test(value) ? "future" : "reported";
+
+export default function AircraftFleetRegister() {
+  const [records,setRecords] = useState<AircraftRecord[]>([]);
+  const [loading,setLoading] = useState(true);
+  const [error,setError] = useState("");
+  const [query,setQuery] = useState("");
+  const [status,setStatus] = useState("All stages");
+  const [selected,setSelected] = useState<AircraftRecord|null>(null);
+
+  useEffect(() => {
+    let active = true;
+    apiGet<{items?:AircraftRecord[]}>("/api/inventory?service=Air%20Force")
+      .then(result => { if(active) setRecords(result.items ?? []); })
+      .catch(reason => { if(active) setError(reason instanceof Error ? reason.message : "Aircraft register unavailable."); })
+      .finally(() => { if(active) setLoading(false); });
+    return () => { active = false; };
+  },[]);
+
+  const aircraft = useMemo(() => records.filter(item =>
+    aircraftPattern.test([item.category,item.platform,item.role || ""].join(" "))
+  ),[records]);
+  const visible = useMemo(() => aircraft.filter(item =>
+    (status === "All stages" || (status === "Operational" ? /in_service/i.test(item.quantityStatus) :
+      status === "Ordered / production" ? /ordered|production/i.test(item.quantityStatus) :
+      /planned|pipeline|development|aon|tender/i.test(item.quantityStatus))) &&
+    [item.platform,item.category,item.role,item.originCountry,item.definition,item.sourceId].join(" ").toLowerCase().includes(query.toLowerCase())
+  ).sort((a,b) => a.platform.localeCompare(b.platform)),[aircraft,status,query]);
+
+  const totals = useMemo(() => ({
+    operational: aircraft.filter(x => /in_service/i.test(x.quantityStatus)).length,
+    contracted: aircraft.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
+    pipeline: aircraft.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
+  }),[aircraft]);
+
+  return <section className="aircraft-register-section">
+    <div className="aircraft-register-heading">
+      <div><span className="aircraft-register-kicker">INDIAN AIR FORCE / PUBLIC REGISTER</span><h3>Aircraft & <em>aviation systems</em></h3>
+      <p>Platform-level records from the shared inventory. Operational, contracted and proposed entries remain separate; duplicate source rows are not silently added together.</p></div>
+      <div className="aircraft-register-count"><b>{loading ? "—" : aircraft.length}</b><span>source records</span></div>
+    </div>
+    <div className="aircraft-register-stats">
+      <div><b>{loading ? "—" : totals.operational}</b><span>Operational records</span></div>
+      <div><b>{loading ? "—" : totals.contracted}</b><span>Ordered / production</span></div>
+      <div><b>{loading ? "—" : totals.pipeline}</b><span>Pipeline records</span></div>
+    </div>
+    <div className="aircraft-register-toolbar">
+      <label><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search aircraft, role, source…" /></label>
+      <select value={status} onChange={e=>setStatus(e.target.value)} aria-label="Filter aircraft lifecycle"><option>All stages</option><option>Operational</option><option>Ordered / production</option><option>Planned / pipeline</option></select>
+      <span>{visible.length} records</span>
+    </div>
+    {error && <p className="aircraft-register-error">{error}</p>}
+    {loading ? <p className="aircraft-register-empty">Loading aircraft records…</p> : <div className="aircraft-register-list">
+      {visible.map(item => <button type="button" className="aircraft-register-row" key={item.id} onClick={()=>setSelected(item)}>
+        <span className="aircraft-register-row-main"><b>{item.platform}</b><small>{item.category} · {item.role || "Role not stated"}</small></span>
+        <span className={"aircraft-register-status "+statusClass(item.quantityStatus)}>{statusLabel(item.quantityStatus)}</span>
+        <span className="aircraft-register-quantity"><b>{item.quantity ?? "—"}</b><small>{item.quantity == null ? "not stated" : "source quantity"}</small></span>
+        <ArrowUpRight size={15}/>
+      </button>)}
+      {!visible.length && <p className="aircraft-register-empty">No aircraft records match these filters.</p>}
+    </div>}
+    {selected && <div className="aircraft-register-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}>
+      <section className="aircraft-register-dossier" role="dialog" aria-modal="true" aria-labelledby="aircraft-dossier-title">
+        <button className="aircraft-register-close" type="button" onClick={()=>setSelected(null)} aria-label="Close aircraft dossier"><X size={19}/></button>
+        {selected.imageUrl && <div className="aircraft-register-image"><img src={selected.imageUrl} alt={selected.platform}/></div>}
+        <div className="aircraft-register-dossier-body">
+          <span className="aircraft-register-kicker">AIRCRAFT DOSSIER / {selected.id}</span><h3 id="aircraft-dossier-title">{selected.platform}</h3>
+          <p>{selected.definition || "No descriptive source note is available for this record."}</p>
+          <div className="aircraft-register-dossier-facts">
+            <div><span>Lifecycle</span><b>{statusLabel(selected.quantityStatus)}</b></div>
+            <div><span>Quantity</span><b>{selected.quantity ?? "Not stated"}</b></div>
+            <div><span>Category</span><b>{selected.category}</b></div>
+            <div><span>Origin</span><b>{selected.originCountry || "Not stated"}</b></div>
+            <div><span>Procurement year</span><b>{selected.procurementYear ?? "Not stated"}</b></div>
+            <div><span>Induction year</span><b>{selected.inductedYear ?? "Not stated"}</b></div>
+            <div><span>Verification</span><b>{statusLabel(selected.verificationStatus || "not stated")}</b></div>
+            <div><span>Confidence</span><b>{statusLabel(selected.confidence || "not stated")}</b></div>
+            <div><span>As of</span><b>{selected.asOfDate || "Not stated"}</b></div>
+            <div><span>Source ID</span><b>{selected.sourceId || "Not assigned"}</b></div>
+          </div>
+          {selected.technicalProfile && <div className="aircraft-register-technical"><h4>Technical profile</h4><div>{Object.entries(selected.technicalProfile).map(([key,value])=><div key={key}><span>{statusLabel(key)}</span><b>{value}</b></div>)}</div></div>}
+          {selected.dataLimitations && <p className="aircraft-register-limitation"><b>Data limitation:</b> {selected.dataLimitations}</p>}
+          {selected.rollupReason && <p className="aircraft-register-limitation"><b>Roll-up treatment:</b> {selected.rollupReason}</p>}
+          <div className="aircraft-register-source-links">
+            {selected.sourceUrl && <a href={selected.sourceUrl} target="_blank" rel="noreferrer">OPEN PRIMARY / REGISTER SOURCE <ArrowUpRight size={13}/></a>}
+            {selected.imageAttributionUrl && <a href={selected.imageAttributionUrl} target="_blank" rel="noreferrer">IMAGE CREDIT: {selected.imageAttribution || "Attribution record"} <ArrowUpRight size={13}/></a>}
+          </div>
+        </div>
+      </section>
+    </div>}
+  </section>;
+}
