@@ -120,3 +120,15 @@ test("Air Force aircraft register is source-driven and preserves lifecycle and e
   assert.match(register, /selected\.quantity \?\? "Not stated"/);
   assert.match(catalogue, /service === "Air Force" && mode === "inventory" && <AircraftFleetRegister \/>/);
 });
+
+test("Navy fleet register is sourced from the Navy inventory and exposes ship and submarine dossiers", () => {
+  const register = fs.readFileSync(path.join(root, "src/features/navy/MaritimeFleetRegister.tsx"), "utf8");
+  const catalogue = fs.readFileSync(path.join(root, "src/features/catalogue/DefenceCatalogue.tsx"), "utf8");
+  assert.match(register, /apiGet<\{items\?:MaritimeRecord\[\]\}>\("\/api\/inventory\?service=Navy"\)/);
+  assert.match(register, /carrier\|destroyer\|frigate\|corvette\|submarine/);
+  assert.match(register, /technicalProfile/);
+  assert.match(register, /verificationStatus/);
+  assert.match(register, /sourceUrl/);
+  assert.match(register, /displacementTonnes|commissioningYear/);
+  assert.match(catalogue, /service === "Navy" && mode === "inventory" && <MaritimeFleetRegister \/>/);
+});
