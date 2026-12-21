@@ -41,6 +41,12 @@
 - Added expandable structured profiles to the Air & Naval Bases directory. Supplied rows expose the source designation, installation type, establishment year, runway count where applicable, aircraft/vessel association strings, verification state and data limitations.
 - Existing public-source records retain their source links. The source register remains separate from the mapped city-reference dataset; no unverified coordinates are plotted.
 
+### Installation directory filtering and resilience — 22 December 2026
+
+- Added independent filters for Aviation, Naval and Public directory records, plus Verified / Unverified status.
+- The public directory and supplied source register now load with independent settled results. If one endpoint fails, the other dataset still renders and the error identifies the unavailable source.
+- Summary totals now distinguish supplied rows from public-directory records and count verified public records separately. Search remains across names, places, roles, commands, types and source association fields.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
