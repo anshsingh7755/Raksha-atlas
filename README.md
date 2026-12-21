@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Normalized platform importer (2026-12-22):** added `npm run db:import:platforms` for a conservative dry-run plan from `server/platform-register.json`; it maps platform/variant/category/source/lifecycle data, preserves unknown quantities as `NULL`, and blocks ambiguous source/category mappings. `--apply` is explicit, transactional, and requires preflight checks against existing database source IDs. No import has been applied.
+
 - **Database migration CI gate (2026-12-22):** CI now runs the Spring Boot integration suite against disposable PostgreSQL via Testcontainers before the existing Node tests/build; added an integration assertion that Flyway V5 applies and creates all normalized defence tables plus the 62 seeded categories. Runtime CI result pending.
 
 Raksha Atlas is a public-information project for exploring Indian defence equipment, programmes, procurement, timelines, news and related organizational references. It aims to make information easier to navigate while keeping sources, evidence quality and uncertainty visible.
