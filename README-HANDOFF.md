@@ -18,6 +18,15 @@
 
 ## Current position — 22 December 2026
 
+### Importer source-resolution QA — 22 December 2026
+
+- Inspected all 16 platform-register source links against the 183 registered source records. Exact article URLs are not consistently stored; the previous resolver rejected article URLs when several sources shared a publisher host, including PIB.
+- Updated `resolveSource`: exact URL match remains preferred; otherwise a same-host registered homepage is accepted only when it is unique. Multiple non-root source records on the same host remain blocked; no arbitrary first-match fallback.
+- Added regression tests for unique publisher-root matching and ambiguous same-host rejection.
+- Commits: `f000393` (resolver), `bb8c2bc` (tests). CI result pending.
+- This is a source-mapping correctness fix only. It does not assert that every source claim is independently verified, and no database writes or production changes were made.
+
+
 ### Next milestone — normalized platform import planner — 22 December 2026
 
 - Added `scripts/import-normalized-platform-register.mjs` and `npm run db:import:platforms`.
