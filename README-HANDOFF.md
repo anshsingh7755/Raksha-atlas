@@ -1,12 +1,12 @@
 # Raksha Atlas — Living Project Handoff
 
-> **Last documentation update: 29 November 2026**  
+> **Last documentation update: 22 December 2026**  
 > **Repository:** `anshsingh7755/Raksha-atlas`  
-> **Active branch:** `work/vercel-api-adaptation`  
-> **Latest confirmed GitHub HEAD at handoff preparation:** `2fef0993f52aed9b7f13503f6cf28681c0ff6305`  
+> **Active branch:** `work/inventory-programmes-bases-redesign`  
+> **Latest confirmed GitHub HEAD at handoff preparation:** `42863881543e5721d479b027bd27c29b6eb0e495`  
 > **Purpose of this file:** the authoritative restart point for a new ChatGPT conversation. Read this file, then inspect the actual Git branch/status before editing code.
 
-## Current position — 29 November 2026
+## Current position — 22 December 2026
 
 The project is in **Phase 0 product completion / visual refinement**, while Phases 1–10 remain the controlled longer-term migration and production roadmap. The current active application is still the root **React + TypeScript + Vite frontend** with the **Node.js API**. The Next.js and Spring Boot implementations are migration candidates/scaffolds; they have not replaced the active Vite/Node request path.
 
@@ -52,6 +52,15 @@ The TypeScript newline correction was also committed as `1b8e46f` earlier in thi
 6. Validate all text contrast and remove any remaining light-theme/white cards that conflict with the approved dark-blue-only theme.
 7. Expand command references only from attributable public sources; clearly separate operational commands, training commands, joint commands, agencies and proposed structures.
 8. Record exact validation output and update this handoff after each meaningful committed change.
+
+## Latest UI changes — 22 December 2026
+
+- Inventory: removed hardcoded Tejas / AMCA / IMRH promotional cards; replaced platform cards with a responsive, expandable equipment table. Each row opens role, manufacturer, procurement year, confidence, range/endurance availability, technical profile, limitations and source details. Ordered quantities use green styling; retirement/phase-out red appears only when the source status explicitly says so.
+- Programmes: moved the naval/space procurement ledger out of Theatre Atlas and into the Programmes page. It filters by service and keeps proposal, AoN, contract, construction and delivery records separate.
+- Bases: added selectable Air Force and Navy public-reference directories inside Inventory. They appear only after selecting the matching service and opening Base directory. Current unit-level aircraft assignments are deliberately not displayed; runway / ICAO fields remain unfilled unless independently verified.
+- Theatre Atlas: removed only the procurement panel and its extra procurement requests. The map, layout, map controls, state selection, range profiles and scenario interactions are retained. Recheck visually to confirm no regression.
+- Data limitation: the new base directory is an initial curated subset (26 Air Force stations and 16 naval establishments), not a verified exhaustive national list. Do not describe it as all 82 air bases. Some records rely on public secondary directories; strengthen primary-source verification before production publication.
+- Validation: source updates were committed on `work/inventory-programmes-bases-redesign`; a local npm build, tests, Docker run and browser review have **not** been executed from this environment. Do not claim the website is running or deployment is complete.
 
 ## Repository and architecture reference
 
