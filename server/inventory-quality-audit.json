@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Defence inventory data-quality audit",
+  "asOf": "2026-12-22",
+  "scope": "Static review of server/inventory.json. This audit flags source-record relationships; it does not independently verify underlying claims or alter inventory facts.",
+  "summary": {
+    "records": 365,
+    "duplicateIds": 0,
+    "exactPlatformNameGroups": 4,
+    "recordsInExactNameGroups": 8,
+    "reportedVerificationRecords": 181,
+    "officialVerificationRecords": 154,
+    "verifiedRecords": 26,
+    "unverifiedRecords": 4,
+    "recordsMissingId": 0,
+    "recordsMissingPlatform": 0,
+    "recordsMissingSourceReference": 0,
+    "recordsMissingAsOfDate": 0
+  },
+  "duplicateGroups": [
+    {
+      "key": "tata-kestrel",
+      "classification": "Conflicting lifecycle claims",
+      "ids": [
+        "tata-kestrel",
+        "tata-kestrel-active-wiki"
+      ],
+      "treatment": "Keep both source records visible and separate. The first is a low-confidence planned/development record; the second is a secondary-source claim of 15 in service. Do not sum or promote either claim without primary-source confirmation.",
+      "action": "Needs primary-source review"
+    },
+    {
+      "key": "htt40",
+      "classification": "Same platform; programme quantity vs unquantified official schedule",
+      "ids": [
+        "htt40-iaf",
+        "htt40-70-iaf-wiki"
+      ],
+      "treatment": "Keep the official Ministry annual-report programme record and the secondary-source 70-aircraft ordered quantity distinct. Do not merge 70 into the official record until the primary contract source confirms the quantity and current contract scope.",
+      "action": "Primary source preferred; quantity cross-check"
+    },
+    {
+      "key": "mq9b-contract",
+      "classification": "Duplicate procurement record",
+      "ids": [
+        "mq9b-tri-service",
+        "mq9b-triservice-contract-2024"
+      ],
+      "treatment": "Use mq9b-tri-service as the canonical contract row; retain the second row for provenance but mark it excluded from roll-ups.",
+      "action": "Existing rollup exclusion present"
+    },
+    {
+      "key": "su30mki-contract",
+      "classification": "Duplicate procurement record",
+      "ids": [
+        "su30mki-additional-contract",
+        "su30mki-12-contract-2024"
+      ],
+      "treatment": "Use su30mki-additional-contract as the canonical PIB-linked contract row; retain the second row for provenance but mark it excluded from roll-ups.",
+      "action": "Existing rollup exclusion present"
+    }
+  ],
+  "normalizationRules": [
+    "Do not merge records solely because platform names match.",
+    "Keep platform/class inventory, individual hulls, variants, programmes, contracts, ammunition and procurement milestones as separate record types.",
+    "Do not add contract quantities to in-service totals or programme totals to individual asset rows.",
+    "Where duplicate procurement records describe the same contract, retain one canonical roll-up row and mark corroborating duplicates excluded while preserving provenance.",
+    "Where lifecycle or quantity claims conflict, preserve both with explicit source-quality and conflict flags until a primary source resolves them.",
+    "Keep reported, official, verified and unverified source labels distinct; verification is not inferred from platform familiarity.",
+    "Unknown values remain null or unstated; never infer operational readiness, current serviceability, deployment, stockpiles or delivery."
+  ],
+  "reviewNotes": [
+    "Four exact-name groups require manual reconciliation; no duplicate IDs were found.",
+    "189 records use reported verification status, so source-quality review should prioritize primary-source confirmation rather than bulk promotion.",
+    "All 365 records have an ID, platform name, source reference and as-of date in this snapshot.",
+    "Service domains include Army, Navy, Air Force, Joint, Cyber, Intelligence and Space; preserve non-service domains rather than coercing them into one of the three armed services."
+  ],
+  "primarySourceVerification": {
+    "asOf": "2026-12-22",
+    "confirmedRecords": [
+      "ins-arighaat",
+      "ins-kalvari",
+      "ins-khanderi",
+      "ins-karanj",
+      "ins-vela",
+      "ins-vagir",
+      "ins-vagsheer",
+      "ins-tushil"
+    ],
+    "sources": [
+      {
+        "id": "pib-p75-submarine-commissioning-2025",
+        "name": "PIB / Ministry of Defence — Project 75 submarine commissioning milestones",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
+      },
+      {
+        "id": "pib-ins-arighaat-commissioning-2024",
+        "name": "PIB / Ministry of Defence — INS Arighaat commissioning",
+        "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2049870&lang=2&reg=48"
+      },
+      {
+        "id": "pib-ins-tushil-commissioning-2024",
+        "name": "PIB / Ministry of Defence — INS Tushil commissioning",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088180&lang=1&reg=6"
+      }
+    ],
+    "scope": "Primary-source confirmation of commissioning/platform identity only. Does not validate readiness, availability, patrol status, deployment, classified characteristics or inventory totals.",
+    "notPromoted": [
+      "ins-arihan",
+      "ins-aridhaman",
+      "pinaka-mbrl-wiki",
+      "tejas-mk1-iaf"
+    ],
+    "notes": [
+      "Six Project 75 submarine commissioning milestones confirmed by official PIB/MoD source.",
+      "INS Arighaat commissioning confirmed by official PIB/MoD release.",
+      "INS Tushil commissioning confirmed by official PIB/MoD year-end review.",
+      "Other records remain at their existing evidence status unless the specific claim is independently supported."
+    ]
+  }
+}

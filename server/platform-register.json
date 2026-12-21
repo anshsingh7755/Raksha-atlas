@@ -11,8 +11,9 @@
     "status": "in_service",
     "futureOrders": "No additional boats counted in this baseline.",
     "role": "Anti-submarine warfare and coastal escort",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/INS_Arnala_%28P68%29_at_sea.jpg/250px-INS_Arnala_%28P68%29_at_sea.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_corvettes_of_the_Indian_Navy"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_corvettes_of_the_Indian_Navy",
+    "imageReviewNote": "The prior image showed a different ship class; image withheld pending exact-class attribution."
   },
   {
     "category": "Corvettes",
@@ -26,8 +27,9 @@
     "status": "in_service",
     "futureOrders": "No additional boats counted in this baseline.",
     "role": "Anti-surface warfare",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/INS_Arnala_%28P68%29_at_sea.jpg/250px-INS_Arnala_%28P68%29_at_sea.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_corvettes_of_the_Indian_Navy"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_corvettes_of_the_Indian_Navy",
+    "imageReviewNote": "The prior image showed a different ship class; image withheld pending exact-class attribution."
   },
   {
     "category": "Corvettes",
@@ -41,8 +43,9 @@
     "status": "in_service",
     "futureOrders": "Legacy class; no new order counted.",
     "role": "Coastal anti-ship warfare",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/INS_Arnala_%28P68%29_at_sea.jpg/250px-INS_Arnala_%28P68%29_at_sea.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_corvettes_of_the_Indian_Navy"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_corvettes_of_the_Indian_Navy",
+    "imageReviewNote": "The prior image showed a different ship class; image withheld pending exact-class attribution."
   },
   {
     "category": "Destroyers",
@@ -71,8 +74,9 @@
     "status": "in_service",
     "futureOrders": "No additional ships counted in this class baseline.",
     "role": "Stealth multi-role destroyer",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Visakhapatnam_%28D66%29_-_P15B_destroyer_of_Indian_Navy_during_sea_trials.jpg/330px-Visakhapatnam_%28D66%29_-_P15B_destroyer_of_Indian_Navy_during_sea_trials.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Kolkata-class_destroyer"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kolkata-class_destroyer",
+    "imageReviewNote": "The prior image was a generic destroyer image and was not confirmed as a Kolkata-class ship."
   },
   {
     "category": "Fighter aircraft",
@@ -86,8 +90,9 @@
     "status": "in_service",
     "futureOrders": "Additional and replacement orders vary by contract; no unverified total shown.",
     "role": "Long-range air-superiority and strike",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/IAF_Jaguar.jpg/250px-IAF_Jaguar.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "imageReviewNote": "The prior image depicted a Jaguar, not a Su-30MKI; use the platform-specific catalogue reference instead."
   },
   {
     "category": "Fighter aircraft",
@@ -101,8 +106,9 @@
     "status": "in_service",
     "futureOrders": "Future MRFA proposals are not merged into the commissioned count.",
     "role": "Multirole combat aircraft",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Mikoyan-Gurevich_MiG-29UPG_Fulcrum%2C_India_-_Air_Force_JP7677166.jpg/250px-Mikoyan-Gurevich_MiG-29UPG_Fulcrum%2C_India_-_Air_Force_JP7677166.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "imageReviewNote": "The prior image depicted a MiG-29, not a Rafale; use the platform-specific catalogue reference instead."
   },
   {
     "category": "Fighter aircraft",
@@ -116,8 +122,9 @@
     "status": "in_service",
     "futureOrders": "Tejas Mk1A orders are tracked separately in the procurement ledger.",
     "role": "Light multirole fighter",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/IAF_Jaguar.jpg/250px-IAF_Jaguar.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Tejas_Mk1"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tejas_Mk1",
+    "imageReviewNote": "The prior image depicted a Jaguar, not a Tejas; use the platform-specific catalogue reference instead."
   },
   {
     "category": "Tanks",
@@ -131,8 +138,9 @@
     "status": "in_service",
     "futureOrders": "Additional orders and licensed production are tracked by contract, not merged here.",
     "role": "Main battle tank",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Arjun_MK1A_field_trials.jpg/330px-Arjun_MK1A_field_trials.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "imageReviewNote": "The prior image depicted an Arjun tank, not a T-90."
   },
   {
     "category": "Tanks",
@@ -146,8 +154,9 @@
     "status": "in_service",
     "futureOrders": "Modernisation and retirement status varies by fleet segment.",
     "role": "Main battle tank",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Arjun_MK1A_field_trials.jpg/330px-Arjun_MK1A_field_trials.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "imageReviewNote": "The prior image depicted an Arjun tank, not a T-72."
   },
   {
     "category": "Tanks",
@@ -206,8 +215,9 @@
     "status": "in_service",
     "futureOrders": "Production and regiment-level quantities require dated contract evidence.",
     "role": "155 mm towed artillery",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/M777_howitzer_rear.jpg/330px-M777_howitzer_rear.jpg",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Dhanush_(howitzer)"
+    "imageUrl": "",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Dhanush_(howitzer)",
+    "imageReviewNote": "The prior image depicted an M777 howitzer, not Dhanush."
   },
   {
     "id": "tejas-mk1a-fighter-register",

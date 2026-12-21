@@ -340,6 +340,7 @@ async function refresh({ includeMonitor = true } = {}) {
         error: error.message || "monitored source sync failed",
       };
     }
+  await storeReady;
   const data = await loadData();
   data.lastRefreshAttemptAt = attemptedAt;
   data.lastRefreshResult = {
@@ -602,7 +603,7 @@ async function runScheduledHourly() {
   }
 }
 
-const server = createServer(async (request, response) => {
+export async function handleRequest(request, response) {
   if (request.method === "OPTIONS") {
     response.writeHead(204, {
       "Access-Control-Allow-Origin":
@@ -619,6 +620,16 @@ const server = createServer(async (request, response) => {
     request.url || "/",
     `http://${request.headers.host || "localhost"}`,
   );
+  if (
+    process.env.VERCEL === "1" &&
+    ["POST", "PATCH", "DELETE"].includes(request.method)
+  ) {
+    send(response, 503, {
+      error: "Write and AI endpoints are temporarily disabled in the Vercel read-only deployment until persistent storage and owner authentication are configured.",
+    });
+    return;
+  }
+
   if (
     ["POST", "PATCH", "DELETE"].includes(request.method) &&
     url.pathname !== "/api/chat" &&
@@ -637,6 +648,7 @@ const server = createServer(async (request, response) => {
     }
   }
 
+  await storeReady;
   const data = await loadData();
 
   if (request.method === "GET" && url.pathname === "/") {
@@ -1178,6 +1190,51 @@ const server = createServer(async (request, response) => {
     });
     return;
   }
+  if (request.method === "GET" && url.pathname === "/api/installations") {
+    const register = JSON.parse(readFileSync(join(root, "installation-source-register.json"), "utf8"));
+    const service = (url.searchParams.get("service") || "").trim().toLowerCase();
+    const type = (url.searchParams.get("type") || "").trim().toLowerCase();
+    const query = (url.searchParams.get("q") || "").trim().toLowerCase();
+    const records = [
+      ...(register.airbases || []).map((item) => ({ ...item, installationDomain: "aviation" })),
+      ...(register.navalInstallations || []).map((item) => ({ ...item, installationDomain: "naval" })),
+    ];
+    const items = records.filter((item) => {
+      const searchable = [item.name, item.city, item.state, item.operator, item.installationDomain, item.serviceClassification, item.installationType, item.sourceClassification].filter(Boolean).join(" ").toLowerCase();
+      return (!service || searchable.includes(service)) &&
+        (!type || [item.installationDomain, item.installationType, item.serviceClassification, item.sourceClassification].filter(Boolean).join(" ").toLowerCase().includes(type)) &&
+        (!query || searchable.includes(query));
+    });
+    send(response, 200, {
+      items,
+      count: items.length,
+      totals: { aviation: register.airbases?.length ?? 0, naval: register.navalInstallations?.length ?? 0 },
+      filters: { service: service || null, type: type || null, q: query || null },
+      asOf: register.asOf,
+      coordinatePolicy: register.coordinatePolicy,
+      dataPolicy: "Source rows are preserved as supplied and remain unverified until independently corroborated. Null coordinates are intentional; these records are not map-ready.",
+    });
+    return;
+  }
+  if (request.method === "GET" && url.pathname.startsWith("/api/installations/")) {
+    const id = decodeURIComponent(url.pathname.slice("/api/installations/".length));
+    const register = JSON.parse(readFileSync(join(root, "installation-source-register.json"), "utf8"));
+    const item = [...(register.airbases || []), ...(register.navalInstallations || [])].find((entry) => entry.id === id);
+    if (!item) { send(response, 404, { error: "Installation not found" }); return; }
+    send(response, 200, { item, asOf: register.asOf, coordinatePolicy: register.coordinatePolicy });
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/api/bases") {
+    const register = JSON.parse(readFileSync(join(root, "bases.json"), "utf8"));
+    const service = url.searchParams.get("service");
+    const query = (url.searchParams.get("q") || "").trim().toLowerCase();
+    const items = (register.records || []).filter((item) =>
+      (!service || service === "all" || item.service === service) &&
+      (!query || [item.name,item.city,item.state,item.role,item.command].join(" ").toLowerCase().includes(query)),
+    );
+    send(response, 200, { items, count: items.length, asOf: register.asOf, scope: register.scope });
+    return;
+  }
   if (request.method === "GET" && url.pathname === "/api/commands") {
     const register = JSON.parse(readFileSync(join(root, "commands.json"), "utf8"));
     const service = url.searchParams.get("service");
@@ -1646,8 +1703,12 @@ const server = createServer(async (request, response) => {
     return;
   }
   send(response, 404, { error: "not found" });
-});
+}
 
+export default handleRequest;
+
+if (process.env.VERCEL !== "1") {
+const server = createServer(handleRequest);
 const apiHost =
   process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 await storeReady;
@@ -1665,3 +1726,4 @@ startScheduler({
   runDaily: () => refresh({ includeMonitor: false }),
   onError: (error) => console.error("Scheduled job failed:", error.message || error),
 });
+}

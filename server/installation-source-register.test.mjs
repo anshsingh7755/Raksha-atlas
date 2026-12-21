@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const data=JSON.parse(fs.readFileSync(path.join(root,"server/installation-source-register.json"),"utf8"));
+test("preserves all 82 supplied aviation installation rows and source ordering",()=>{assert.equal(data.airbases.length,82);assert.deepEqual(data.airbases.map(x=>x.sequence),Array.from({length:82},(_,i)=>i+1));assert.equal(data.airbases[0].name,"Adampur AFS");assert.equal(data.airbases[81].name,"Yelahanka AFS");});
+test("preserves all 15 supplied naval installation rows",()=>{assert.equal(data.navalInstallations.length,15);assert.equal(data.navalInstallations[10].name,"INS Varsha");assert.equal(data.navalInstallations[10].installationType,"planned_submarine_base");assert.equal(data.navalInstallations[13].name,"Naval Dockyard Mumbai");});
+test("unknown source values remain null and no facility coordinates are fabricated",()=>{const awantipur=data.airbases.find(x=>x.name==="Awantipur AFS");assert.equal(awantipur.sourceEstablishedYear,null);assert.equal(awantipur.sourceRunwayCount,1);assert.equal(data.airbases.every(x=>x.coordinates===null),true);assert.equal(data.navalInstallations.every(x=>x.coordinates===null),true);assert.equal(data.airbases.every(x=>x.verificationStatus==="unverified"),true);});
+test("source aircraft association suffixes are preserved without invented aircraft names",()=>{assert.equal(data.airbases.find(x=>x.name==="Agra AFS").sourceAssociatedAircraft,"An-32 +2");assert.equal(data.airbases.find(x=>x.name==="INS Hansa").sourceAssociatedAircraft,"MiG-29K +3");});

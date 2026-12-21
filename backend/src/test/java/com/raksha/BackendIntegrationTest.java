@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -44,12 +45,39 @@ class BackendIntegrationTest {
     @Autowired
     WebApplicationContext context;
 
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
     MockMvc mvc;
 
     @BeforeEach
     void setUpMockMvc() {
         mvc = MockMvcBuilders.webAppContextSetup(context)
                 .apply(SecurityMockMvcConfigurers.springSecurity()).build();
+    }
+
+    @Test
+    void flywayAppliesNormalizedDefenceSchemaAndSeedCategories() {
+        Integer migrationCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM flyway_schema_history WHERE version = '5' AND success = TRUE",
+                Integer.class);
+        org.junit.jupiter.api.Assertions.assertEquals(1, migrationCount,
+                "Flyway V5 must be applied successfully");
+
+        for (String table : List.of("defence_services", "equipment_categories", "equipment_platforms",
+                "equipment_variants", "equipment_media", "defence_evidence", "inventory_ledger_events",
+                "programme_milestones", "defence_engines", "defence_installations",
+                "defence_installation_sources")) {
+            Integer exists = jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name = ?",
+                    Integer.class, table);
+            org.junit.jupiter.api.Assertions.assertEquals(1, exists, table + " must exist after V5");
+        }
+
+        Integer categoryCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM equipment_categories", Integer.class);
+        org.junit.jupiter.api.Assertions.assertEquals(62, categoryCount,
+                "V5 must seed the documented 62 initial equipment categories");
     }
 
     @Test
