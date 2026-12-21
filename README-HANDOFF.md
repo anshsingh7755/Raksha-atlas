@@ -22,10 +22,10 @@
 
 - Added `scripts/import-normalized-platform-register.mjs` and `npm run db:import:platforms`.
 - Default execution is read-only dry-run. It maps the 16-row platform register to normalized platform and variant IDs, service/category IDs, registered sources, lifecycle events and evidence payloads.
-- Unknown quantities remain `NULL`; a lifecycle ledger event is planned only when a source register supplies an integer quantity. No readiness or deployment inference is made.
+- Unknown quantities remain `NULL`; a lifecycle ledger event is planned only when a source register supplies an integer quantity. Year-only induction values remain year-only in the capability profile (no fabricated 1 January dates), and the ledger does not invent an as-of date. No readiness or deployment inference is made.
 - Ambiguous/unregistered sources, unknown categories, unsupported lifecycle states and duplicate normalized keys block `--apply`. Apply mode additionally verifies referenced source IDs exist in the database, then writes within one transaction.
-- Added unit tests for successful mappings, null quantities, blocked ambiguous mappings and duplicate normalized keys in `scripts/import-normalized-platform-register.test.mjs`.
-- Commits: `b2eb182` (planner/importer), `dcec0fb` (tests), `bd97d8b` (database source preflight), plus package/docs updates.
+- Added unit tests for successful mappings, null quantities, blocked ambiguous mappings and duplicate normalized keys in `scripts/import-normalized-platform-register.test.mjs`. CI initially exposed a duplicate-key check bug; the key now detects repeated canonical platform IDs, and the follow-up run is pending.
+- Commits: `b2eb182` (planner/importer), `dcec0fb` (tests), `bd97d8b` (database source preflight), `18781df` (canonical duplicate detection), `9bc17a3` (database source existence check), `f3eb97d` (date precision), plus package/docs updates.
 - **No database writes were executed.** The next gate is CI plus a real dry-run report against the checked-in JSON registers and a disposable migrated PostgreSQL database. Review blocked mappings before considering `--apply`.
 
 
