@@ -92,17 +92,21 @@ export default function DefenceCatalogue() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([
-      apiGet<{ items?: InventoryItem[] }>("/api/inventory"),
-      apiGet<{ items?: ProcurementItem[] }>("/api/future-procurement"),
-    ]).then(([catalog, pipeline]) => {
+    const load = async () => {
+      const [catalogResult, pipelineResult] = await Promise.allSettled([
+        apiGet<{ items?: InventoryItem[] }>("/api/inventory"),
+        apiGet<{ items?: ProcurementItem[] }>("/api/future-procurement"),
+      ]);
       if (!alive) return;
-      setInventory(catalog.items ?? []);
-      setProcurement(pipeline.items ?? []);
-    }).catch((reason: unknown) => {
-      if (!alive) return;
-      setError(reason instanceof Error ? reason.message : "Catalogue data is unavailable.");
-    }).finally(() => { if (alive) setLoading(false); });
+      const errors: string[] = [];
+      if (catalogResult.status === "fulfilled") setInventory(catalogResult.value.items ?? []);
+      else errors.push("Inventory: " + (catalogResult.reason instanceof Error ? catalogResult.reason.message : "unavailable"));
+      if (pipelineResult.status === "fulfilled") setProcurement(pipelineResult.value.items ?? []);
+      else errors.push("Procurement: " + (pipelineResult.reason instanceof Error ? pipelineResult.reason.message : "unavailable"));
+      setError(errors.join(" · "));
+      setLoading(false);
+    };
+    void load();
     return () => { alive = false; };
   }, []);
 
