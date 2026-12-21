@@ -46,9 +46,9 @@ export default function MaritimeFleetRegister() {
   ).sort((a,b) => a.platform.localeCompare(b.platform)),[fleetRecords,status,query]);
 
   const totals = useMemo(() => ({
-    operational: aircraft.filter(x => /in_service/i.test(x.quantityStatus)).length,
-    contracted: aircraft.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
-    pipeline: aircraft.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
+    operational: fleetRecords.filter(x => /in_service/i.test(x.quantityStatus)).length,
+    contracted: fleetRecords.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
+    pipeline: fleetRecords.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
   }),[fleetRecords]);
 
   return <section className="maritime-register-section">
