@@ -54,6 +54,7 @@ export default function DefenceCatalogue() {
   const [procurement, setProcurement] = useState<ProcurementItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -71,14 +72,16 @@ export default function DefenceCatalogue() {
     return () => { alive = false; };
   }, []);
 
-  const categories = useMemo(() => ["All categories", ...new Set(inventory.filter(x => service === "All" || x.service.toLowerCase() === service.toLowerCase()).map(x => x.category).filter(Boolean).sort())], [inventory, service]);
+  const categoryOrder = ["Fighter aircraft","AEW&C / AWACS","AEW&C aircraft","Aerial refuelling","Transport aircraft","Trainer aircraft","Helicopter","Attack helicopter","Maritime patrol aircraft","Reconnaissance aircraft","UAV","Aircraft carrier","Destroyer","Frigate","Corvette","Submarine","Amphibious ship","Patrol vessel","Tank","Tracked IFV","Artillery","Towed artillery","Rocket artillery","Air defence missile system","Air defence radar","Missile","Radar","Small arms"];
+  const categoryRank = (value: string) => { const i = categoryOrder.findIndex(x => x.toLowerCase() === value.toLowerCase()); return i < 0 ? 999 : i; };
+  const categories = useMemo(() => ["All categories", ...new Set(inventory.filter(x => service === "All" || x.service.toLowerCase() === service.toLowerCase()).map(x => x.category).filter(Boolean))].sort((a,b) => a === "All categories" ? -1 : b === "All categories" ? 1 : categoryRank(a)-categoryRank(b) || a.localeCompare(b)), [inventory, service]);
   const statuses = useMemo(() => ["All statuses", ...new Set(inventory.map(x => x.quantityStatus).filter(Boolean).sort())], [inventory]);
   const visibleInventory = useMemo(() => inventory.filter(item =>
     (service === "All" || item.service.toLowerCase() === service.toLowerCase()) &&
     (category === "All categories" || item.category === category) &&
     (status === "All statuses" || item.quantityStatus === status) &&
     (!query || [item.platform,item.category,item.service,item.role,item.variant || "",item.manufacturer || "",item.originCountry,item.capabilitySummary || ""].join(" ").toLowerCase().includes(query.toLowerCase()))
-  ), [inventory, service, category, status, query]);
+  ).sort((a,b) => categoryRank(a.category)-categoryRank(b.category) || a.platform.localeCompare(b.platform)), [inventory, service, category, status, query]);
   const visibleProcurement = useMemo(() => procurement.filter(item =>
     (service === "All" || item.service.toLowerCase() === service.toLowerCase()) &&
     (!query || [item.system,item.service,item.stage,item.notes,item.deliveryWindow].join(" ").toLowerCase().includes(query.toLowerCase()))
@@ -172,7 +175,7 @@ export default function DefenceCatalogue() {
             <div><span>Inducted</span><strong>{item.inductedYear || "—"}</strong></div>
           </div>
           <div className="platform-card-bottom"><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span><span>{item.confidence} confidence</span>{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Evidence <ArrowUpRight size={12}/></a>}</div>
-          {(item.role || item.technicalProfile || item.dataLimitations) && <details className="platform-more"><summary>Role & technical details</summary><p><b>Role:</b> {item.role || "Not stated"}</p>{item.technicalProfile && <div>{Object.entries(item.technicalProfile).map(([key,value]) => <span key={key}><b>{label(key)}:</b> {value}</span>)}</div>}{item.dataLimitations && <p>{item.dataLimitations}</p>}</details>}
+          <button type="button" className="platform-open-profile" onClick={() => setSelectedItem(item)}>Open platform profile <ArrowUpRight size={13}/></button>
         </div>
       </article>)}
     </div> : <div className="catalogue-procurement-grid">
@@ -185,6 +188,19 @@ export default function DefenceCatalogue() {
     </div>}
     {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
     {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
+    {selectedItem && <div className="platform-profile-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedItem(null); }}>
+      <section className="platform-profile-modal" role="dialog" aria-modal="true" aria-labelledby="platform-profile-title">
+        <button type="button" className="platform-profile-close" onClick={() => setSelectedItem(null)} aria-label="Close platform profile">×</button>
+        <div className="platform-profile-visual">{imageForPlatform(selectedItem) ? <img src={imageForPlatform(selectedItem)} alt={selectedItem.platform} referrerPolicy="no-referrer"/> : <Crosshair size={54}/>}<span>{selectedItem.service} / {selectedItem.category}</span></div>
+        <div className="platform-profile-body"><span className="catalogue-eyebrow">PLATFORM PROFILE / PUBLIC RECORD</span><h2 id="platform-profile-title">{selectedItem.platform}</h2>
+          <p>{selectedItem.capabilitySummary || selectedItem.definition || "Public platform record."}</p>
+          <div className="platform-profile-stats"><div><span>Listed quantity</span><strong>{selectedItem.quantity == null ? "Not stated" : selectedItem.quantity.toLocaleString("en-IN")}</strong></div><div><span>Lifecycle</span><strong>{label(selectedItem.quantityStatus)}</strong></div><div><span>Inducted</span><strong>{selectedItem.inductedYear || "Not stated"}</strong></div><div><span>Origin</span><strong>{selectedItem.originCountry || "Not stated"}</strong></div><div><span>Manufacturer</span><strong>{selectedItem.manufacturer || selectedItem.technicalProfile?.manufacturer || "Not stated"}</strong></div><div><span>Role</span><strong>{selectedItem.role || "Not stated"}</strong></div></div>
+          {selectedItem.technicalProfile && <><h3>Technical profile</h3><div className="platform-profile-tech">{Object.entries(selectedItem.technicalProfile).map(([key,value]) => <div key={key}><span>{label(key)}</span><strong>{String(value)}</strong></div>)}</div></>}
+          <div className="platform-profile-evidence"><span className={"catalogue-verification " + statusTone(selectedItem.verificationStatus)}>{label(selectedItem.verificationStatus)} · {selectedItem.confidence} confidence</span><span>As of {selectedItem.asOfDate || "date not stated"}</span>{selectedItem.sourceUrl && <a href={selectedItem.sourceUrl} target="_blank" rel="noreferrer">Open evidence source <ArrowUpRight size={13}/></a>}</div>
+          {selectedItem.dataLimitations && <p className="platform-profile-limitation">{selectedItem.dataLimitations}</p>}
+        </div>
+      </section>
+    </div>}
     <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
   </section>;
 }
