@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Database migration CI gate (2026-12-22):** CI now runs the Spring Boot integration suite against disposable PostgreSQL via Testcontainers before the existing Node tests/build; added an integration assertion that Flyway V5 applies and creates all normalized defence tables plus the 62 seeded categories. Runtime CI result pending.
+
 Raksha Atlas is a public-information project for exploring Indian defence equipment, programmes, procurement, timelines, news and related organizational references. It aims to make information easier to navigate while keeping sources, evidence quality and uncertainty visible.
 
 > **Project handoff:** This README is a concise project overview. For detailed implementation status, validation gaps and next steps, read [README-HANDOFF.md](README-HANDOFF.md) and the [delivery roadmap](docs/roadmap/README.md). Check the current Git branch and worktree before relying on any status summary.
