@@ -34,15 +34,29 @@ const slug = (value) => String(value ?? "")
 
 function resolveSource(url, sources) {
   if (!url) return null;
+  let requested;
+  try { requested = new URL(url); } catch { return null; }
+  const normalizeHost = (value) => value.hostname.toLowerCase().replace(/^www\\./, "");
   const exact = sources.filter((source) => source.url === url);
   if (exact.length === 1) return exact[0];
-  let host;
-  try { host = new URL(url).hostname.replace(/^www\./, ""); } catch { return null; }
-  const matches = sources.filter((source) => {
-    try { return new URL(source.url).hostname.replace(/^www\./, "") === host; }
-    catch { return false; }
+
+  const hostMatches = sources.filter((source) => {
+    try {
+      const candidate = new URL(source.url);
+      return normalizeHost(candidate) === normalizeHost(requested);
+    } catch { return false; }
   });
-  return matches.length === 1 ? matches[0] : null;
+  if (hostMatches.length === 1) return hostMatches[0];
+
+  // When a claim links to a specific article but the registry stores only
+  // the publisher homepage, use that homepage only if it is unique.
+  const roots = hostMatches.filter((source) => {
+    try {
+      const candidate = new URL(source.url);
+      return candidate.pathname === "/" && !candidate.search && !candidate.hash;
+    } catch { return false; }
+  });
+  return roots.length === 1 ? roots[0] : null;
 }
 
 export function buildPlan(platforms, sources, categories) {
