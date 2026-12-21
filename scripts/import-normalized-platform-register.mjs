@@ -59,7 +59,7 @@ export function buildPlan(platforms, sources, categories) {
       || [...categoryIds].find((id) => id === `${slug(serviceId)}-${slug(record.category)}`)
       || null;
     const source = resolveSource(record.sourceUrl, sources);
-    const duplicateKey = `${platformId}|${variantId}`;
+    const duplicateKey = platformId;
     const rowIssues = [];
 
     if (!serviceId) rowIssues.push(`Unknown service: ${record.service}`);
