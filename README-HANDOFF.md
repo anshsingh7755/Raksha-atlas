@@ -280,6 +280,16 @@ On 25 Nov 2026, local Docker output showed:
 
 That successful check preceded the latest frontend and documentation restructuring. Reconfirm runtime after path changes before declaring the new layout fully validated.
 
+
+
+### Inventory-to-platform reconciliation report (22 December 2026)
+
+- Added `scripts/reconcile-inventory-register.mjs` and tests; run with `npm run db:reconcile:inventory`.
+- Input snapshot: 365 inventory rows across Army, Navy, Air Force and other public-data groupings; 16 platform-register rows. These are source-record counts, not equipment totals.
+- Matching is deliberately strict: normalized service + platform/class name only. Unmatched and duplicate-key candidates remain review items; no fuzzy matching, quantity aggregation, confidence upgrades or database writes occur.
+- Report retains quantity, lifecycle/status, confidence, verification, source ID and as-of date per inventory row.
+- Next: inspect the report output and prepare a curated alias/evidence reconciliation queue; do not expand the canonical register by copying ambiguous reference-catalogue rows.
+
 ## Current position and next work
 
 **Current focus (22 December 2026):** complete the normalized defence data backfill and browser verification without interrupting the active Vite / Node application. The earlier repository-restructuring note below is historical and must not override the current structure confirmed in the audit.
