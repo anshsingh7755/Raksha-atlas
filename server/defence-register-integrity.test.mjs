@@ -168,3 +168,18 @@ test("Inventory quality audit documents source conflicts without silently mergin
   assert.ok(audit.normalizationRules.some(rule => /Do not merge records solely/.test(rule)));
   assert.ok(audit.normalizationRules.some(rule => /Unknown values remain null/.test(rule)));
 });
+
+test("Primary-source submarine verification is linked to official source-register entries", () => {
+  const inventory = JSON.parse(fs.readFileSync(path.join(root, "server/inventory.json"), "utf8"));
+  const sources = JSON.parse(fs.readFileSync(path.join(root, "server/sources.json"), "utf8"));
+  const audit = JSON.parse(fs.readFileSync(path.join(root, "server/inventory-quality-audit.json"), "utf8"));
+  const verifiedIds = ["ins-kalvari","ins-khanderi","ins-karanj","ins-vela","ins-vagir","ins-vagsheer","ins-arighaat","ins-tushil"];
+  for (const id of verifiedIds) {
+    const record = inventory.find(item => item.id === id);
+    assert.equal(record?.verificationStatus, "official");
+    assert.ok(sources.some(source => source.id === record?.sourceId && source.official === true));
+    assert.ok(record?.sourceUrl);
+  }
+  assert.equal(audit.primarySourceVerification.confirmedRecords.length, 8);
+  assert.ok(audit.primarySourceVerification.notPromoted.includes("ins-aridhaman"));
+});
