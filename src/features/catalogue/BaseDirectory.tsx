@@ -27,7 +27,7 @@ const air:Base[] = [
  {id:"pathankot",name:"Pathankot Air Force Station",city:"Pathankot",state:"Punjab",role:"Air Force station",status:"Publicly listed",note:"Publicly identified station.",source:"https://www.bharat-rakshak.com/"},
  {id:"sirsa",name:"Sirsa Air Force Station",city:"Sirsa",state:"Haryana",role:"Air Force station",status:"Publicly listed",note:"Lok Sabha answer identifies Sirsa airport as owned by the Indian Air Force.",source:"https://sansad.in/"},
  {id:"srinagar",name:"Srinagar Air Force Station",city:"Srinagar",state:"Jammu and Kashmir",role:"Air Force station / civil airport",status:"Publicly listed",note:"Joint-use aerodrome reference.",source:"https://aim-india.aai.aero.in/eaip/"},
- {id:"sul ur",name:"Sulur Air Force Station",city:"Sulur",state:"Tamil Nadu",role:"Air Force station",status:"Publicly listed",note:"Publicly identified station.",source:"https://www.bharat-rakshak.com/"},
+ {id:"sulur",name:"Sulur Air Force Station",city:"Sulur",state:"Tamil Nadu",role:"Air Force station",status:"Publicly listed",note:"Publicly identified station.",source:"https://www.bharat-rakshak.com/"},
  {id:"tezpur",name:"Tezpur Air Force Station",city:"Tezpur",state:"Assam",role:"Air Force station",status:"Publicly listed",note:"Publicly identified station.",source:"https://www.bharat-rakshak.com/"}
 ];
 const navy:Base[] = [
@@ -45,7 +45,7 @@ const navy:Base[] = [
  {id:"varsha",name:"Project Varsha",city:"Rambilli region",state:"Andhra Pradesh",role:"Future naval infrastructure",status:"Under development / reported",note:"Approximate regional reference only; not represented as an operational base.",source:"https://sansad.nic.in/"},
  {id:"jatayu",name:"INS Jatayu",city:"Minicoy",state:"Lakshadweep",role:"Forward operating base",status:"Established",note:"Publicly announced naval establishment.",source:"https://nationalwarmemorial.org/Bharat/List_of_Indian_Navy_bases"},
  {id:"dweeprakshak",name:"INS Dweeprakshak",city:"Kavaratti",state:"Lakshadweep",role:"Logistics and maintenance support",status:"Established",note:"Southern Naval Command establishment.",source:"https://nationalwarmemorial.org/Bharat/List_of_Indian_Navy_bases"},
- {id:"chil ka",name:"INS Chilka",city:"Chilka",state:"Odisha",role:"Naval training establishment",status:"Established",note:"Training establishment.",source:"https://nationalwarmemorial.org/Bharat/List_of_Indian_Navy_bases"},
+ {id:"chilka",name:"INS Chilka",city:"Chilka",state:"Odisha",role:"Naval training establishment",status:"Established",note:"Training establishment.",source:"https://nationalwarmemorial.org/Bharat/List_of_Indian_Navy_bases"},
  {id:"mandovi",name:"INS Mandovi",city:"Panaji",state:"Goa",role:"Training establishment",status:"Established",note:"Training establishment.",source:"https://nationalwarmemorial.org/Bharat/List_of_Indian_Navy_bases"}
 ];
 export default function BaseDirectory({service}:{service:"Navy"|"Air Force"}){
