@@ -29,6 +29,13 @@
 - Added `server/installation-source-register.test.mjs` for 82/15 counts, source order, null preservation and association suffixes.
 - Existing `server/bases.json` and its 18 approximate-city Theatre Atlas markers are unchanged. Do not map the 97 source rows until locations and installation identities are independently verified.
 
+### Installation directory UI — 22 December 2026
+
+- Updated `src/features/bases/BasesDirectory.tsx` to load both `/api/bases` and `/api/installations`.
+- The directory now displays supplied aviation and naval source rows alongside the existing public city-reference records, with supplied runway counts, establishment years and aircraft/vessel association strings.
+- Source rows are explicitly labelled unverified and show location as awaiting verification. They are not plotted on Theatre Atlas because their coordinates remain null.
+- No existing city-reference markers were modified.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
