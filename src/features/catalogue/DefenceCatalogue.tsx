@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, PackageCheck } from "lucide-react";
 import { apiGet } from "../../services/api";
 import "./catalogue.css";
+import BaseDirectory from "./BaseDirectory";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -17,7 +18,7 @@ type ProcurementItem = {
   sourceUrl: string; notes: string;
 };
 type Service = "All" | "Army" | "Navy" | "Air Force";
-type Mode = "inventory" | "procurement";
+type Mode = "inventory" | "procurement" | "bases";
 
 const services: Array<{ name: Service; code: string; detail: string; icon: typeof Shield }> = [
   { name: "Army", code: "IA", detail: "Land systems · Mobility · Fires · Air defence", icon: Shield },
@@ -94,6 +95,7 @@ export default function DefenceCatalogue() {
         <div className="catalogue-hero-actions">
           <button className={mode === "inventory" ? "selected" : ""} onClick={() => setMode("inventory")}>Explore inventory <ArrowUpRight size={15}/></button>
           <button className={mode === "procurement" ? "selected" : ""} onClick={() => setMode("procurement")}>Future acquisitions <ArrowUpRight size={15}/></button>
+          {(service === "Navy" || service === "Air Force") && <button className={mode === "bases" ? "selected" : ""} onClick={() => setMode("bases")}>Base directory <ArrowUpRight size={15}/></button> }
         </div>
       </div>
       <div className="catalogue-hero-panel">
@@ -133,7 +135,7 @@ export default function DefenceCatalogue() {
       <strong>{loading ? "Loading catalogue…" : mode === "inventory" ? visibleInventory.length + " platforms" : visibleProcurement.length + " programmes"}</strong>
     </div>
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
-    {mode === "inventory" ? <div className="inventory-table-wrap"><table className="inventory-modern-table"><thead><tr><th>Equipment / image</th><th>Service</th><th>Origin</th><th>Inducted</th><th>Listed quantity</th><th>Lifecycle</th><th>Evidence</th></tr></thead><tbody>
+    {mode === "bases" ? <BaseDirectory service={service as "Navy" | "Air Force"} /> : mode === "inventory" ? <div className="inventory-table-wrap"><table className="inventory-modern-table"><thead><tr><th>Equipment / image</th><th>Service</th><th>Origin</th><th>Inducted</th><th>Listed quantity</th><th>Lifecycle</th><th>Evidence</th></tr></thead><tbody>
       {visibleInventory.map(item => { const retiring = /retir|phase.?out|withdraw/i.test(item.quantityStatus) || /retir|phase.?out|withdraw/i.test(item.retirementStatus || ""); const tone = retiring ? "retiring" : statusTone(item.quantityStatus); return <tr key={item.id}>
         <td><details className="inventory-row-detail"><summary><span className="inventory-thumb">{imageForPlatform(item) ? <img src={imageForPlatform(item)} alt="" loading="lazy"/> : <Crosshair size={20}/>}</span><span><strong>{item.platform}</strong><small>{item.category}{item.variant ? " · " + item.variant : ""}</small></span></summary>
           <div className="inventory-detail-panel"><p>{item.capabilitySummary || item.definition}</p><div className="inventory-detail-grid"><span><b>Role</b>{item.role || "Not stated"}</span><span><b>Manufacturer</b>{item.manufacturer || item.technicalProfile?.manufacturer || "Not stated"}</span><span><b>Procurement year</b>{item.procurementYear ?? "Not stated"}</span><span><b>Confidence</b>{item.confidence || "Not assessed"}</span></div>{item.technicalProfile && <dl>{Object.entries(item.technicalProfile).map(([key,value]) => <div key={key}><dt>{label(key)}</dt><dd>{value}</dd></div>)}</dl>}{item.dataLimitations && <p className="inventory-caveat">{item.dataLimitations}</p>}{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={12}/></a>}</div>
