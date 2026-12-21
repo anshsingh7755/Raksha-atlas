@@ -1190,6 +1190,40 @@ export async function handleRequest(request, response) {
     });
     return;
   }
+  if (request.method === "GET" && url.pathname === "/api/installations") {
+    const register = JSON.parse(readFileSync(join(root, "installation-source-register.json"), "utf8"));
+    const service = (url.searchParams.get("service") || "").trim().toLowerCase();
+    const type = (url.searchParams.get("type") || "").trim().toLowerCase();
+    const query = (url.searchParams.get("q") || "").trim().toLowerCase();
+    const records = [
+      ...(register.airbases || []).map((item) => ({ ...item, installationDomain: "aviation" })),
+      ...(register.navalInstallations || []).map((item) => ({ ...item, installationDomain: "naval" })),
+    ];
+    const items = records.filter((item) => {
+      const searchable = [item.name, item.city, item.state, item.operator, item.serviceClassification, item.installationType, item.sourceClassification].filter(Boolean).join(" ").toLowerCase();
+      return (!service || searchable.includes(service)) &&
+        (!type || String(item.installationType || item.serviceClassification).toLowerCase().includes(type)) &&
+        (!query || searchable.includes(query));
+    });
+    send(response, 200, {
+      items,
+      count: items.length,
+      totals: { aviation: register.airbases?.length ?? 0, naval: register.navalInstallations?.length ?? 0 },
+      filters: { service: service || null, type: type || null, q: query || null },
+      asOf: register.asOf,
+      coordinatePolicy: register.coordinatePolicy,
+      dataPolicy: "Source rows are preserved as supplied and remain unverified until independently corroborated. Null coordinates are intentional; these records are not map-ready.",
+    });
+    return;
+  }
+  if (request.method === "GET" && url.pathname.startsWith("/api/installations/")) {
+    const id = decodeURIComponent(url.pathname.slice("/api/installations/".length));
+    const register = JSON.parse(readFileSync(join(root, "installation-source-register.json"), "utf8"));
+    const item = [...(register.airbases || []), ...(register.navalInstallations || [])].find((entry) => entry.id === id);
+    if (!item) { send(response, 404, { error: "Installation not found" }); return; }
+    send(response, 200, { item, asOf: register.asOf, coordinatePolicy: register.coordinatePolicy });
+    return;
+  }
   if (request.method === "GET" && url.pathname === "/api/bases") {
     const register = JSON.parse(readFileSync(join(root, "bases.json"), "utf8"));
     const service = url.searchParams.get("service");
