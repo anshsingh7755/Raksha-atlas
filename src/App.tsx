@@ -43,6 +43,7 @@ import Documents from "./features/documents/Documents";
 import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
 import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
+import BasesDirectory from "./features/bases/BasesDirectory";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -54,6 +55,7 @@ type View =
   | "signals"
   | "sources"
   | "inventory"
+  | "bases"
   | "timeline"
   | "watch"
   | "pib"
@@ -1222,7 +1224,7 @@ function App({
 }) {
   const validViews: View[] = [
     "overview", "forces", "atlas", "programmes", "pipeline", "signals",
-    "sources", "inventory", "timeline", "watch", "pib", "register",
+    "sources", "inventory", "bases", "timeline", "watch", "pib", "register",
     "history", "briefs", "documents",
   ];
   const resolvedInitialView = validViews.includes(initialView as View)
@@ -1509,6 +1511,7 @@ function App({
     ["overview", "Overview"],
     ["atlas", "Theatre Atlas"],
     ["inventory", "Inventory"],
+    ["bases", "Air & Naval Bases"],
     ["programmes", "Programmes"],
     ["signals", "Articles"],
     ["briefs", "Briefs"],
@@ -1847,6 +1850,7 @@ function App({
             </section>
           </>
         )}
+        {activeView === "bases" && <BasesDirectory />}
         {activeView === "programmes" && <Programmes />}
         {activeView === "pipeline" && <Pipeline />}
         {activeView === "signals" && <Signals articles={articles} sources={sourceRegistry} onReview={() => navigate("sources")} />}
