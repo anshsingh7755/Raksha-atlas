@@ -50,7 +50,7 @@ export default function BasesDirectory() {
   const airForceCount = records.filter(x => x.service === "Air Force").length;
   const navyCount = records.filter(x => x.service === "Navy").length;
   const officialCount = records.filter(x => x.verificationStatus === "official").length;
-  const lastUpdated = records.map(x => x.asOfDate).filter(Boolean).sort().at(-1);
+  const lastUpdated = records.map(x => x.asOfDate).filter(Boolean).sort().slice(-1)[0];
 
   return <section className="page-section bases-directory">
     <div className="page-hero">
