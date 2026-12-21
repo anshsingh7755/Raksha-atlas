@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Reconciliation review quality (2026-12-22):** distinguishes exact class/name matches from individual INS-to-class candidates; flags quantity and lifecycle disagreements without overwriting either source. Report remains read-only; regression tests cover each classification.
+
 - **Reconciliation normalization QA:** corrected escaped regex handling for `INS` prefixes and trailing `class`; strict matching now recognizes 9 of 365 inventory rows against the 16-row register. Added regression coverage; this is a name-match count, not a verified completeness score.
 
 - **Inventory reconciliation report (2026-12-22):** added `npm run db:reconcile:inventory` to compare the 365-row inventory with the 16-row platform register using exact normalized service/name keys. The report preserves quantities and evidence, flags unmatched/ambiguous rows, and performs no database writes.
