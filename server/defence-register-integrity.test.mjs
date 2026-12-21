@@ -62,3 +62,22 @@ test("naval and space procurement is presented in the Programmes section", () =>
   assert.match(programmes, /future-procurement\?service=Space/);
   assert.match(programmes, /NAVAL \/ SPACE ACQUISITION PIPELINE/);
 });
+
+test("platform register never publishes an image flagged as mismatched", () => {
+  const platforms = readJson("server/platform-register.json");
+  const reviewed = platforms.filter((platform) => platform.imageReviewNote);
+  assert.ok(reviewed.length >= 10, "known image mismatches should remain documented");
+  for (const platform of reviewed) {
+    assert.equal(platform.imageUrl, "", platform.className + " must not reuse a mismatched image");
+    assert.match(platform.imageReviewNote, /prior image|image was/i);
+  }
+});
+
+test("inventory directory exposes accessible grid/list and category collapse controls", () => {
+  const catalogue = fs.readFileSync(path.join(root, "src/features/catalogue/DefenceCatalogue.tsx"), "utf8");
+  assert.match(catalogue, /aria-label="Catalogue layout"/);
+  assert.match(catalogue, /catalogue-card-list/);
+  assert.match(catalogue, /aria-expanded=\{!collapsed\}/);
+  assert.match(catalogue, /setSelectedItem\(item\)/);
+  assert.match(catalogue, /platform-profile-modal/);
+});
