@@ -1,3 +1,14 @@
+### Indian Army equipment dossier register — 22 December 2026
+
+- Added `src/features/army/ArmyEquipmentRegister.tsx` with responsive styling in `src/features/army/army-equipment-register.css`.
+- Uses the existing `GET /api/inventory?service=Army` endpoint and filters source records for tanks, armoured vehicles, IFVs/APCs, artillery, rocket systems, missiles, air defence, radars, counter-UAS/EW, mobility and logistics vehicles, engineering systems, UGVs, small arms/equipment and Army aviation.
+- Search and lifecycle filters retain source states; counts represent matching source records, not consolidated equipment totals. Historical, in-service, ordered, planned, AoN/RFI and trial entries are not silently merged.
+- Click-to-open dossier exposes quantity/status, category, role, origin, procurement/induction year, verification/confidence, source ID, technical-profile fields, data limitations, roll-up notes, source link and image attribution when present.
+- Unknown values remain unstated; the register does not infer inventory quantities or technical specifications.
+- Integrated into Catalogue → Army → Inventory and added static regression coverage.
+- Commits: `6a51294` (register), `7b17cf3` (summary selector fix), `7049b06` (styles), `37cdc91` (catalogue integration), `f8e7986` (labels/accessibility), `8eadc90` (regression coverage).
+- Validation intentionally deferred at the user's request. No build, test or browser result is claimed for this pass.
+
 ### Indian Navy fleet and submarine dossier register — 22 December 2026
 
 - Added `src/features/navy/MaritimeFleetRegister.tsx` and responsive styling in `src/features/navy/maritime-fleet-register.css`.
