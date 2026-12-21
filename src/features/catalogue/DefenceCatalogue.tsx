@@ -105,29 +105,7 @@ export default function DefenceCatalogue() {
       </div>
     </div>
 
-    <section className="catalogue-aerospace-feature" aria-label="Featured Indian aerospace programmes">
-      <div className="aerospace-feature-heading">
-        <span className="catalogue-eyebrow">FEATURED / INDIGENOUS AEROSPACE</span>
-        <h2>India’s next chapter <em>takes flight.</em></h2>
-        <p>Explore current platforms and future programme concepts. Images are illustrative and do not imply operational service.</p>
-      </div>
-      <div className="aerospace-feature-grid">
-        <a className="aerospace-feature-card tejas-feature" href="https://www.ddpmod.gov.in/en/resources/products/lca-tejas" target="_blank" rel="noreferrer">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/HAL_Tejas_%28LA-5018%29_of_Squadron_18_Flying_Bullets.jpg/1280px-HAL_Tejas_%28LA-5018%29_of_Squadron_18_Flying_Bullets.jpg" alt="HAL Tejas light combat aircraft in flight" loading="lazy"/>
-          <span className="aerospace-feature-meta">IN SERVICE / LIGHT COMBAT AIRCRAFT</span><strong>TEJAS</strong><small>Explore official platform details ↗</small>
-        </a>
-        <a className="aerospace-feature-card amca-feature" href="https://www.drdo.gov.in/" target="_blank" rel="noreferrer">
-          <img src="https://static.langimg.com/nbt/thumb/121518500/advanced-medium-combat-aircraft.jpg?height=1200&imgsize=169622&resizemode=75&width=1920" alt="AMCA programme aircraft concept display" loading="lazy"/>
-          <span className="aerospace-feature-meta">DEVELOPMENT PROGRAMME / STEALTH FIGHTER</span><strong>AMCA</strong><small>Programme concept imagery · DRDO ↗</small>
-        </a>
-        <a className="aerospace-feature-card imrh-feature" href="https://www.safran-group.com/pressroom/safran-hal-vont-creer-coentreprise-concevoir-produire-inde-moteurs-helicoptere-nouvelle-generation-2023-07-14" target="_blank" rel="noreferrer">
-          <img src="https://www.safran-group.com/sites/default/files/crops/highlight_news/public/node/2177529/2023-02/IMRH%C2%A9HAL.jpg?itok=BXw1Uyt6" alt="HAL Indian Multi Role Helicopter programme concept" loading="lazy"/>
-          <span className="aerospace-feature-meta">DEVELOPMENT PROGRAMME / MULTI-ROLE HELICOPTER</span><strong>IMRH</strong><small>HAL concept image · Safran ↗</small>
-        </a>
-      </div>
-    </section>
-
-    <div className="catalogue-statline">
+<div className="catalogue-statline">
       <div><span>CATALOGUE RECORDS</span><strong>{loading ? "—" : inventory.length.toLocaleString("en-IN")}</strong><small>Equipment entries</small></div>
       <div><span>ACQUISITION TRACKER</span><strong>{loading ? "—" : procurement.length.toLocaleString("en-IN")}</strong><small>Procurement entries</small></div>
       <div><span>FORCE COVERAGE</span><strong>03</strong><small>Army · Navy · Air Force</small></div>
@@ -155,35 +133,13 @@ export default function DefenceCatalogue() {
       <strong>{loading ? "Loading catalogue…" : mode === "inventory" ? visibleInventory.length + " platforms" : visibleProcurement.length + " programmes"}</strong>
     </div>
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
-    {mode === "inventory" ? <div className="catalogue-card-grid">
-      {visibleInventory.map(item => <article className="catalogue-platform-card" key={item.id}>
-        <div className="platform-card-visual">
-          {imageForPlatform(item) ? <img src={imageForPlatform(item)} alt={item.platform} loading="lazy" referrerPolicy="no-referrer"/> : <div className="platform-card-placeholder"><Crosshair size={38}/><span>{item.category}</span></div>}
-          <span className="platform-service">{item.service}</span><span className="platform-lifecycle">{label(item.quantityStatus)}</span>
-        </div>
-        <div className="platform-card-content">
-          <span className="platform-category">{item.category}{item.variant ? " / " + item.variant : ""}</span>
-          <h3>{item.platform}</h3>
-          <p>{item.capabilitySummary || item.definition}</p>
-          <div className="platform-facts">
-            <div><span>Quantity stated</span><strong>{item.quantity == null ? "Not stated" : item.quantity.toLocaleString("en-IN")}</strong></div>
-            <div><span>Origin</span><strong>{item.originCountry || "Not stated"}</strong></div>
-            <div><span>Manufacturer</span><strong>{item.manufacturer || (item.technicalProfile && item.technicalProfile.manufacturer) || "Not stated"}</strong></div>
-            <div><span>Inducted</span><strong>{item.inductedYear || "—"}</strong></div>
-          </div>
-          <div className="platform-card-bottom"><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span><span>{item.confidence} confidence</span>{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Evidence <ArrowUpRight size={12}/></a>}</div>
-          {(item.role || item.technicalProfile || item.dataLimitations) && <details className="platform-more"><summary>Role & technical details</summary><p><b>Role:</b> {item.role || "Not stated"}</p>{item.technicalProfile && <div>{Object.entries(item.technicalProfile).map(([key,value]) => <span key={key}><b>{label(key)}:</b> {value}</span>)}</div>}{item.dataLimitations && <p>{item.dataLimitations}</p>}</details>}
-        </div>
-      </article>)}
-    </div> : <div className="catalogue-procurement-grid">
-      {visibleProcurement.map(item => <article className="catalogue-programme-card" key={item.id}>
-        <div className="programme-card-top"><span>{item.service}</span><span className={"catalogue-verification " + statusTone(item.stage)}>{label(item.stage)}</span></div>
-        <PackageCheck size={26}/><h3>{item.system}</h3><p>{item.notes || "Publicly reported acquisition entry. Refer to the linked source for the latest milestone."}</p>
-        <div className="programme-card-facts"><div><span>Quantity</span><strong>{item.quantityText || "Not stated"}</strong></div><div><span>Milestone date</span><strong>{item.stageDate || "Not stated"}</strong></div><div><span>Delivery window</span><strong>{item.deliveryWindow || "Not stated"}</strong></div></div>
-        <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={13}/></a>
-      </article>)}
-    </div>}
-    {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
+    {mode === "inventory" ? <div className="inventory-table-wrap"><table className="inventory-modern-table"><thead><tr><th>Equipment / image</th><th>Service</th><th>Origin</th><th>Inducted</th><th>Listed quantity</th><th>Lifecycle</th><th>Evidence</th></tr></thead><tbody>
+      {visibleInventory.map(item => { const retiring = /retir|phase.?out|withdraw/i.test(item.quantityStatus) || /retir|phase.?out|withdraw/i.test(item.retirementStatus || ""); const tone = retiring ? "retiring" : statusTone(item.quantityStatus); return <tr key={item.id}>
+        <td><details className="inventory-row-detail"><summary><span className="inventory-thumb">{imageForPlatform(item) ? <img src={imageForPlatform(item)} alt="" loading="lazy"/> : <Crosshair size={20}/>}</span><span><strong>{item.platform}</strong><small>{item.category}{item.variant ? " · " + item.variant : ""}</small></span></summary>
+          <div className="inventory-detail-panel"><p>{item.capabilitySummary || item.definition}</p><div className="inventory-detail-grid"><span><b>Role</b>{item.role || "Not stated"}</span><span><b>Manufacturer</b>{item.manufacturer || item.technicalProfile?.manufacturer || "Not stated"}</span><span><b>Procurement year</b>{item.procurementYear ?? "Not stated"}</span><span><b>Confidence</b>{item.confidence || "Not assessed"}</span></div>{item.technicalProfile && <dl>{Object.entries(item.technicalProfile).map(([key,value]) => <div key={key}><dt>{label(key)}</dt><dd>{value}</dd></div>)}</dl>}{item.dataLimitations && <p className="inventory-caveat">{item.dataLimitations}</p>}{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={12}/></a>}</div>
+        </details></td><td>{item.service}</td><td>{item.originCountry || "—"}</td><td>{item.inductedYear || "—"}</td><td><strong className="inventory-quantity">{item.quantity == null ? "—" : item.quantity.toLocaleString("en-IN")}</strong>{item.orderedQuantity != null && <small className="inventory-ordered">+{item.orderedQuantity.toLocaleString("en-IN")} ordered</small>}</td><td><span className={"inventory-status " + tone}>{retiring ? "Phasing out" : label(item.quantityStatus)}</span></td><td><span className={"catalogue-verification " + statusTone(item.verificationStatus)}>{label(item.verificationStatus)}</span>{item.sourceUrl && <a className="inventory-source-link" href={item.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>}</td>
+      </tr>; })}
+    </tbody></table></div> : <div className="catalogue-procurement-grid">    {!loading && mode === "inventory" && visibleInventory.length === 0 && <div className="catalogue-empty">No equipment matches these filters. Try another service or category.</div>}
     {!loading && mode === "procurement" && visibleProcurement.length === 0 && <div className="catalogue-empty">No acquisition records match these filters.</div>}
     <div className="catalogue-data-note"><strong>How to read this catalogue</strong><p>Inventory entries describe publicly documented platforms; procurement entries describe acquisition milestones. Contract quantities are not delivered quantities, planned systems are not in-service fleets, and unknown figures remain unreported. Each entry retains a link to its source. Articles and news remain in their separate section.</p></div>
   </section>;
