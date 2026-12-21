@@ -4,6 +4,7 @@ import { apiGet } from "../../services/api";
 import "./catalogue.css";
 import AircraftFleetRegister from "../aircraft/AircraftFleetRegister";
 import MaritimeFleetRegister from "../navy/MaritimeFleetRegister";
+import ArmyEquipmentRegister from "../army/ArmyEquipmentRegister";
 
 type InventoryItem = {
   id: string; service: string; category: string; platform: string; quantity: number | null;
@@ -157,6 +158,7 @@ export default function DefenceCatalogue() {
   return <section className="defence-catalogue">
     {service === "Air Force" && mode === "inventory" && <AircraftFleetRegister />}
     {service === "Navy" && mode === "inventory" && <MaritimeFleetRegister />}
+    {service === "Army" && mode === "inventory" && <ArmyEquipmentRegister />}
     <div className="catalogue-masthead">
       <div className="catalogue-masthead-copy">
         <span className="catalogue-eyebrow"><i/> RAKSHA ATLAS · DEFENCE INDUSTRY & CAPABILITY DIRECTORY</span>
