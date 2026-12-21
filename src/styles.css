@@ -5937,3 +5937,11 @@ main#main-content table th,main#main-content table td{background:#0b0b0b!importa
 .theatre-procurement-grid>article>a{display:inline-flex;align-items:center;gap:4px;color:#d6ad66;font-size:9px;text-decoration:none}
 @media(max-width:900px){.theatre-procurement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.theatre-procurement-panel{padding:10px}.theatre-procurement-panel>header{align-items:flex-start;flex-direction:column}.theatre-procurement-grid{grid-template-columns:1fr}}
+
+
+/* Theatre Atlas public installation profile facts (city-level references only). */
+.theatre-base-profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0;padding:0}
+.theatre-base-profile-facts>div{min-width:0;padding:9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025)}
+.theatre-base-profile-facts dt{margin-bottom:5px;color:var(--muted);font:9px "DM Mono";letter-spacing:.06em;text-transform:uppercase}
+.theatre-base-profile-facts dd{margin:0;color:var(--text);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:520px){.theatre-base-profile-facts{grid-template-columns:1fr}}
