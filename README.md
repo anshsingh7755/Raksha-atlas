@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Installation profile interactions (2026-12-22):** each installation directory row now expands into a structured source profile showing designation, type, establishment, supplied runway/association values, verification state and limitations; public-directory entries retain their source links.
+
 - **Installation directory UI (2026-12-22):** the existing Air & Naval Bases page now loads the 82 aviation and 15 naval source rows alongside the existing 18 public city-reference entries. It displays supplied runway/year/association fields, preserves unknowns, and labels source rows unverified; no unverified coordinates are mapped.
 
 - **Military installation source register (2026-12-22):** imported all 82 supplied aviation-installation rows and 15 naval-installation rows into `server/installation-source-register.json`, preserving source values, unknowns and association suffixes. All remain explicitly unverified with null coordinates; no facility coordinates or missing aircraft names are inferred. Added read-only `GET /api/installations`, `GET /api/installations/:id`, and regression tests. Existing 18-record approximate-city Theatre Atlas register is unchanged.
