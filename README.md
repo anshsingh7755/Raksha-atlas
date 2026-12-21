@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Primary-source verification tranche (2026-12-22):** upgraded eight submarine/frigate commissioning records to official-source status using Ministry of Defence/PIB releases; operational readiness and availability remain explicitly unasserted.
+
 - **Inventory quality audit (2026-12-22):** added a source-preserving audit of 365 inventory rows, identifying four exact-name groups, two duplicate contract records already marked for exclusion, and two unresolved platform/lifecycle or quantity conflicts.
 
 - **Cross-service missiles & strategic systems register (2026-12-22):** added a source-driven directory for ballistic/cruise missiles, air-defence missiles, guided rockets, strategic delivery platforms and associated procurement records, with evidence and lifecycle dossiers.
