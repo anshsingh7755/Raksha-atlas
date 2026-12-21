@@ -7,6 +7,7 @@ type View =
   | "signals"
   | "sources"
   | "inventory"
+  | "bases"
   | "timeline"
   | "watch"
   | "pib"

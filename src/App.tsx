@@ -43,6 +43,7 @@ import Documents from "./features/documents/Documents";
 import Signals from "./features/signals/Signals";
 import Sources from "./features/sources/Sources";
 import DefenceCatalogue from "./features/catalogue/DefenceCatalogue";
+import BasesDirectory from "./features/bases/BasesDirectory";
 import type { RegistrySource, ReviewArticle } from "./features/sources/types";
 
 type View =
@@ -54,6 +55,7 @@ type View =
   | "signals"
   | "sources"
   | "inventory"
+  | "bases"
   | "timeline"
   | "watch"
   | "pib"
@@ -208,16 +210,24 @@ const signal = {
 function PlatformRegister() {
   const [category, setCategory] = useState("all");
   const [items, setItems] = useState<PlatformRegisterItem[]>([]);
+  const [inventoryError, setInventoryError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); const section = sessionStorage.getItem("raksha-search-section"); if (saved && (section === "Platform classes" || section === "Reference equipment catalogue")) { setQuery(saved); sessionStorage.removeItem("raksha-search-query"); sessionStorage.removeItem("raksha-search-target"); sessionStorage.removeItem("raksha-search-section"); } }, []);
   const visibleItems = items.filter((item) => [item.className,item.platform,item.category,item.service,item.origin,item.status,item.role,item.futureOrders].join(" ").toLowerCase().includes(query.toLowerCase()));
   useEffect(() => {
+    let active = true;
+    setInventoryError(null);
     fetchPlatformRegister(category)
-      .then(setItems)
+      .then((records) => {
+        if (active) setItems(records);
+      })
       .catch((error: unknown) => {
         console.error("Could not load platform register.", error);
+        if (!active) return;
         setItems([]);
+        setInventoryError(error instanceof Error ? error.message : "The platform register could not be loaded. Please retry.");
       });
+    return () => { active = false; };
   }, [category]);
   return (
     <section className="page-section">
@@ -251,6 +261,7 @@ function PlatformRegister() {
         <label className="command-search"><Search size={15}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search platform, class, service or role"/></label>
         <strong className="inventory-count">{visibleItems.length} class records</strong>
       </div>
+      {inventoryError && <div role="alert" style={{ margin: "12px 0", padding: "12px 14px", border: "1px solid rgba(190, 100, 100, .45)", borderRadius: "8px", color: "var(--text)", background: "rgba(190, 100, 100, .08)" }}>Platform inventory could not be loaded: {inventoryError}</div>}
       <div className="class-table-wrap">
         <table className="class-table platform-register-table">
           <thead>
@@ -1222,7 +1233,7 @@ function App({
 }) {
   const validViews: View[] = [
     "overview", "forces", "atlas", "programmes", "pipeline", "signals",
-    "sources", "inventory", "timeline", "watch", "pib", "register",
+    "sources", "inventory", "bases", "timeline", "watch", "pib", "register",
     "history", "briefs", "documents",
   ];
   const resolvedInitialView = validViews.includes(initialView as View)
@@ -1509,6 +1520,7 @@ function App({
     ["overview", "Overview"],
     ["atlas", "Theatre Atlas"],
     ["inventory", "Inventory"],
+    ["bases", "Air & Naval Bases"],
     ["programmes", "Programmes"],
     ["signals", "Articles"],
     ["briefs", "Briefs"],
@@ -1847,6 +1859,7 @@ function App({
             </section>
           </>
         )}
+        {activeView === "bases" && <BasesDirectory />}
         {activeView === "programmes" && <Programmes />}
         {activeView === "pipeline" && <Pipeline />}
         {activeView === "signals" && <Signals articles={articles} sources={sourceRegistry} onReview={() => navigate("sources")} />}

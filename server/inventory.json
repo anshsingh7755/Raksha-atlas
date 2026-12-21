@@ -15,7 +15,10 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-ins-vikrant-commission",
-    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Vikrant.jpg?width=1600",
+    "imageAttribution": "Aswin Krishna Poyil · CC BY-SA 4.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Vikrant.jpg"
   },
   {
     "id": "ins-vikramaditya",
@@ -50,7 +53,10 @@
     "definition": "Programme total: six submarines contracted. All six boats have been delivered/commissioned; this is a historical programme quantity, not six still awaiting delivery.",
     "confidence": "high",
     "verificationStatus": "official",
-    "sourceId": "indian-navy"
+    "sourceId": "indian-navy",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Kalvari%20(S21)%20at%20sea.jpg?width=1600",
+    "imageAttribution": "Indian Navy · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Kalvari_(S21)_at_sea.jpg"
   },
   {
     "id": "kolkata-destroyer-class",
@@ -114,13 +120,43 @@
     "procurementYear": 2021,
     "inductedYear": null,
     "role": "Light multirole fighter",
-    "asOfDate": "2026-11-04",
-    "definition": "Contracted single-seat fighters: 73 in the 2021 order plus 68 in the 2025 order. The combined 180-aircraft total also includes 39 twin-seat trainers; contract quantity is not delivery or induction.",
+    "asOfDate": "2026-12-22",
+    "definition": "141 single-seat Tejas Mk1A fighters contracted: 73 under the January 2021 contract plus 68 under the September 2025 contract. The separate 39 twin-seat trainers bring the combined Mk1A order to 180 aircraft. This is not the Tejas Mk2 programme.",
     "confidence": "high",
     "verificationStatus": "official",
-    "sourceId": "pib-tejas-contract-97",
+    "sourceId": "ddpmod-lca-tejas",
     "supportingSourceIds": [
       "pib-tejas-contract-83"
+    ],
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
+    "technicalProfile": {
+      "platformType": "Light multirole fighter",
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "designAgency": "Aeronautical Development Agency (DRDO)",
+      "engine": "GE F404-IN20",
+      "maxSpeed": "Mach 1.6",
+      "serviceCeiling": "50,000 ft",
+      "maxTakeoffMass": "13,500 kg",
+      "dimensions": "Length 13.2 m · span 8.2 m · height 4.4 m",
+      "hardpoints": "9",
+      "radar": "AESA radar (Mk1A configuration)",
+      "orderBreakdown": "73 fighters (2021) + 68 fighters (2025) = 141 single-seat fighters"
+    },
+    "dataLimitations": "The 39 twin-seat trainers are recorded separately. Do not describe the 180-aircraft Mk1A order as 180 fighters: it comprises 141 single-seat fighters and 39 trainers. Tejas Mk2 is a separate programme and is not included.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg",
+    "additionalSources": [
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1694844&lang=2&reg=48",
+        "sourceName": "PIB — first 83-aircraft contract, 2021",
+        "official": true
+      },
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
+        "sourceName": "PIB — second 97-aircraft contract, 2025",
+        "official": true
+      }
     ]
   },
   {
@@ -134,28 +170,45 @@
     "procurementYear": 1996,
     "inductedYear": 1997,
     "role": "Air superiority and multirole fighter",
-    "asOfDate": "2026-11-04",
+    "asOfDate": "2026-12-22",
     "definition": "Operational class record; exact current fleet quantity varies by reporting date and definition.",
     "confidence": "medium",
-    "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "verificationStatus": "reported",
+    "sourceId": "wikipedia-indian-armed-forces",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi_Su_30_MKI.jpg?width=1600",
+    "imageAttribution": "Sanil Nath · CC BY 4.0",
+    "dataLimitations": "Class-level record with no separate numeric quantity. A separate secondary-source row carries a 258-aircraft estimate; this class row is not added to it.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Sukhoi_Su_30_MKI.jpg"
   },
   {
     "id": "c-17-globemaster",
     "service": "Air Force",
     "category": "Transport aircraft",
     "platform": "C-17 Globemaster III",
-    "quantity": 11,
+    "quantity": 10,
     "quantityStatus": "in_service",
     "originCountry": "United States",
     "procurementYear": 2011,
     "inductedYear": 2013,
     "role": "Strategic airlift",
-    "asOfDate": "2026-11-04",
-    "definition": "Publicly documented fleet count; availability is not inferred.",
-    "confidence": "medium",
-    "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "asOfDate": "2026-12-22",
+    "definition": "The Indian Air Force procured ten C-17 Globemaster III aircraft. The Ministry of Defence confirmed the ten-aircraft acquisition and induction; 10 is the contract/induction fleet figure, not an availability or mission-ready count.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-c17-2013",
+    "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=3&relid=99048",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_C-17_Globemaster_III%2C_Indian_Air_Force.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Government Open Data License (India)",
+    "technicalProfile": {
+      "platformType": "Strategic heavy-lift transport aircraft",
+      "manufacturer": "Boeing",
+      "countryOfOrigin": "United States",
+      "crew": "3",
+      "payload": "About 75 tonnes (PIB)",
+      "unrefuelledRange": "About 2,400 nautical miles (PIB release, 2013)"
+    },
+    "dataLimitations": "Ten aircraft were procured; no current serviceability, readiness or aircraft-by-aircraft status is inferred.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Boeing_C-17_Globemaster_III,_Indian_Air_Force.jpg"
   },
   {
     "id": "il-78mki",
@@ -236,11 +289,16 @@
     "procurementYear": 2017,
     "inductedYear": 2020,
     "role": "Tracked self-propelled artillery",
-    "asOfDate": "2026-11-04",
-    "definition": "Publicly documented initial inducted quantity; additional procurement is reported separately.",
+    "asOfDate": "2026-10-27",
+    "definition": "Janes reports 100 K9 Vajra-T guns in service from the first order. The figure is a reported fleet count, not a readiness return.",
     "confidence": "medium",
-    "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "verificationStatus": "reported",
+    "sourceId": "wikipedia-indian-armed-forces",
+    "sourceUrl": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/indian-army-orders-100-additional-k9-howitzers",
+    "dataLimitations": "Current serviceability is not published. Do not infer that all 100 are mission-ready.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/K9%20Vajra-T%20in%202022.jpg?width=1600",
+    "imageAttribution": "Indian Army Southern Command · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:K9_Vajra-T_in_2022.jpg"
   },
   {
     "id": "dhanush-towed-artillery",
@@ -359,24 +417,38 @@
     "definition": "System-level record; launcher and missile round counts are not published as one authoritative total.",
     "confidence": "high",
     "verificationStatus": "verified",
-    "sourceId": "indian-navy"
+    "sourceId": "indian-navy",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20BrahMos%20missile%20fired%20from%20an%20upgraded%20modular%20launcher%20on%20INS%20Delhi%20on%2020%20April%202022%20-%201.jpg?width=1600",
+    "imageAttribution": "Indian Navy / Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:The_BrahMos_missile_fired_from_an_upgraded_modular_launcher_on_INS_Delhi_on_20_April_2022_-_1.jpg"
   },
   {
     "id": "netra-aewc",
     "service": "Air Force",
     "category": "AEW&C / AWACS",
     "platform": "Netra AEW&C",
-    "quantity": 2,
+    "quantity": 3,
     "quantityStatus": "in_service",
     "originCountry": "India",
     "procurementYear": 2012,
     "inductedYear": 2017,
     "role": "Airborne early warning and control",
-    "asOfDate": "2026-11-04",
-    "definition": "Publicly documented initial Netra fleet; programme expansion is tracked separately.",
-    "confidence": "medium",
-    "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "asOfDate": "2026-12-22",
+    "definition": "DRDO confirms three EMB-145 AEW&C aircraft were delivered to the IAF in IOC configuration. The Netra Mk1 fleet subsequently achieved FOC according to specialist reporting; the number here is aircraft delivered, not readiness.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "drdo-netra",
+    "sourceUrl": "https://drdo.gov.in/drdo/en/offerings/products/netra",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NetraAwacs.jpg?width=1600",
+    "imageAttribution": "Ministry of Defence, Government of India · Wikimedia Commons",
+    "technicalProfile": {
+      "platformType": "Airborne early warning and control aircraft",
+      "airframe": "Embraer EMB-145",
+      "missionSystem": "DRDO/CABS indigenous AEW&C mission suite",
+      "fleetQuantity": "3 delivered in IOC configuration (DRDO)"
+    },
+    "dataLimitations": "DRDO product page confirms three deliveries in IOC configuration. A separate secondary inventory table also lists three; that duplicate row is excluded from totals.",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:NetraAwacs.jpg"
   },
   {
     "id": "s400-triumf",
@@ -474,13 +546,34 @@
     "procurementYear": 2021,
     "inductedYear": null,
     "role": "Twin-seat conversion / training aircraft",
-    "asOfDate": "2026-11-04",
-    "definition": "Contracted trainers: 10 in the 2021 order plus 29 in the 2025 order. These are not single-seat fighters and are not counted as delivered.",
+    "asOfDate": "2026-12-22",
+    "definition": "39 twin-seat Tejas Mk1A trainers contracted: 10 under the January 2021 contract plus 29 under the September 2025 contract. Combined with 141 single-seat fighters, total Mk1A contracts equal 180 aircraft.",
     "confidence": "high",
     "verificationStatus": "official",
-    "sourceId": "pib-tejas-contract-97",
+    "sourceId": "ddpmod-lca-tejas",
     "supportingSourceIds": [
       "pib-tejas-contract-83"
+    ],
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
+    "technicalProfile": {
+      "platformType": "Twin-seat conversion trainer",
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "orderBreakdown": "10 trainers (2021) + 29 trainers (2025) = 39"
+    },
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg",
+    "additionalSources": [
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1694844&lang=2&reg=48",
+        "sourceName": "PIB — first 83-aircraft contract, 2021",
+        "official": true
+      },
+      {
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171108&lang=2&reg=3",
+        "sourceName": "PIB — second 97-aircraft contract, 2025",
+        "official": true
+      }
     ]
   },
   {
@@ -496,21 +589,24 @@
     "procurementYear": 2016,
     "inductedYear": 2020,
     "role": "Multirole fighter",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2026-12-22",
     "definition": "India contracted 36 Rafale aircraft for the Indian Air Force under the 2016 inter-governmental agreement. The fleet comprises single-seat and twin-seat variants; the contracted fleet quantity is not a readiness figure.",
     "capabilitySummary": "Twin-engine multirole combat aircraft used for air defence, interception and precision strike missions.",
     "technicalProfile": {
-      "platformType": "Combat aircraft",
-      "engineConfiguration": "Twin-engine",
-      "crew": "1 or 2 depending on variant",
+      "platformType": "Twin-engine multirole fighter",
       "manufacturer": "Dassault Aviation",
-      "countryOfOrigin": "France"
+      "countryOfOrigin": "France",
+      "contractQuantity": "36 aircraft",
+      "variants": "28 single-seat Rafale EH + 8 twin-seat Rafale DH"
     },
     "dataLimitations": "Contracted fleet quantity is shown; serviceability, squadron availability and deployment are not represented.",
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-rafale-iga-2016",
-    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1513011&lang=2&reg=48",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Air_Force_Rafale.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Indian_Air_Force_Rafale.jpg"
   },
   {
     "id": "mirage-2000-iaf",
@@ -641,20 +737,25 @@
     "procurementYear": 2021,
     "inductedYear": null,
     "role": "Tactical transport aircraft",
-    "asOfDate": "2026-11-23",
-    "definition": "India contracted 56 C-295 aircraft to replace the legacy Avro transport fleet. The programme includes aircraft built in Spain and an industrial production line in India; the contract total must not be read as delivered aircraft.",
+    "asOfDate": "2026-12-22",
+    "definition": "56 C-295MW aircraft contracted for the IAF: 16 to be delivered in flyaway condition from Spain and 40 to be manufactured in India. The contracted quantity is not the number currently in service.",
     "capabilitySummary": "Twin-turboprop tactical transport aircraft for personnel, cargo and logistics support.",
     "technicalProfile": {
-      "platformType": "Military transport aircraft",
-      "engineConfiguration": "Twin turboprop engines",
+      "platformType": "Medium tactical transport aircraft",
       "manufacturer": "Airbus Defence and Space",
-      "countryOfOrigin": "Spain / India"
+      "engineConfiguration": "Twin turboprop",
+      "contractQuantity": "56",
+      "productionSplit": "16 flyaway from Spain + 40 manufactured in India",
+      "payloadClass": "5–10 tonne class"
     },
-    "dataLimitations": "56 is the programme contract quantity, not the number inducted or available.",
+    "dataLimitations": "56 is the 2021 contract quantity. Deliveries and aircraft acceptance are a separate lifecycle measure; do not count all 56 as operational.",
     "confidence": "high",
     "verificationStatus": "official",
-    "sourceId": "mod-annual-report-2024-25",
-    "sourceUrl": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf"
+    "sourceId": "pib-c295-2021",
+    "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1753260&lang=2&reg=48",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/C-295_Indian_Air_Force.jpg?width=1600",
+    "imageAttribution": "Government of India / Indian Air Force · GODL-India",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:C-295_Indian_Air_Force.jpg"
   },
   {
     "id": "apache-ah64e-iaf",
@@ -768,7 +869,10 @@
     "confidence": "medium",
     "verificationStatus": "official",
     "sourceId": "hal-india",
-    "sourceUrl": "https://hal-india.co.in/"
+    "sourceUrl": "https://hal-india.co.in/",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Prachand_during_a_flight.jpg?width=1600",
+    "imageAttribution": "Hindustan Aeronautics Limited · GODL-India",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Prachand_during_a_flight.jpg"
   },
   {
     "id": "arjun-mk1a-army",
@@ -852,7 +956,10 @@
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "drdo",
-    "sourceUrl": "https://www.drdo.gov.in/"
+    "sourceUrl": "https://www.drdo.gov.in/",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
+    "imageAttribution": "Jjamwal · CC BY 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg"
   },
   {
     "id": "brahmos-army",
@@ -879,7 +986,10 @@
     "confidence": "medium",
     "verificationStatus": "verified",
     "sourceId": "drdo",
-    "sourceUrl": "https://www.drdo.gov.in/"
+    "sourceUrl": "https://www.drdo.gov.in/",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
   },
   {
     "id": "p8i-navy",
@@ -935,7 +1045,10 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-project-15b",
-    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025123716101.pdf"
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025123716101.pdf",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Visakhapatnam.jpg?width=1600",
+    "imageAttribution": "Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Visakhapatnam.jpg"
   },
   {
     "id": "nilgiri-frigate-class",
@@ -1534,7 +1647,9 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-defence-contracts-2024",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2088180&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2088180&lang=2&reg=48",
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate additional-aircraft contract record; use the PIB-linked contract row."
   },
   {
     "id": "zorawar-light-tank",
@@ -2470,7 +2585,11 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "rollupTreatment": "exclude",
+    "rollupReason": "Variant breakdown is already included in the 36-aircraft Rafale aggregate.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Air%20Force%20Rafale.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons"
   },
   {
     "id": "rafale-dh-iaf",
@@ -2496,7 +2615,11 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "rollupTreatment": "exclude",
+    "rollupReason": "Variant breakdown is already included in the 36-aircraft Rafale aggregate.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Air%20Force%20Rafale.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons"
   },
   {
     "id": "tejas-mk1-iaf",
@@ -2511,18 +2634,27 @@
     "procurementYear": null,
     "inductedYear": 2015,
     "role": "Light combat aircraft",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2026-12-22",
     "definition": "Source table reports 30 in service.",
     "capabilitySummary": "Public reference entry for HAL Tejas Mk 1.",
     "technicalProfile": {
       "platformType": "Light combat aircraft",
-      "variant": "Tejas Mk 1"
+      "manufacturer": "Hindustan Aeronautics Limited",
+      "engine": "GE F404-IN20",
+      "maxSpeed": "Mach 1.6",
+      "serviceCeiling": "50,000 ft",
+      "ferryRange": "Over 1,700 km (PIB, Tejas IOC-2)",
+      "combatRadius": "Up to 500 km; mission-dependent (PIB, Tejas IOC-2)",
+      "dimensions": "Length 13.2 m · span 8.2 m · height 4.4 m"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
+    "dataLimitations": "The range figures are published Tejas IOC-2 family specifications and are not a guaranteed combat radius for every loadout, altitude, reserve or mission profile. Listed fleet quantity is a secondary-source count, not an official current serviceability return.",
     "confidence": "medium",
     "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceId": "pib-tejas-ioc-2013",
+    "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=102056",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg?width=1600",
+    "imageAttribution": "Indian Air Force · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Tejas_of_India_Air_Force_Squadron_18_Flying_Bullets.jpg"
   },
   {
     "id": "mig29b-iaf",
@@ -2589,18 +2721,26 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Multirole fighter",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2026-12-22",
     "definition": "Source table reports 258 in service and separately lists 12 on order and 84 for upgrade; these are not combined.",
     "capabilitySummary": "Public reference entry for Sukhoi Su-30MKI (source table entry).",
     "technicalProfile": {
-      "platformType": "Multirole fighter",
-      "variant": "Su-30MKI"
+      "platformType": "Twin-engine multirole air-superiority fighter",
+      "manufacturer": "Hindustan Aeronautics Limited / Sukhoi",
+      "engine": "Two AL-31FP turbofans",
+      "crew": "2",
+      "maximumSpeed": "Mach 2+ at altitude",
+      "serviceCeiling": "17,500 m",
+      "airToAirRefuelling": "Yes"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
+    "dataLimitations": "The 258 figure is a secondary-source fleet estimate, not a dated official serviceability return. It must not be treated as aircraft available for operations.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi_Su_30_MKI.jpg?width=1600",
+    "imageAttribution": "Sanil Nath · CC BY 4.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Sukhoi_Su_30_MKI.jpg"
   },
   {
     "id": "jaguar-im-iaf",
@@ -2782,7 +2922,9 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate secondary-source fleet row; use the DRDO-linked three-aircraft record."
   },
   {
     "id": "global5000-elint-arc",
@@ -3291,18 +3433,21 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Light combat helicopter",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2026-12-22",
     "definition": "Source table reports 10 in service and 66 on order; order quantity is separate.",
     "capabilitySummary": "Public reference entry for HAL Prachand.",
     "technicalProfile": {
       "platformType": "Attack helicopter",
       "variant": "Prachand"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
+    "dataLimitations": "The listed in-service count is a secondary-source estimate and should not be confused with the separately recorded 66-aircraft IAF contract signed in March 2025.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-military-aircraft-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_military_aircraft",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HAL_Prachand_during_a_flight.jpg?width=1600",
+    "imageAttribution": "Hindustan Aeronautics Limited · GODL-India",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:HAL_Prachand_during_a_flight.jpg"
   },
   {
     "id": "insv-kaundinya",
@@ -3442,7 +3587,10 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Kalvari%20(S21)%20at%20sea.jpg?width=1600",
+    "imageAttribution": "Indian Navy · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Kalvari_(S21)_at_sea.jpg"
   },
   {
     "id": "ins-khanderi",
@@ -4254,7 +4402,10 @@
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Visakhapatnam.jpg?width=1600",
+    "imageAttribution": "Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Visakhapatnam.jpg"
   },
   {
     "id": "ins-kolkata",
@@ -4278,7 +4429,6 @@
       "commissioningYear": "2014",
       "displacementTonnes": "7400"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
@@ -8196,7 +8346,9 @@
           "stage": "contract_signed"
         }
       ]
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate 31-aircraft MQ-9B tri-service contract row; counted once in the primary tri-service procurement record."
   },
   {
     "id": "su30mki-12-contract-2024",
@@ -8233,7 +8385,9 @@
           "stage": "contract_signed"
         }
       ]
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate row for the same 12-aircraft Su-30MKI additional contract; counted once in the primary contract record."
   },
   {
     "id": "su30mki-al31fp-engine-contract-2024",
@@ -8352,7 +8506,7 @@
     "category": "Main battle tank",
     "platform": "Arjun Mk 1A",
     "quantity": 2,
-    "quantityStatus": "in_service",
+    "quantityStatus": "reported",
     "originCountry": "Not stated",
     "manufacturer": null,
     "procurementYear": null,
@@ -8361,9 +8515,9 @@
     "asOfDate": "2026-11-23",
     "definition": "Wikipedia table lists 2 Mk 1A in service and 118 on order. The two figures are kept separately.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: Arjun Mk 1A.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "The listed quantity of two is not supported here by a dated MoD induction record; do not treat as a confirmed operational count.",
+    "confidence": "low",
+    "verificationStatus": "unverified",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
     "acquisition": {
@@ -8377,7 +8531,7 @@
     "id": "arjun-mk1a-order-wiki",
     "service": "Army",
     "category": "Main battle tank",
-    "platform": "Arjun Mk 1A — order",
+    "platform": "Arjun Mk1A — 118-tank order",
     "quantity": 118,
     "quantityStatus": "ordered",
     "originCountry": "Not stated",
@@ -8385,19 +8539,22 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
-    "definition": "118 Mk 1A tanks on order according to the cited equipment table.",
+    "asOfDate": "2021-09-23",
+    "definition": "The Ministry of Defence placed an order for 118 Arjun Mk1A main battle tanks on 23 September 2021. This is a contracted quantity, not delivered or operational fleet strength.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: Arjun Mk 1A — order.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "The order figure is official. Current delivery and serviceability totals are not established by this record.",
+    "confidence": "high",
+    "verificationStatus": "official",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1757320&lang=2&reg=48",
     "acquisition": {
       "stage": "ordered",
       "quantity": 118,
       "quantityUnit": "tanks"
-    }
+    },
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arjun%20Tank.jpg?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Arjun_Tank.jpg"
   },
   {
     "id": "t90s-bhishma-wiki",
@@ -8411,11 +8568,11 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2024-12-31",
     "definition": "Wikipedia table lists 1,300 T-90S in service.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: T-90S Bhishma.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
+    "dataLimitations": "The 1,300 figure is a secondary-source estimate. Public official releases confirm procurement and induction but do not establish a current serviceable fleet count. Treat as reported, not verified.",
+    "confidence": "low",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
@@ -8424,7 +8581,7 @@
     "id": "t90mk3-order-wiki",
     "service": "Army",
     "category": "Main battle tank",
-    "platform": "T-90 Bhishma Mk III — order",
+    "platform": "T-90S/SK — 2019 order",
     "quantity": 464,
     "quantityStatus": "ordered",
     "originCountry": "Not stated",
@@ -8432,20 +8589,26 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
-    "definition": "464 Mk III tanks ordered in 2019; 10 deliveries were reported as of 2024.",
+    "asOfDate": "2019-11-30",
+    "definition": "Official Ministry of Defence release states an indent for 464 T-90S/SK tanks in November 2019. The release does not identify this as a T-90M/Mk III order.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: T-90 Bhishma Mk III — order.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "Keep separate from existing T-90S fleet estimates; do not relabel the 464-unit order as T-90M or Mk III.",
+    "confidence": "high",
+    "verificationStatus": "official",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1595028&lang=1&reg=3",
     "acquisition": {
       "stage": "ordered",
       "stageDate": "2019",
       "quantity": 464,
       "quantityUnit": "tanks"
-    }
+    },
+    "variant": "T-90S/SK",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/T-90-Bhisma.jpg?width=1600",
+    "imageAttribution": "Ministry of Defence, Government of India · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:T-90-Bhisma.jpg",
+    "rollupTreatment": "exclude",
+    "rollupReason": "Historical 2019 T-90S/SK indent may already be reflected in later fleet estimates; excluded until deliveries are reconciled."
   },
   {
     "id": "t72-ajeya-wiki",
@@ -8459,11 +8622,11 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Main battle tank",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2024-12-31",
     "definition": "Wikipedia table lists 2,418 T-72s in service and describes ongoing armour, engine and fire-control upgrades.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: T-72M1 Ajeya / upgraded variants.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
+    "dataLimitations": "The 2,418 figure is a secondary-source estimate and may combine variants and lifecycle states. Not an official current serviceable fleet count.",
+    "confidence": "low",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
@@ -8933,7 +9096,7 @@
     "id": "k9-vajra-additional-wiki",
     "service": "Army",
     "category": "Self-propelled artillery",
-    "platform": "K9 Vajra-T — additional order",
+    "platform": "K9 Vajra-T — second 100-gun contract",
     "quantity": 100,
     "quantityStatus": "ordered",
     "originCountry": "Not stated",
@@ -8941,19 +9104,22 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Self-propelled artillery",
-    "asOfDate": "2026-11-23",
-    "definition": "Wikipedia reports 100 delivered, 100 on order and another 100 planned.",
+    "asOfDate": "2026-10-27",
+    "definition": "Janes, citing Hanwha, reports a second order for 100 additional K9 Vajra-T guns. The Ministry of Defence confirms a December 2024 K9 contract with L&T, but its public release does not state the quantity.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: K9 Vajra-T — additional order.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
+    "dataLimitations": "Quantity is secondary-source reported; contract existence is official. Do not label this quantity as directly confirmed by the PIB contract release.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "sourceUrl": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/indian-army-orders-100-additional-k9-howitzers",
     "acquisition": {
       "stage": "ordered",
       "quantity": 100,
       "quantityUnit": "guns"
-    }
+    },
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/K9%20Vajra-T%20in%202022.jpg?width=1600",
+    "imageAttribution": "Indian Army Southern Command · Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:K9_Vajra-T_in_2022.jpg"
   },
   {
     "id": "k9-vajra-future-wiki",
@@ -8970,9 +9136,9 @@
     "asOfDate": "2026-11-23",
     "definition": "A further 100 K9 Vajra-T guns are reported planned beyond the 100 delivered and 100 on order.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: K9 Vajra-T — additional planned.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
+    "dataLimitations": "A further 100-unit proposal is a planning/industry discussion, not a signed contract. Excluded from ordered totals.",
+    "confidence": "low",
+    "verificationStatus": "unverified",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
     "acquisition": {
@@ -9213,14 +9379,17 @@
     "procurementYear": null,
     "inductedYear": null,
     "role": "Rocket artillery",
-    "asOfDate": "2026-11-23",
+    "asOfDate": "2024-12-31",
     "definition": "Wikipedia lists 126+ launchers as of 2026 and seven regiments active as of March 2026.",
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: Pinaka MBRL.",
-    "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
-    "confidence": "medium",
+    "dataLimitations": "The 126-launcher figure is a secondary-source inventory estimate. Official sources confirm six-regiment procurement of 114 launchers in 2020, but do not provide a current in-service total in this record.",
+    "confidence": "low",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
+    "imageAttribution": "Jjamwal · CC BY 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg"
   },
   {
     "id": "smerch-mbrl-wiki",
@@ -9359,14 +9528,16 @@
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: HAL Tejas Mk1A.",
     "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
     "confidence": "medium",
-    "verificationStatus": "reported",
+    "verificationStatus": "unverified",
     "sourceId": "wikipedia-air-force-future-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/Future_of_the_Indian_Air_Force",
     "acquisition": {
       "stage": "ordered",
       "quantity": 141,
       "quantityUnit": "aircraft"
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate secondary-source row for the official 141-fighter contract cohort."
   },
   {
     "id": "su30mki-12-future-wiki",
@@ -9392,7 +9563,9 @@
       "stage": "ordered",
       "quantity": 12,
       "quantityUnit": "aircraft"
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "Duplicate secondary-source record for the same 12-aircraft Su-30MKI contract."
   },
   {
     "id": "rafale-mrfa-114-wiki",
@@ -9567,14 +9740,16 @@
     "capabilitySummary": "Wikipedia source-derived public catalogue entry: HAL Tejas Mk1A trainer.",
     "dataLimitations": "Figures and stage reproduce the cited Wikipedia snapshot. Planned, ordered, in-production, delivered and active counts are kept distinct; verify against primary sources before treating as authoritative.",
     "confidence": "medium",
-    "verificationStatus": "reported",
+    "verificationStatus": "unverified",
     "sourceId": "wikipedia-air-force-future-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/Future_of_the_Indian_Air_Force",
     "acquisition": {
       "stage": "ordered",
       "quantity": 29,
       "quantityUnit": "aircraft"
-    }
+    },
+    "rollupTreatment": "exclude",
+    "rollupReason": "The 29-aircraft 2025 trainer tranche is already included in the official 39-trainer aggregate."
   },
   {
     "id": "htt40-70-iaf-wiki",
@@ -10292,5 +10467,55 @@
     "sourceId": "indiatoday-army-apache-delivery-2025",
     "sourceUrl": "https://www.indiatoday.in/india/story/final-batch-of-3-us-made-apache-ah-64e-attack-helicopters-land-at-hindon-will-join-armys-jodhpur-squadron-2836759-2025-12-16",
     "dataLimitations": "Delivery completion is reported by India Today citing the Army's December 2025 receipt of the final three aircraft. This is not an independently audited availability figure."
+  },
+  {
+    "id": "arjun-mk1-historical-inducted",
+    "service": "Army",
+    "category": "Main battle tank",
+    "platform": "Arjun Mk1 — historical induction baseline",
+    "variant": "Mk1",
+    "quantity": 122,
+    "quantityStatus": "historical_inducted",
+    "verificationStatus": "official",
+    "confidence": "high",
+    "sourceId": "pib-arjun-mk1-2015",
+    "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=124303",
+    "originCountry": "India",
+    "procurementYear": 2015,
+    "inductedYear": null,
+    "role": "Main battle tank",
+    "manufacturer": "Heavy Vehicles Factory / DRDO",
+    "asOfDate": "2015-08-04",
+    "definition": "The Ministry of Defence reported that 122 Arjun Mk-I tanks had been produced and inducted into the Army by August 2015, against an indented quantity of 124.",
+    "dataLimitations": "Historical official induction baseline only. It is not a current serviceability count and is not added to the current fleet roll-up.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arjun%20Tank.jpg?width=1600",
+    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Arjun_Tank.jpg"
+  },
+  {
+    "id": "pinaka-six-regiments-2020",
+    "service": "Army",
+    "category": "Multiple rocket launcher",
+    "platform": "Pinaka — six-regiment launcher contract",
+    "variant": "114 launchers + 45 command posts",
+    "quantity": 114,
+    "quantityStatus": "historical_contract",
+    "verificationStatus": "official",
+    "confidence": "high",
+    "sourceId": "pib-pinaka-six-regiments-2020",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1650038&lang=2&reg=48",
+    "originCountry": "India",
+    "procurementYear": 2020,
+    "inductedYear": null,
+    "role": "Multiple-launch rocket system",
+    "manufacturer": "Tata Power / L&T / BEML",
+    "asOfDate": "2020-08-31",
+    "definition": "The 2020 MoD contract covered six Pinaka regiments comprising 114 launchers with automated gun-aiming and positioning systems, 45 command posts and 330 vehicles.",
+    "dataLimitations": "114 is the contracted launcher count, not a current operational total. The six-regiment contract is not interchangeable with later guided rocket ammunition orders.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
+    "imageAttribution": "Jjamwal · CC BY 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg",
+    "rollupTreatment": "exclude",
+    "rollupReason": "2020 six-regiment contract may already be represented in the later in-service launcher estimate; historical contract retained but not added to current or future totals."
   }
 ]
