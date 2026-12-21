@@ -1,3 +1,15 @@
+### Air Force aircraft profile register — 22 December 2026
+
+- Added `src/features/aircraft/AircraftFleetRegister.tsx`, a data-driven directory powered by the existing `GET /api/inventory?service=Air Force` endpoint.
+- The directory includes aircraft, trainers, helicopters, tankers, AEW&C, reconnaissance and uncrewed-aircraft category records; it keeps the source inventory rows intact.
+- Added search and lifecycle filters for operational, ordered/production and planned/pipeline records. Summary counts are source-record counts, not rolled-up aircraft totals.
+- Clicking a row opens a dossier showing source record ID, lifecycle, quantity, category, origin, procurement/induction years, verification/confidence, as-of date, technical profile, data limitations, primary source and image credit.
+- Unknown quantities remain “Not stated”; planned, contracted and in-service records are not merged. Potential duplicate or variant-level rows remain individually visible pending reconciliation.
+- Integrated the register into the catalogue when the Air Force service and inventory mode are selected. Added responsive list and dossier styling.
+- Added static regression coverage for API source, lifecycle, evidence and profile fields.
+- Commits: `894b93f` (register component), `7bedc87` (styles), `eb19254` (catalogue integration), `6972b11` (regression coverage).
+- Validation intentionally deferred at the user's request. No build, test or browser result is claimed for this pass.
+
 ### Canonical equipment catalogue and list-first view — 22 December 2026
 
 - Replaced one-to-one category grouping with a canonical presentation taxonomy covering combat aircraft, support/surveillance aircraft, helicopters, uncrewed systems, naval combatants, submarines, naval auxiliaries, land armour, artillery, weapons, air defence/sensors/EW, space, support infrastructure, programmes/upgrades and other equipment.
