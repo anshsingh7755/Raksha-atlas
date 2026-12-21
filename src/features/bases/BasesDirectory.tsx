@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import "./bases-directory.css";
 import { Plane, Ship, Search, ArrowUpRight, MapPin } from "lucide-react";
 
 type BaseRecord = { name:string; service:"Air Force"|"Navy"; city:string; state:string; role:string; command:string; source:string; sourceLabel:string; note:string };
