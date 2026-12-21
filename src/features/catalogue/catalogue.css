@@ -236,3 +236,19 @@ html[data-theme="light"] .platform-profile-stats>div,html[data-theme="light"] .p
 .catalogue-card-list .platform-card-bottom,.catalogue-card-list .platform-open-profile{grid-column:1 / -1}
 @media(max-width:900px){.catalogue-card-list .platform-card-content{grid-template-columns:1fr}.catalogue-card-list .platform-facts{grid-column:1;grid-row:auto;margin:12px 0}}
 @media(max-width:700px){.catalogue-filterbar{align-items:stretch}.catalogue-layout-switch{order:4}.catalogue-reset-filters{order:5}.catalogue-category-actions{width:100%;justify-content:space-between}.catalogue-category-totals{justify-content:flex-start}.catalogue-card-list .catalogue-platform-card{grid-template-columns:1fr}.catalogue-card-list .platform-card-visual{height:160px;min-height:160px;border-right:0;border-bottom:1px solid var(--line)}.catalogue-card-list .platform-card-content{display:block}}
+
+/* Canonical taxonomy and register-first inventory presentation */
+.platform-profile-category{display:inline-flex;margin:8px 0 0;padding:5px 8px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:9px "DM Mono";letter-spacing:.04em}
+.catalogue-card-list .catalogue-platform-card{grid-template-columns:minmax(150px,19%) minmax(0,1fr);min-height:132px}
+.catalogue-card-list .platform-card-visual{min-height:132px}
+.catalogue-card-list .platform-card-content{grid-template-columns:minmax(0,1fr) minmax(190px,.62fr);padding:14px 17px}
+.catalogue-card-list .platform-card-content h3{font-size:17px;margin:4px 0}
+.catalogue-card-list .platform-card-content>p{font-size:10px;line-height:1.5}
+.catalogue-card-list .platform-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.catalogue-card-list .platform-facts>div{padding:7px 9px}
+.catalogue-card-list .platform-facts strong{font-size:11px}
+.catalogue-category-heading{align-items:center}
+.catalogue-category-toggle .catalogue-eyebrow{color:var(--muted)}
+.catalogue-filterbar .catalogue-select select{max-width:230px}
+@media(max-width:900px){.catalogue-card-list .catalogue-platform-card{grid-template-columns:minmax(130px,24%) minmax(0,1fr)}.catalogue-card-list .platform-card-content{display:block}.catalogue-card-list .platform-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.catalogue-card-list .catalogue-platform-card{grid-template-columns:1fr}.catalogue-card-list .platform-card-visual{height:150px;min-height:150px;border-right:0;border-bottom:1px solid var(--line)}.catalogue-card-list .platform-card-content{padding:15px}.catalogue-card-list .platform-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
