@@ -41,9 +41,26 @@ export function buildReconciliation(inventory, platforms) {
     const candidates = registerByKey.get(key) ?? [];
     let matchStatus = "unmatched";
     let matchedRegisterId = null;
+    let candidateRegisterId = null;
     if (candidates.length === 1) {
-      matchStatus = "exact_normalized_name";
-      matchedRegisterId = candidates[0].id ?? candidates[0].className;
+      const candidate = candidates[0];
+      candidateRegisterId = candidate.id ?? candidate.className;
+      const isIndividualShip = /^ins\\s+/i.test(String(record.platform ?? ""));
+      if (isIndividualShip) {
+        matchStatus = "individual_to_class_candidate";
+        issues.push("individual_ship_to_class_review");
+      } else {
+        matchStatus = "exact_normalized_name";
+        matchedRegisterId = candidateRegisterId;
+      }
+      if (Number.isInteger(record.quantity) && Number.isInteger(candidate.count)
+        && record.quantity !== candidate.count) {
+        issues.push("quantity_conflict");
+      }
+      if (record.quantityStatus && candidate.status
+        && record.quantityStatus !== candidate.status) {
+        issues.push("lifecycle_conflict");
+      }
     } else if (candidates.length > 1) {
       matchStatus = "ambiguous";
       issues.push("multiple_platform_register_candidates");
@@ -68,6 +85,7 @@ export function buildReconciliation(inventory, platforms) {
       asOfDate: record.asOfDate ?? null,
       matchStatus,
       matchedRegisterId,
+      candidateRegisterId,
       candidateCount: candidates.length,
       issues,
     };
@@ -76,9 +94,10 @@ export function buildReconciliation(inventory, platforms) {
   const byService = {};
   for (const row of rows) {
     const key = row.service ?? "unknown";
-    byService[key] ??= { total: 0, exactMatches: 0, unmatched: 0, ambiguous: 0, issues: 0 };
+    byService[key] ??= { total: 0, exactMatches: 0, individualToClassCandidates: 0, unmatched: 0, ambiguous: 0, issues: 0 };
     byService[key].total += 1;
     if (row.matchStatus === "exact_normalized_name") byService[key].exactMatches += 1;
+    if (row.matchStatus === "individual_to_class_candidate") byService[key].individualToClassCandidates += 1;
     if (row.matchStatus === "unmatched") byService[key].unmatched += 1;
     if (row.matchStatus === "ambiguous") byService[key].ambiguous += 1;
     if (row.issues.length) byService[key].issues += 1;
@@ -91,13 +110,17 @@ export function buildReconciliation(inventory, platforms) {
     exactMatches: rows.filter((row) => row.matchStatus === "exact_normalized_name").length,
     unmatched: rows.filter((row) => row.matchStatus === "unmatched").length,
     ambiguous: rows.filter((row) => row.matchStatus === "ambiguous").length,
+    individualToClassCandidates: rows.filter((row) => row.matchStatus === "individual_to_class_candidate").length,
+    quantityConflicts: rows.filter((row) => row.issues.includes("quantity_conflict")).length,
+    lifecycleConflicts: rows.filter((row) => row.issues.includes("lifecycle_conflict")).length,
     recordsWithIssues: rows.filter((row) => row.issues.length).length,
     byService,
     rows,
     safeguards: [
       "No database connection or writes are performed.",
-      "Only exact normalized service + platform/class names are matched.",
-      "Unmatched and ambiguous records are retained for manual review.",
+      "Exact class/name matches are separated from individual-ship-to-class candidates.",
+      "Unmatched, ambiguous and individual-to-class candidates are retained for manual review.",
+      "Quantity and lifecycle disagreements are flagged; neither source is overwritten.",
       "Quantities, lifecycle states, confidence and source references are preserved, not summed or upgraded.",
     ],
   };
