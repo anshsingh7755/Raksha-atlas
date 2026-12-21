@@ -284,6 +284,9 @@ That successful check preceded the latest frontend and documentation restructuri
 
 ### Inventory-to-platform reconciliation report (22 December 2026)
 
+- **Reconciliation normalization QA:** corrected escaped regex handling for `INS` prefixes and trailing `class`; strict matching now recognizes 9 of 365 inventory rows against the 16-row register. Added regression coverage; this is a name-match count, not a verified completeness score.
+
+
 - Added `scripts/reconcile-inventory-register.mjs` and tests; run with `npm run db:reconcile:inventory`.
 - Input snapshot: 365 inventory rows across Army, Navy, Air Force and other public-data groupings; 16 platform-register rows. These are source-record counts, not equipment totals.
 - Matching is deliberately strict: normalized service + platform/class name only. Unmatched and duplicate-key candidates remain review items; no fuzzy matching, quantity aggregation, confidence upgrades or database writes occur.
