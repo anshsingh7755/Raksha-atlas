@@ -1,3 +1,14 @@
+### Cross-service missiles and strategic systems register — 22 December 2026
+
+- Added `src/features/strategic/StrategicSystemsRegister.tsx` and `src/features/strategic/strategic-systems-register.css`.
+- Integrated into Catalogue → All → Inventory as a separate strategic-systems register, alongside the service-specific Army, Navy and Air Force registers.
+- Uses the existing `GET /api/inventory` source. It identifies public records for ballistic/cruise missiles, hypersonic and strategic missile programmes, surface-to-surface and air-launched systems, anti-ship/anti-tank/air-defence missiles, guided rockets and ballistic-missile submarines.
+- Dossiers retain source quantity, lifecycle, service, origin, procurement/induction dates, verification/confidence, source ID, technical-profile fields, limitations, roll-up notes, source links and image credits when available.
+- Nuclear association is not treated as proof of nuclear armament, nuclear mission, deployed status or operational readiness. Official, reported, AoN, contract, trial, proposed and in-service states are kept separate; missing values remain unstated.
+- Added static regression coverage. Existing inventory rows were reused; no speculative missile ranges, warhead data, stockpile totals, deployment locations or operational details were added.
+- Commits: `22500ea` (register), `d9a274a` (selector fixes), `32eeaa1` (styles), `bed5331` (catalogue integration), `9a04429` (labels/caveat), `95cf5d3` (regression coverage).
+- Validation intentionally deferred at the user's request. No build, test or browser result is claimed for this pass.
+
 ### Indian Army equipment dossier register — 22 December 2026
 
 - Added `src/features/army/ArmyEquipmentRegister.tsx` with responsive styling in `src/features/army/army-equipment-register.css`.
