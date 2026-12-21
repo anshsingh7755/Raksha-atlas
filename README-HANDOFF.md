@@ -1,3 +1,12 @@
+
+### Aircraft showcase imagery and profile pass — 22 December 2026
+
+- Replaced the one-image-for-three-programmes showcase with separate Tejas Mk1A, Tejas Mk2 and ADA AMCA model references. The AMCA asset is explicitly identified as an early programme model, not an aircraft in service or a final configuration.
+- Added visible image attribution, linked programme references, separate programme status labels and a responsive click-to-open dossier modal with aircraft-specific summary/specification fields.
+- Added an integrity test for distinct source-image references, attribution links and modal accessibility hooks.
+- Commits: `3adc7c1` (profile data and modal), `7a0d368` (responsive styles), `6be6d30` (regression test).
+- Validation is pending: no local browser session was run in this pass. Await GitHub Actions for the test/build result; external image host availability should be checked in browser.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
