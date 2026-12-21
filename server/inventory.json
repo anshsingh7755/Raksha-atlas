@@ -3519,7 +3519,7 @@
     "inductedYear": 2024,
     "role": "Ballistic missile submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2024; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2024; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Arighaat.",
     "technicalProfile": {
       "platformType": "Ballistic missile submarine",
@@ -3527,11 +3527,11 @@
       "commissioningYear": "2024",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-ins-arighaat-commissioning-2024",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2049870&lang=2&reg=48"
   },
   {
     "id": "ins-aridhaman",
@@ -3575,7 +3575,7 @@
     "inductedYear": 2017,
     "role": "Attack submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2017; listed displacement 1,800 tonnes.",
+    "definition": "Commissioning year shown as 2017; listed displacement 1,800 tonnes.",
     "capabilitySummary": "Public reference entry for INS Kalvari.",
     "technicalProfile": {
       "platformType": "Attack submarine",
@@ -3583,11 +3583,11 @@
       "commissioningYear": "2017",
       "displacementTonnes": "1800"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-p75-submarine-commissioning-2025",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Kalvari%20(S21)%20at%20sea.jpg?width=1600",
     "imageAttribution": "Indian Navy · Wikimedia Commons",
     "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Kalvari_(S21)_at_sea.jpg"
@@ -3606,7 +3606,7 @@
     "inductedYear": 2019,
     "role": "Attack submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2019; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2019; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Khanderi.",
     "technicalProfile": {
       "platformType": "Attack submarine",
@@ -3614,11 +3614,11 @@
       "commissioningYear": "2019",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-p75-submarine-commissioning-2025",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
   },
   {
     "id": "ins-karanj",
@@ -3634,7 +3634,7 @@
     "inductedYear": 2021,
     "role": "Attack submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2021; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2021; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Karanj.",
     "technicalProfile": {
       "platformType": "Attack submarine",
@@ -3642,11 +3642,11 @@
       "commissioningYear": "2021",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-p75-submarine-commissioning-2025",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
   },
   {
     "id": "ins-vela",
@@ -3662,7 +3662,7 @@
     "inductedYear": 2021,
     "role": "Attack submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2021; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2021; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Vela.",
     "technicalProfile": {
       "platformType": "Attack submarine",
@@ -3670,11 +3670,11 @@
       "commissioningYear": "2021",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-p75-submarine-commissioning-2025",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
   },
   {
     "id": "ins-vagir",
@@ -3690,7 +3690,7 @@
     "inductedYear": 2023,
     "role": "Attack submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2023; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2023; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Vagir.",
     "technicalProfile": {
       "platformType": "Attack submarine",
@@ -3698,11 +3698,11 @@
       "commissioningYear": "2023",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-p75-submarine-commissioning-2025",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
   },
   {
     "id": "ins-vagsheer",
@@ -3718,7 +3718,7 @@
     "inductedYear": 2025,
     "role": "Attack submarine",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2025; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2025; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Vagsheer.",
     "technicalProfile": {
       "platformType": "Attack submarine",
@@ -3726,11 +3726,11 @@
       "commissioningYear": "2025",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-p75-submarine-commissioning-2025",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198298&lang=1&reg=3"
   },
   {
     "id": "ins-sindhuraj",
@@ -4980,7 +4980,7 @@
     "inductedYear": 2024,
     "role": "Frigate",
     "asOfDate": "2026-11-23",
-    "definition": "Individual vessel listed in the active Indian Navy ships reference. Commissioning year shown as 2024; displacement not captured in this record.",
+    "definition": "Commissioning year shown as 2024; displacement not captured in this record.",
     "capabilitySummary": "Public reference entry for INS Tushil.",
     "technicalProfile": {
       "platformType": "Frigate",
@@ -4988,11 +4988,11 @@
       "commissioningYear": "2024",
       "displacementTonnes": "Not stated"
     },
-    "dataLimitations": "Source-derived public reference entry; figures and status are not independently confirmed. Do not interpret quantity as readiness or availability.",
-    "confidence": "medium",
-    "verificationStatus": "reported",
-    "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
+    "dataLimitations": "Commissioning and platform identity confirmed by an official Ministry of Defence/PIB source. This does not establish current serviceability, readiness, patrol status, deployment or availability.",
+    "confidence": "high",
+    "verificationStatus": "official",
+    "sourceId": "pib-ins-tushil-commissioning-2024",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088180&lang=1&reg=6"
   },
   {
     "id": "ins-tamal",
