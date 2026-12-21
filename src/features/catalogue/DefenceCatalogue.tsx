@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, PackageCheck } from "lucide-react";
+import { ArrowUpRight, Crosshair, Search, Ship, Plane, Shield, ChevronDown, PackageCheck, Grid3X3, List, RotateCcw } from "lucide-react";
 import { apiGet } from "../../services/api";
 import "./catalogue.css";
 
@@ -56,6 +56,8 @@ export default function DefenceCatalogue() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
+  const [layout, setLayout] = useState<"grid" | "list">("grid");
+  const [collapsedCategories, setCollapsedCategories] = useState<string[]>([]);
   useEffect(() => { if (!selectedItem) return; const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedItem(null); }; window.addEventListener("keydown", closeOnEscape); return () => window.removeEventListener("keydown", closeOnEscape); }, [selectedItem]);
 
   useEffect(() => {
@@ -189,12 +191,14 @@ export default function DefenceCatalogue() {
       <label className="catalogue-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search platform, class, manufacturer or role…"/>{query && <button onClick={() => setQuery("")}>Clear</button>}</label>
       {mode === "inventory" && <label className="catalogue-select"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(value => <option key={value}>{value}</option>)}</select><ChevronDown size={13}/></label>}
       {mode === "inventory" && <label className="catalogue-select"><span>Lifecycle</span><select value={status} onChange={e => setStatus(e.target.value)}>{statuses.map(value => <option key={value} value={value}>{label(value)}</option>)}</select><ChevronDown size={13}/></label>}
+      {mode === "inventory" && <div className="catalogue-layout-switch" role="group" aria-label="Catalogue layout"><button type="button" className={layout === "grid" ? "active" : ""} onClick={() => setLayout("grid")} aria-pressed={layout === "grid"} title="Grid view"><Grid3X3 size={15}/><span>Cards</span></button><button type="button" className={layout === "list" ? "active" : ""} onClick={() => setLayout("list")} aria-pressed={layout === "list"} title="List view"><List size={15}/><span>List</span></button></div>}
+      {(query || category !== "All categories" || status !== "All statuses") && <button type="button" className="catalogue-reset-filters" onClick={() => { setQuery(""); setCategory("All categories"); setStatus("All statuses"); }}><RotateCcw size={13}/> Reset filters</button>}
       <strong>{loading ? "Loading catalogue…" : mode === "inventory" ? visibleInventory.length + " platforms" : visibleProcurement.length + " programmes"}</strong>
     </div>
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
     {mode === "inventory" ? <><div className="catalogue-inventory-groups">
-      {inventoryGroups.map((group,index) => { const totals = summarizeRows(group.items); return <section className="catalogue-category-section" key={group.name}>
-        <header className="catalogue-category-heading"><div><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} catalogue records</small></div><div className="catalogue-category-totals"><span><b>{totals.currentOfficial.toLocaleString("en-IN")}</b> official current</span><span><b>{totals.currentReported.toLocaleString("en-IN")}</b> reported current</span><span><b>{totals.orderedOfficial.toLocaleString("en-IN")}</b> official ordered</span><span><b>{totals.orderedReported.toLocaleString("en-IN")}</b> reported ordered</span></div></header>
+      {inventoryGroups.map((group,index) => { const totals = summarizeRows(group.items); const collapsed = collapsedCategories.includes(group.name); return <section className="catalogue-category-section" key={group.name}>
+        <header className="catalogue-category-heading"><button type="button" className="catalogue-category-toggle" aria-expanded={!collapsed} onClick={() => setCollapsedCategories(current => collapsed ? current.filter(name => name !== group.name) : [...current, group.name])}><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} catalogue records</small></button><div className="catalogue-category-actions"><div className="catalogue-category-totals"><span><b>{totals.currentOfficial.toLocaleString("en-IN")}</b> official current</span><span><b>{totals.currentReported.toLocaleString("en-IN")}</b> reported current</span><span><b>{totals.orderedOfficial.toLocaleString("en-IN")}</b> official ordered</span><span><b>{totals.orderedReported.toLocaleString("en-IN")}</b> reported ordered</span></div></header>
         <div className="catalogue-card-grid">
         {group.items.map(item => <article className="catalogue-platform-card catalogue-platform-card-clickable" key={item.id} role="button" tabIndex={0} aria-label={`Open ${item.platform} profile`} onClick={() => setSelectedItem(item)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedItem(item); } }}>
           <div className="platform-card-visual">
@@ -215,7 +219,7 @@ export default function DefenceCatalogue() {
             <span className="platform-open-profile">Open full profile <ArrowUpRight size={13}/></span>
           </div>
         </article>)}
-        </div>
+        </div>}
       </section>; })}
     </div>
         {mode === "inventory" && <div className="catalogue-service-totals"><div><span>OFFICIAL / VERIFIED · IN SERVICE</span><strong>{serviceTotals.currentOfficial.toLocaleString("en-IN")}</strong><small>Officially sourced numeric quantities.</small></div><div><span>REPORTED · IN SERVICE</span><strong>{serviceTotals.currentReported.toLocaleString("en-IN")}</strong><small>Secondary estimates; not an official readiness count.</small></div><div><span>OFFICIAL / VERIFIED · ORDERED</span><strong>{serviceTotals.orderedOfficial.toLocaleString("en-IN")}</strong><small>Contract quantities with official evidence.</small></div><div><span>REPORTED · ORDERED</span><strong>{serviceTotals.orderedReported.toLocaleString("en-IN")}</strong><small>Secondary-source contract quantities.</small></div><div><span>DATA COVERAGE</span><strong>{serviceTotals.numeric.toLocaleString("en-IN")}</strong><small>Numeric records · {serviceTotals.unknown} undisclosed · {serviceTotals.excluded} duplicate rows excluded.</small></div></div>}
