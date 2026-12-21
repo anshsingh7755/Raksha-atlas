@@ -7,6 +7,13 @@
 - Commits: `3adc7c1` (profile data and modal), `7a0d368` (responsive styles), `6be6d30` (regression test).
 - **Validation passed:** GitHub Actions run [50922495203](https://github.com/anshsingh7755/Raksha-atlas/actions/runs/50922495203) completed `npm ci`, `npm test` and `npm run build` successfully for the aircraft showcase commits. No local browser session was run; verify external image host availability and modal behavior in a live browser before release.
 
+### Reconciliation review classification — 22 December 2026
+
+- Updated the read-only inventory/register reconciliation report to separate exact class/name matches from individual INS vessel-to-class candidates.
+- Individual ship rows retain a candidate register reference but are not counted as confirmed matches. Quantity and lifecycle disagreements are surfaced as review issues; neither source value is overwritten.
+- Added regression tests for individual-to-class review, quantity conflict and lifecycle conflict. No database writes or imports were performed.
+- Latest validation: GitHub Actions run pending for the reconciliation code and tests; verify its final result before treating this milestone as passed.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
