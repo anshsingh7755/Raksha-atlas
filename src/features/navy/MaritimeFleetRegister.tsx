@@ -75,14 +75,14 @@ export default function MaritimeFleetRegister() {
         <span className="maritime-register-quantity"><b>{item.quantity ?? "—"}</b><small>{item.quantity == null ? "not stated" : "source quantity"}</small></span>
         <ArrowUpRight size={15}/>
       </button>)}
-      {!visible.length && <p className="maritime-register-empty">No aircraft records match these filters.</p>}
+      {!visible.length && <p className="maritime-register-empty">No naval platforms match these filters.</p>}
     </div>}
     {selected && <div className="maritime-register-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}>
-      <section className="maritime-register-dossier" role="dialog" aria-modal="true" aria-labelledby="aircraft-dossier-title">
+      <section className="maritime-register-dossier" role="dialog" aria-modal="true" aria-labelledby="maritime-dossier-title">
         <button className="maritime-register-close" type="button" onClick={()=>setSelected(null)} aria-label="Close naval platform dossier"><X size={19}/></button>
         {selected.imageUrl && <div className="maritime-register-image"><img src={selected.imageUrl} alt={selected.platform}/></div>}
         <div className="maritime-register-dossier-body">
-          <span className="maritime-register-kicker">AIRCRAFT DOSSIER / {selected.id}</span><h3 id="aircraft-dossier-title">{selected.platform}</h3>
+          <span className="maritime-register-kicker">NAVAL PLATFORM DOSSIER / {selected.id}</span><h3 id="maritime-dossier-title">{selected.platform}</h3>
           <p>{selected.definition || "No descriptive source note is available for this record."}</p>
           <div className="maritime-register-dossier-facts">
             <div><span>Lifecycle</span><b>{statusLabel(selected.quantityStatus)}</b></div>
