@@ -54,7 +54,7 @@ export default function StrategicSystemsRegister() {
   return <section className="strategic-register-section">
     <div className="strategic-register-heading">
       <div><span className="strategic-register-kicker">INDIA / STRATEGIC SYSTEMS REGISTER</span><h3>Missiles & <em>strategic systems</em></h3>
-      <p>Cross-service public-source register of ballistic and cruise missiles, strategic delivery platforms, air-defence missiles, guided rockets and related programmes. Conventional, nuclear-associated, operational, ordered and proposed records remain distinct.</p></div>
+      <p>Cross-service public-source register of ballistic and cruise missiles, strategic delivery platforms, air-defence missiles, guided rockets and related programmes. Nuclear association does not establish a weapon's nuclear role or current deployment; conventional, nuclear-associated, operational, ordered and proposed records remain distinct.</p></div>
       <div className="strategic-register-count"><b>{loading ? "—" : strategicRecords.length}</b><span>source records</span></div>
     </div>
     <div className="strategic-register-stats">
@@ -78,11 +78,11 @@ export default function StrategicSystemsRegister() {
       {!visible.length && <p className="strategic-register-empty">No strategic-system records match these filters.</p>}
     </div>}
     {selected && <div className="strategic-register-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}>
-      <section className="strategic-register-dossier" role="dialog" aria-modal="true" aria-labelledby="army-dossier-title">
-        <button className="strategic-register-close" type="button" onClick={()=>setSelected(null)} aria-label="Close Army platform dossier"><X size={19}/></button>
+      <section className="strategic-register-dossier" role="dialog" aria-modal="true" aria-labelledby="strategic-dossier-title">
+        <button className="strategic-register-close" type="button" onClick={()=>setSelected(null)} aria-label="Close strategic system dossier"><X size={19}/></button>
         {selected.imageUrl && <div className="strategic-register-image"><img src={selected.imageUrl} alt={selected.platform}/></div>}
         <div className="strategic-register-dossier-body">
-          <span className="strategic-register-kicker">STRATEGIC SYSTEM DOSSIER / {selected.id}</span><h3 id="army-dossier-title">{selected.platform}</h3>
+          <span className="strategic-register-kicker">STRATEGIC SYSTEM DOSSIER / {selected.id}</span><h3 id="strategic-dossier-title">{selected.platform}</h3>
           <p>{selected.definition || "No descriptive source note is available for this record."}</p>
           <div className="strategic-register-dossier-facts">
             <div><span>Lifecycle</span><b>{statusLabel(selected.quantityStatus)}</b></div>
