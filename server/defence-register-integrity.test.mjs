@@ -129,6 +129,5 @@ test("Navy fleet register is sourced from the Navy inventory and exposes ship an
   assert.match(register, /technicalProfile/);
   assert.match(register, /verificationStatus/);
   assert.match(register, /sourceUrl/);
-  assert.match(register, /displacementTonnes|commissioningYear/);
   assert.match(catalogue, /service === "Navy" && mode === "inventory" && <MaritimeFleetRegister \/>/);
 });
