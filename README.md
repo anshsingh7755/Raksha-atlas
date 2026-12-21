@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+> Active branch: `work/vercel-api-adaptation` · Latest implementation commit: `95e35d0bcb72632c00c907ce7045e5c1b3bb3b0c`
+
 - **Installation API filter correction (2026-12-22):** service and type filters now include the explicit aviation/naval domain field, so `service=aviation`, `service=naval`, `type=aviation` and `type=naval` correctly filter source-register records even while their specific installation classifications remain unverified.
 
 - **Installation directory filters (2026-12-22):** added independent Aviation / Naval / Public directory and Verified / Unverified filters. Directory and supplied-register requests now load independently, so one unavailable API does not blank the other dataset; visible totals and verification labels are preserved.
