@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (relativePath) => JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
+const rowsOf = (value) => Array.isArray(value) ? value : (Array.isArray(value?.records) ? value.records : (Array.isArray(value?.items) ? value.items : []));
+
+function assertUniqueIds(records, label) {
+  const ids = records.map((record) => record.id).filter(Boolean);
+  assert.equal(ids.length, records.length, label + " must have an ID on every row");
+  assert.equal(new Set(ids).size, ids.length, label + " must not contain duplicate IDs");
+}
+
+test("public defence registers have stable, unique row identifiers", () => {
+  const registers = [
+    ["server/inventory.json", rowsOf(readJson("server/inventory.json"))],
+    ["server/equipment-catalog.json", rowsOf(readJson("server/equipment-catalog.json"))],
+    ["server/programmes.json", rowsOf(readJson("server/programmes.json"))],
+    ["server/sources.json", rowsOf(readJson("server/sources.json"))],
+    ["server/bases.json", rowsOf(readJson("server/bases.json"))],
+  ];
+  for (const [name, rows] of registers) {
+    assert.ok(rows.length > 0, name + " should contain records");
+    assertUniqueIds(rows, name);
+  }
+});
+
+test("base map points are explicitly approximate city references, never facility coordinates", () => {
+  const register = readJson("server/bases.json");
+  assert.match(register.coordinatePolicy, /approximate city-centre reference coordinates/i);
+  assert.match(register.coordinatePolicy, /not the coordinates of an air station, naval base, runway, perimeter or facility/i);
+  assert.equal(register.records.length, 18);
+
+  const cityPositions = new Map();
+  for (const base of register.records) {
+    assert.equal(base.mapCoordinatePrecision, "city_approximate", base.id);
+    assert.ok(Number.isFinite(base.mapLatitude) && base.mapLatitude >= 6 && base.mapLatitude <= 38, base.id + " latitude");
+    assert.ok(Number.isFinite(base.mapLongitude) && base.mapLongitude >= 68 && base.mapLongitude <= 98, base.id + " longitude");
+    const key = base.city.toLowerCase();
+    const position = base.mapLatitude.toFixed(3) + ":" + base.mapLongitude.toFixed(3);
+    if (cityPositions.has(key)) assert.equal(cityPositions.get(key), position, base.city + " must reuse its city marker");
+    else cityPositions.set(key, position);
+  }
+});
+
+test("Theatre Atlas layers use the base API and no longer embed profiles or procurement cards", () => {
+  const atlas = fs.readFileSync(path.join(root, "src/components/TheatreAtlas.tsx"), "utf8");
+  assert.match(atlas, /\/api\/bases/);
+  assert.match(atlas, /Air Force bases/);
+  assert.match(atlas, /Naval bases/);
+  assert.doesNotMatch(atlas, /const platformProfiles\s*=/);
+  assert.doesNotMatch(atlas, /theatre-procurement-panel/);
+  assert.doesNotMatch(atlas, /platform-map-panel/);
+});
+
+test("naval and space procurement is presented in the Programmes section", () => {
+  const programmes = fs.readFileSync(path.join(root, "src/features/programmes/ProgrammeDossierExplorer.tsx"), "utf8");
+  assert.match(programmes, /future-procurement\?service=Navy/);
+  assert.match(programmes, /future-procurement\?service=Space/);
+  assert.match(programmes, /NAVAL \/ SPACE ACQUISITION PIPELINE/);
+});
