@@ -1200,9 +1200,9 @@ export async function handleRequest(request, response) {
       ...(register.navalInstallations || []).map((item) => ({ ...item, installationDomain: "naval" })),
     ];
     const items = records.filter((item) => {
-      const searchable = [item.name, item.city, item.state, item.operator, item.serviceClassification, item.installationType, item.sourceClassification].filter(Boolean).join(" ").toLowerCase();
+      const searchable = [item.name, item.city, item.state, item.operator, item.installationDomain, item.serviceClassification, item.installationType, item.sourceClassification].filter(Boolean).join(" ").toLowerCase();
       return (!service || searchable.includes(service)) &&
-        (!type || String(item.installationType || item.serviceClassification).toLowerCase().includes(type)) &&
+        (!type || [item.installationDomain, item.installationType, item.serviceClassification, item.sourceClassification].filter(Boolean).join(" ").toLowerCase().includes(type)) &&
         (!query || searchable.includes(query));
     });
     send(response, 200, {
