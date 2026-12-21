@@ -209,10 +209,9 @@ async function applyPlan(pool, plan) {
 
 async function main() {
   const apply = process.argv.includes("--apply");
-  const [platforms, sources, categoryResult] = await Promise.all([
+  const [platforms, sources] = await Promise.all([
     fs.readFile(path.join(root, "server/platform-register.json"), "utf8").then(JSON.parse),
     fs.readFile(path.join(root, "server/sources.json"), "utf8").then(JSON.parse),
-    Promise.resolve(null),
   ]);
   let categories;
   if (apply) {
