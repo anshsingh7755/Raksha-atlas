@@ -19,10 +19,17 @@ type ProgrammeDossierItem = {
   quantityConfidence?: string; evidenceQuality?: string;
   sourceRecords?: ProgrammeSourceRecord[]; lastVerifiedAt?: string | null;
 };
+type NavalSpacePipelineItem = {
+  id: string; service: string; system: string; quantityText?: string;
+  stage: string; stageDate?: string; deliveryWindow?: string;
+  verificationStatus?: string; sourceUrl?: string; notes?: string;
+};
 
 function ProgrammeDossierExplorer() {
   const [items, setItems] = useState<ProgrammeDossierItem[]>([]);
   const [programmeTimelines, setProgrammeTimelines] = useState<Array<{id:string;programme:string;service:string;dossierRecordIds?:string[];milestones:ProgrammeMilestone[]}>>([]);
+  const [navalSpacePipeline, setNavalSpacePipeline] = useState<NavalSpacePipelineItem[]>([]);
+  const [pipelineError, setPipelineError] = useState("");
   const [query, setQuery] = useState("");
   useEffect(() => { const saved = sessionStorage.getItem("raksha-search-query"); if (saved) { setQuery(saved); sessionStorage.removeItem("raksha-search-query"); } }, []);
   const [service, setService] = useState("all");
@@ -36,6 +43,16 @@ function ProgrammeDossierExplorer() {
     apiGet<{ items?: Array<{id:string;programme:string;service:string;dossierRecordIds?:string[];milestones:ProgrammeMilestone[]}> }>("/api/timelines")
       .then((data) => setProgrammeTimelines(data.items ?? []))
       .catch((error) => console.error("Could not load programme milestones.", error));
+  }, []);
+  useEffect(() => {
+    Promise.all([
+      apiGet<{ items?: NavalSpacePipelineItem[] }>("/api/future-procurement?service=Navy"),
+      apiGet<{ items?: NavalSpacePipelineItem[] }>("/api/future-procurement?service=Space"),
+    ]).then(([navy, space]) => {
+      setNavalSpacePipeline([...(navy.items ?? []), ...(space.items ?? [])]);
+    }).catch((error: unknown) => {
+      setPipelineError(error instanceof Error ? error.message : "Naval / space pipeline could not be loaded.");
+    });
   }, []);
   useEffect(() => {
     backendApi.programmes<ProgrammeDossierItem>()
@@ -57,6 +74,10 @@ function ProgrammeDossierExplorer() {
     (evidence === "all" || (item.evidenceQuality ?? "not_normalized") === evidence) &&
     (!query || `${item.title} ${item.summary} ${item.details}`.toLowerCase().includes(query.toLowerCase())),
   );
+  const filteredNavalSpacePipeline = navalSpacePipeline.filter((item) =>
+    (service === "all" || item.service.toLowerCase() === service.toLowerCase()) &&
+    (!query || `${item.system} ${item.service} ${item.stage} ${item.notes ?? ""}`.toLowerCase().includes(query.toLowerCase())),
+  );
   return (
     <section className="class-table-section catalog-explorer">
       <div className="section-heading">
@@ -70,6 +91,29 @@ function ProgrammeDossierExplorer() {
         <div><strong>{registerSummary.structuredStageRecords}</strong><span>Structured stage records</span></div>
         <div><strong>{registerSummary.recordsWithMilestones}</strong><span>With dated milestones</span></div>
       </div>
+      <section className="programme-pipeline-section" aria-labelledby="naval-space-pipeline-title">
+        <div className="section-heading">
+          <div><span className="section-kicker">NAVAL / SPACE ACQUISITION PIPELINE</span><h2 id="naval-space-pipeline-title">Procurement & programme <em>status.</em></h2></div>
+          <strong>{navalSpacePipeline.length} records</strong>
+        </div>
+        <p className="equipment-note">Pipeline records are kept separate from operational inventory. An approval, RFP, proposal, signed contract, construction milestone and delivery are different stages; quantities and delivery windows appear only as stated by the linked source.</p>
+        {pipelineError && <div className="catalogue-error" role="alert">{pipelineError}</div>}
+        <div className="catalogue-procurement-grid">
+          {filteredNavalSpacePipeline.map(item => <article className="catalogue-programme-card" key={item.id}>
+            <div className="programme-card-top"><span>{item.service}</span><span className="verification-chip">{item.verificationStatus || "status not stated"}</span></div>
+            <h3>{item.system}</h3>
+            {item.quantityText && <p className="programme-summary">{item.quantityText}</p>}
+            <div className="programme-meta"><strong>{item.stage}</strong></div>
+            <div className="programme-card-facts">
+              <div><span>Milestone date</span><strong>{item.stageDate || "Not stated"}</strong></div>
+              <div><span>Delivery window</span><strong>{item.deliveryWindow || "Not stated"}</strong></div>
+            </div>
+            {item.notes && <p>{item.notes}</p>}
+            {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">Open source record <ArrowUpRight size={13}/></a>}
+          </article>)}
+        </div>
+        {!pipelineError && !filteredNavalSpacePipeline.length && <div className="empty-state">No naval or space pipeline records match the current service and search filters.</div>}
+      </section>
       <div className="catalog-controls programme-catalog-controls">
         <label>Search <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tejas, S-400, Kaveri, ATAGS…" /></label>
         <label>Service / domain <select value={service} onChange={(event) => setService(event.target.value)}><option value="all">All services</option>{services.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
