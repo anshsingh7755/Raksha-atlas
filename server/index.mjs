@@ -1190,6 +1190,17 @@ export async function handleRequest(request, response) {
     });
     return;
   }
+  if (request.method === "GET" && url.pathname === "/api/bases") {
+    const register = JSON.parse(readFileSync(join(root, "bases.json"), "utf8"));
+    const service = url.searchParams.get("service");
+    const query = (url.searchParams.get("q") || "").trim().toLowerCase();
+    const items = (register.records || []).filter((item) =>
+      (!service || service === "all" || item.service === service) &&
+      (!query || [item.name,item.city,item.state,item.role,item.command].join(" ").toLowerCase().includes(query)),
+    );
+    send(response, 200, { items, count: items.length, asOf: register.asOf, scope: register.scope });
+    return;
+  }
   if (request.method === "GET" && url.pathname === "/api/commands") {
     const register = JSON.parse(readFileSync(join(root, "commands.json"), "utf8"));
     const service = url.searchParams.get("service");
