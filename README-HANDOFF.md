@@ -3,7 +3,7 @@
 > **Last documentation update: 22 December 2026**  
 > **Repository:** `anshsingh7755/Raksha-atlas`  
 > **Active branch:** `work/inventory-programmes-bases-redesign`  
-> **Latest implementation commit:** `74a46ed2a781a38de3e68c283cbda45e5042e8b6` (inventory, programme, base-directory and README changes are on this branch)  
+> **Latest implementation commit:** `780892177eebe2d7af900b3e1f2e22dd536fbc67` (inventory, programme, base-directory and README changes are on this branch)  
 > **Purpose of this file:** the authoritative restart point for a new ChatGPT conversation. Read this file, then inspect the actual Git branch/status before editing code.
 
 ## Current position — 22 December 2026
@@ -55,12 +55,12 @@ The TypeScript newline correction was also committed as `1b8e46f` earlier in thi
 
 ## Latest UI changes — 22 December 2026
 
-- Inventory: removed hardcoded Tejas / AMCA / IMRH promotional cards; replaced platform cards with a responsive, expandable equipment table. Each row opens role, manufacturer, procurement year, confidence, range/endurance availability, technical profile, limitations and source details. Ordered quantities use green styling; retirement/phase-out red appears only when the source status explicitly says so.
+- Inventory: removed hardcoded Tejas / AMCA / IMRH promotional cards; replaced platform cards with a responsive, expandable equipment table. Each row opens role, manufacturer, procurement year, confidence, range/endurance availability, technical profile, limitations and source details. Added sourced range/specification profiles for INS Vikrant, INS Vikramaditya, Kolkata class and Shivalik class. Ordered quantities use green styling; retirement/phase-out red appears only when the source status explicitly says so.
 - Programmes: moved the naval/space procurement ledger out of Theatre Atlas and into the Programmes page. It filters by service and keeps proposal, AoN, contract, construction and delivery records separate.
 - Bases: added selectable Air Force and Navy public-reference directories inside Inventory. They appear only after selecting the matching service and opening Base directory. Current unit-level aircraft assignments are deliberately not displayed; runway / ICAO fields remain unfilled unless independently verified.
 - Theatre Atlas: removed only the procurement panel and its extra procurement requests. The map, layout, map controls, state selection, range profiles and scenario interactions are retained. Recheck visually to confirm no regression.
 - Data limitation: the new base directory is an initial curated subset (26 Air Force stations and 16 naval establishments), not a verified exhaustive national list. Do not describe it as all 82 air bases. Some records rely on public secondary directories; strengthen primary-source verification before production publication.
-- Validation: Vercel preview build for `74a46ed2a781a38de3e68c283cbda45e5042e8b6` reached **READY** at `https://raksha-atlas-git-work-inventory-84d356-anshsingh7755s-projects.vercel.app`. Build log shows `tsc -b && vite build` passed. Browser-level visual checks and automated test suite have not yet been run. Production remains unchanged.
+- Validation: Vercel preview build for `74a46ed2a781a38de3e68c283cbda45e5042e8b6` reached **READY**; the latest naval-data commit `780892177eebe2d7af900b3e1f2e22dd536fbc67` still requires a fresh preview build at `https://raksha-atlas-git-work-inventory-84d356-anshsingh7755s-projects.vercel.app`. Build log shows `tsc -b && vite build` passed. Browser-level visual checks and automated test suite have not yet been run. Production remains unchanged.
 
 ## Repository and architecture reference
 
