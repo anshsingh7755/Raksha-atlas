@@ -1,4 +1,5 @@
 import ProgrammeDossierExplorer from "./ProgrammeDossierExplorer";
+import ProgrammePipeline from "./ProgrammePipeline";
 
 export default function Programmes() {
   return (
@@ -13,6 +14,7 @@ export default function Programmes() {
         </p>
       </div>
       <ProgrammeDossierExplorer />
+      <ProgrammePipeline />
     </section>
   );
 }
