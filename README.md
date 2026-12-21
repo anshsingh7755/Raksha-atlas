@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Indian Army equipment dossier register (2026-12-22):** added a source-driven land-systems directory for armour, mechanised infantry, artillery, missiles, air defence, mobility, engineering, uncrewed ground systems and Army aviation, with lifecycle/evidence dossiers.
+
 - **Indian Navy fleet dossier register (2026-12-22):** added a Navy inventory view for carriers, destroyers, frigates, corvettes, submarines, amphibious vessels, auxiliaries, naval missiles and aviation. It preserves source lifecycle and quantity distinctions and opens technical/evidence dossiers.
 
 - **Aircraft register typography refinement (2026-12-22):** corrected the search-field font declaration in the new Air Force dossier panel.
