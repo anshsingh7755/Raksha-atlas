@@ -1,3 +1,16 @@
+### Cross-service inventory reconciliation — 22 December 2026
+
+- Added `server/inventory-quality-audit.json` as a source-preserving audit of the 365-row inventory snapshot.
+- Audit found zero duplicate IDs and four exact platform-name groups (eight rows): Tata Kestrel, HAL HTT-40, MQ-9B contract and Su-30MKI additional contract.
+- MQ-9B and Su-30MKI are duplicate contract rows. Existing roll-up exclusions are retained; the primary PIB-linked rows remain canonical for roll-ups, while provenance rows stay in the source register.
+- Tata Kestrel remains an unresolved conflict: a low-confidence planned/development entry and a secondary-source 15-in-service claim. Neither is merged or promoted.
+- HAL HTT-40 remains split between an official Ministry annual-report schedule and a secondary-source 70-aircraft order claim. The reported quantity is not copied into the official row without primary-source confirmation.
+- Audit confirms all 365 rows in this snapshot have IDs, platform names, source references and as-of dates. 189 rows carry `reported` verification status and are prioritized for primary-source review.
+- Preserved seven service domains: Army, Navy, Air Force, Joint, Cyber, Intelligence and Space.
+- Added static regression coverage in `server/defence-register-integrity.test.mjs`.
+- Commits: `3862279` (audit), `ccb5838` (coverage), plus README and handoff commits below.
+- No inventory facts were overwritten, no records were deleted or automatically merged, and validation remains deferred at the user's request.
+
 ### Cross-service missiles and strategic systems register — 22 December 2026
 
 - Added `src/features/strategic/StrategicSystemsRegister.tsx` and `src/features/strategic/strategic-systems-register.css`.
