@@ -43,19 +43,19 @@ export default function StrategicSystemsRegister() {
       status === "Contracted / production" ? /ordered|production/i.test(item.quantityStatus) :
       /planned|pipeline|development|aon|tender/i.test(item.quantityStatus))) &&
     [item.platform,item.category,item.role,item.originCountry,item.definition,item.sourceId].join(" ").toLowerCase().includes(query.toLowerCase())
-  ).sort((a,b) => a.platform.localeCompare(b.platform)),[equipmentRecords,status,query]);
+  ).sort((a,b) => a.platform.localeCompare(b.platform)),[strategicRecords,status,query]);
 
   const totals = useMemo(() => ({
-    operational: equipmentRecords.filter(x => /in_service/i.test(x.quantityStatus)).length,
-    contracted: equipmentRecords.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
-    pipeline: equipmentRecords.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
-  }),[equipmentRecords]);
+    operational: strategicRecords.filter(x => /in_service/i.test(x.quantityStatus)).length,
+    contracted: strategicRecords.filter(x => /ordered|production/i.test(x.quantityStatus)).length,
+    pipeline: strategicRecords.filter(x => /planned|pipeline|development|aon|tender/i.test(x.quantityStatus)).length,
+  }),[strategicRecords]);
 
   return <section className="strategic-register-section">
     <div className="strategic-register-heading">
       <div><span className="strategic-register-kicker">INDIA / STRATEGIC SYSTEMS REGISTER</span><h3>Missiles & <em>strategic systems</em></h3>
       <p>Cross-service public-source register of ballistic and cruise missiles, strategic delivery platforms, air-defence missiles, guided rockets and related programmes. Conventional, nuclear-associated, operational, ordered and proposed records remain distinct.</p></div>
-      <div className="strategic-register-count"><b>{loading ? "—" : equipmentRecords.length}</b><span>source records</span></div>
+      <div className="strategic-register-count"><b>{loading ? "—" : strategicRecords.length}</b><span>source records</span></div>
     </div>
     <div className="strategic-register-stats">
       <div><b>{loading ? "—" : totals.operational}</b><span>In-service records</span></div>
