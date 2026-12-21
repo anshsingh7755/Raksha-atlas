@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-22",
-  "scope": "Selected publicly identified stations and command headquarters; not exhaustive.",
+  "scope": "Selected publicly identified service stations, naval air stations and command headquarters; not exhaustive and not a deployment map.",
   "records": [
     {
       "id": "iaf-ambala",
@@ -38,12 +38,12 @@
       "service": "Air Force",
       "city": "Ghaziabad",
       "state": "Uttar Pradesh",
-      "role": "Major air force station in the National Capital Region.",
+      "role": "Indian Air Force station publicly identified as the original base for the C-17 Globemaster III squadron.",
       "command": "Western Air Command",
-      "sourceUrl": "https://indianairforce.nic.in/",
-      "sourceName": "Indian Air Force",
-      "verificationStatus": "reported",
-      "confidence": "medium",
+      "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=3&relid=99048",
+      "sourceName": "Press Information Bureau — C-17 induction and Hindon basing",
+      "verificationStatus": "official",
+      "confidence": "high",
       "asOfDate": "2026-12-22",
       "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
     },
@@ -218,14 +218,59 @@
       "service": "Navy",
       "city": "Dabolim",
       "state": "Goa",
-      "role": "Naval air station supporting naval aviation.",
+      "role": "Naval air station at Dabolim; publicly associated with INAS 316 and the commissioning of the Navy’s second MH-60R squadron, INAS 335.",
       "command": "Western Naval Command",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2205487&lang=1&reg=1",
+      "sourceName": "Press Information Bureau — INAS 335 at INS Hansa",
+      "verificationStatus": "official",
+      "confidence": "high",
+      "asOfDate": "2026-12-22",
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+    },
+    {
+      "id": "navy-ins-rajali",
+      "name": "INS Rajali",
+      "service": "Navy",
+      "city": "Arakkonam",
+      "state": "Tamil Nadu",
+      "role": "Naval air station publicly identified as the home base of INAS 312 and P-8I long-range maritime reconnaissance aircraft.",
+      "command": "Eastern Naval Command",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2337736&lang=1&reg=3",
+      "sourceName": "Press Information Bureau — Indian Navy LRMR at INS Rajali",
+      "verificationStatus": "official",
+      "confidence": "high",
+      "asOfDate": "2026-12-22",
+      "dataLimitations": "Public institutional reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details."
+    },
+    {
+      "id": "navy-ins-garuda",
+      "name": "INS Garuda",
+      "service": "Navy",
+      "city": "Kochi",
+      "state": "Kerala",
+      "role": "Naval air station publicly identified with the commissioning of INAS 334, the first Indian Navy MH-60R Seahawk squadron.",
+      "command": "Southern Naval Command",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2011073&lang=2&reg=48",
+      "sourceName": "Press Information Bureau — INAS 334 MH-60R commissioning",
+      "verificationStatus": "official",
+      "confidence": "high",
+      "asOfDate": "2026-12-22",
+      "dataLimitations": "Public institutional reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details."
+    },
+    {
+      "id": "navy-ins-dega",
+      "name": "INS Dega",
+      "service": "Navy",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "role": "Naval air station in Visakhapatnam; publicly identified in Navy releases and public aircraft-visit records.",
+      "command": "Eastern Naval Command",
       "sourceUrl": "https://indiannavy.nic.in/",
       "sourceName": "Indian Navy",
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details."
     }
   ]
 }
