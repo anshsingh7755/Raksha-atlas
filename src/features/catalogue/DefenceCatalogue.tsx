@@ -99,10 +99,15 @@ export default function DefenceCatalogue() {
   }, [visibleInventory]);
   const summarizeRows = (rows: InventoryItem[]) => {
     const eligible = rows.filter(item => item.rollupTreatment !== "exclude" && Number.isFinite(item.quantity));
-    const sum = (pattern: RegExp) => eligible.reduce((total,item) => total + (pattern.test(item.quantityStatus) ? Number(item.quantity) : 0),0);
+    const currentRows = eligible.filter(item => /^(in_service|active|operational)$/i.test(item.quantityStatus));
+    const orderedRows = eligible.filter(item => /^(ordered|contracted|contract_signed|in_production)$/i.test(item.quantityStatus));
+    const isOfficial = (item: InventoryItem) => /^(official|verified)$/i.test(item.verificationStatus);
+    const sum = (list: InventoryItem[]) => list.reduce((total,item) => total + Number(item.quantity),0);
     return {
-      current: sum(/^(in_service|active|operational)$/i),
-      ordered: sum(/^(ordered|contracted|in_production)$/i),
+      currentOfficial: sum(currentRows.filter(isOfficial)),
+      currentReported: sum(currentRows.filter(item => !isOfficial(item))),
+      orderedOfficial: sum(orderedRows.filter(isOfficial)),
+      orderedReported: sum(orderedRows.filter(item => !isOfficial(item))),
       numeric: eligible.length,
       excluded: rows.filter(item => item.rollupTreatment === "exclude").length,
       unknown: rows.filter(item => item.quantity == null && item.rollupTreatment !== "exclude").length
@@ -115,12 +120,6 @@ export default function DefenceCatalogue() {
     (service === "All" || item.service.toLowerCase() === service.toLowerCase()) &&
     (!query || [item.system,item.service,item.stage,item.notes,item.deliveryWindow].join(" ").toLowerCase().includes(query.toLowerCase()))
   ), [procurement, service, query]);
-  const serviceCount = (name: Service) => inventory.filter(item => name === "All" || item.service.toLowerCase() === name.toLowerCase()).length;
-  const serviceTotals = useMemo(() => {
-    const rows = inventory.filter(item => service === "All" || item.service.toLowerCase() === service.toLowerCase());
-    const sum = (pattern: RegExp) => rows.reduce((total,item) => total + (pattern.test(item.quantityStatus) && Number.isFinite(item.quantity) ? Number(item.quantity) : 0),0);
-    return { current:sum(/in_service|active|operational/i), ordered:sum(/ordered|contract|in_production/i), reported:rows.filter(item=>/reported|unverified|disputed/i.test(item.verificationStatus)).length };
-  },[inventory,service]);
 
   return <section className="defence-catalogue">
     <div className="catalogue-masthead">
@@ -185,7 +184,7 @@ export default function DefenceCatalogue() {
       <div><span className="catalogue-eyebrow">02 / {mode === "inventory" ? "EQUIPMENT DIRECTORY" : "ACQUISITION PIPELINE"}</span><h2>{mode === "inventory" ? "Explore the" : "What comes"} <em>{mode === "inventory" ? "platforms." : "next."}</em></h2></div>
       <div className="catalogue-mode-switch"><button className={mode === "inventory" ? "active" : ""} onClick={() => setMode("inventory")}>In-service & reference</button><button className={mode === "procurement" ? "active" : ""} onClick={() => setMode("procurement")}>Procurement & future</button></div>
     </div>
-    {mode === "inventory" && <div className="catalogue-service-totals"><div><span>{service === "All" ? "ALL SERVICES" : service.toUpperCase()} · KNOWN IN-SERVICE QUANTITY</span><strong>{serviceTotals.current.toLocaleString("en-IN")}</strong><small>Numeric records only; identified duplicate variant and tranche rows are excluded. Not a readiness count.</small></div><div><span>KNOWN ORDERED / IN-PRODUCTION</span><strong>{serviceTotals.ordered.toLocaleString("en-IN")}</strong><small>Contracted quantities only where a numeric source record exists. Planned requirements are excluded.</small></div><div><span>DATA COVERAGE</span><strong>{serviceTotals.numeric.toLocaleString("en-IN")}</strong><small>Numeric records · {serviceTotals.unknown} quantities undisclosed · {serviceTotals.excluded} duplicate rows excluded.</small></div></div>}
+    {mode === "inventory" && <div className="catalogue-service-totals"><div><span>OFFICIAL / VERIFIED · IN SERVICE</span><strong>{serviceTotals.currentOfficial.toLocaleString("en-IN")}</strong><small>Officially sourced numeric quantities.</small></div><div><span>REPORTED · IN SERVICE</span><strong>{serviceTotals.currentReported.toLocaleString("en-IN")}</strong><small>Secondary estimates; not an official readiness count.</small></div><div><span>OFFICIAL / VERIFIED · ORDERED</span><strong>{serviceTotals.orderedOfficial.toLocaleString("en-IN")}</strong><small>Contract quantities with official evidence.</small></div><div><span>REPORTED · ORDERED</span><strong>{serviceTotals.orderedReported.toLocaleString("en-IN")}</strong><small>Secondary-source contract quantities.</small></div><div><span>DATA COVERAGE</span><strong>{serviceTotals.numeric.toLocaleString("en-IN")}</strong><small>Numeric records · {serviceTotals.unknown} undisclosed · {serviceTotals.excluded} duplicate rows excluded.</small></div></div>}
     <div className="catalogue-filterbar">
       <label className="catalogue-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search platform, class, manufacturer or role…"/>{query && <button onClick={() => setQuery("")}>Clear</button>}</label>
       {mode === "inventory" && <label className="catalogue-select"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(value => <option key={value}>{value}</option>)}</select><ChevronDown size={13}/></label>}
@@ -195,7 +194,7 @@ export default function DefenceCatalogue() {
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
     {mode === "inventory" ? <div className="catalogue-inventory-groups">
       {inventoryGroups.map((group,index) => { const totals = summarizeRows(group.items); return <section className="catalogue-category-section" key={group.name}>
-        <header className="catalogue-category-heading"><div><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} catalogue records</small></div><div className="catalogue-category-totals"><span><b>{totals.current.toLocaleString("en-IN")}</b> listed in service</span><span><b>{totals.ordered.toLocaleString("en-IN")}</b> ordered / in production</span></div></header>
+        <header className="catalogue-category-heading"><div><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} catalogue records</small></div><div className="catalogue-category-totals"><span><b>{totals.currentOfficial.toLocaleString("en-IN")}</b> official current</span><span><b>{totals.currentReported.toLocaleString("en-IN")}</b> reported current</span><span><b>{totals.orderedOfficial.toLocaleString("en-IN")}</b> official ordered</span><span><b>{totals.orderedReported.toLocaleString("en-IN")}</b> reported ordered</span></div></header>
         <div className="catalogue-card-grid">
         {group.items.map(item => <article className="catalogue-platform-card catalogue-platform-card-clickable" key={item.id} role="button" tabIndex={0} aria-label={`Open ${item.platform} profile`} onClick={() => setSelectedItem(item)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedItem(item); } }}>
           <div className="platform-card-visual">
