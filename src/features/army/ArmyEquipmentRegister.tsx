@@ -78,11 +78,11 @@ export default function ArmyEquipmentRegister() {
       {!visible.length && <p className="army-register-empty">No Army equipment records match these filters.</p>}
     </div>}
     {selected && <div className="army-register-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}>
-      <section className="army-register-dossier" role="dialog" aria-modal="true" aria-labelledby="maritime-dossier-title">
-        <button className="army-register-close" type="button" onClick={()=>setSelected(null)} aria-label="Close naval platform dossier"><X size={19}/></button>
+      <section className="army-register-dossier" role="dialog" aria-modal="true" aria-labelledby="army-dossier-title">
+        <button className="army-register-close" type="button" onClick={()=>setSelected(null)} aria-label="Close Army platform dossier"><X size={19}/></button>
         {selected.imageUrl && <div className="army-register-image"><img src={selected.imageUrl} alt={selected.platform}/></div>}
         <div className="army-register-dossier-body">
-          <span className="army-register-kicker">ARMY EQUIPMENT DOSSIER / {selected.id}</span><h3 id="maritime-dossier-title">{selected.platform}</h3>
+          <span className="army-register-kicker">ARMY EQUIPMENT DOSSIER / {selected.id}</span><h3 id="army-dossier-title">{selected.platform}</h3>
           <p>{selected.definition || "No descriptive source note is available for this record."}</p>
           <div className="army-register-dossier-facts">
             <div><span>Lifecycle</span><b>{statusLabel(selected.quantityStatus)}</b></div>
