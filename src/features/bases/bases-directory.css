@@ -15,3 +15,5 @@
 .bases-error{border-color:rgba(210,105,105,.5);color:#d98e8e}
 @media(max-width:950px){.bases-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.bases-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.base-profile-details{margin-top:14px;border-top:1px solid var(--line);padding-top:11px}.base-profile-details summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;color:#9db0ff;font:10px "DM Mono";letter-spacing:.04em}.base-profile-details summary::-webkit-details-marker{display:none}.base-profile-details[open] summary{margin-bottom:12px}.base-profile-details dl{display:grid;gap:9px;margin:0}.base-profile-details dl>div{display:grid;grid-template-columns:minmax(95px,.7fr) minmax(0,1.3fr);gap:10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.base-profile-details dt{color:var(--muted);font:9px "DM Mono";text-transform:uppercase}.base-profile-details dd{margin:0;color:var(--text);font-size:10px;line-height:1.5;overflow-wrap:anywhere}.base-profile-details dd a{color:#9db0ff}
