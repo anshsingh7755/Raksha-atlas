@@ -15,7 +15,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 30.3782,
+      "mapLongitude": 76.7767,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-adampur",
@@ -30,7 +33,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 31.43224,
+      "mapLongitude": 75.71484,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-hindon",
@@ -45,7 +51,10 @@
       "verificationStatus": "official",
       "confidence": "high",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 28.662835,
+      "mapLongitude": 77.42729,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-gwalior",
@@ -60,7 +69,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 26.211624,
+      "mapLongitude": 78.182648,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-jodhpur",
@@ -75,7 +87,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 26.242625,
+      "mapLongitude": 73.025391,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-tezpur",
@@ -90,7 +105,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 26.633333,
+      "mapLongitude": 92.8,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-sulur",
@@ -105,7 +123,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 11.012039,
+      "mapLongitude": 76.961396,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-thanjavur",
@@ -120,7 +141,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 10.786999,
+      "mapLongitude": 79.137827,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-hasimara",
@@ -135,7 +159,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 26.489,
+      "mapLongitude": 89.527,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "iaf-bareilly",
@@ -150,7 +177,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 28.364,
+      "mapLongitude": 79.415,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-western-command",
@@ -165,7 +195,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 19.068493,
+      "mapLongitude": 72.880505,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-southern-command",
@@ -180,7 +213,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 9.921673,
+      "mapLongitude": 76.26549,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-eastern-command",
@@ -195,7 +231,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 17.675749,
+      "mapLongitude": 83.250835,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-ins-kadamba",
@@ -210,7 +249,10 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 14.8,
+      "mapLongitude": 74.13,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-ins-hansa",
@@ -225,7 +267,10 @@
       "verificationStatus": "official",
       "confidence": "high",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details."
+      "dataLimitations": "Public directory reference only. No live deployment, readiness, unit-level or security-sensitive details.",
+      "mapLatitude": 15.387,
+      "mapLongitude": 73.815,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-ins-rajali",
@@ -240,7 +285,10 @@
       "verificationStatus": "official",
       "confidence": "high",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public institutional reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details."
+      "dataLimitations": "Public institutional reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details.",
+      "mapLatitude": 13.08,
+      "mapLongitude": 79.67,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-ins-garuda",
@@ -255,7 +303,10 @@
       "verificationStatus": "official",
       "confidence": "high",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public institutional reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details."
+      "dataLimitations": "Public institutional reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details.",
+      "mapLatitude": 9.921673,
+      "mapLongitude": 76.26549,
+      "mapCoordinatePrecision": "city_approximate"
     },
     {
       "id": "navy-ins-dega",
@@ -270,7 +321,33 @@
       "verificationStatus": "reported",
       "confidence": "medium",
       "asOfDate": "2026-12-22",
-      "dataLimitations": "Public directory reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details."
+      "dataLimitations": "Public directory reference only. No coordinates, aircraft disposition, readiness, operating schedule or unit-level deployment details.",
+      "mapLatitude": 17.675749,
+      "mapLongitude": 83.250835,
+      "mapCoordinatePrecision": "city_approximate"
+    }
+  ],
+  "coordinatePolicy": "Map markers use approximate city-centre reference coordinates only. They are not the coordinates of an air station, naval base, runway, perimeter or facility. Multiple establishments in one city share a reference point. No readiness, unit disposition or deployment information is represented.",
+  "coordinateSources": [
+    {
+      "name": "Hindustan Times Labs — Indian city geodata",
+      "url": "https://github.com/HindustanTimesLabs/shapefiles/blob/master/india/city/india_cities.csv",
+      "coverage": "Public city reference points including Ghaziabad, Gwalior, Jodhpur, Coimbatore, Thanjavur, Mumbai, Kochi and Visakhapatnam."
+    },
+    {
+      "name": "Government of India — Ministry of Earth Sciences station coordinates (2023)",
+      "url": "https://moes.gov.in/sites/default/files/LS-English-5419-05042023.pdf",
+      "coverage": "Public city/station reference used as a cross-check for Tezpur and Visakhapatnam; not interpreted as installation coordinates."
+    },
+    {
+      "name": "Public place coordinate references",
+      "url": "https://www.latlong.info/india/",
+      "coverage": "Approximate city-level references for Adampur, Alipurduar and other smaller cities."
+    },
+    {
+      "name": "CityAPI — Arakkonam city reference",
+      "url": "https://cityapi.org/cities/in/arakkonam",
+      "coverage": "Approximate city centre only."
     }
   ]
 }
