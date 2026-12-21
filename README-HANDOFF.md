@@ -1,3 +1,15 @@
+### Canonical equipment catalogue and list-first view — 22 December 2026
+
+- Replaced one-to-one category grouping with a canonical presentation taxonomy covering combat aircraft, support/surveillance aircraft, helicopters, uncrewed systems, naval combatants, submarines, naval auxiliaries, land armour, artillery, weapons, air defence/sensors/EW, space, support infrastructure, programmes/upgrades and other equipment.
+- Procurement, development, upgrade and overhaul category rows are classified into a separate **Programmes & upgrades** group before platform-type matching. The source category label remains visible on each row; source JSON is not rewritten.
+- Category filtering now operates on canonical groups, consolidating near-duplicate labels while retaining the original record category.
+- Inventory now defaults to compact list view; grid remains available. List rows retain the existing click-to-open dossier, evidence, lifecycle and attribution interactions.
+- Platform dossier now shows canonical + source category, procurement year, variant and source ID alongside the existing lifecycle, quantity, origin, manufacturer, role, technical profile and evidence fields.
+- Inventory and procurement API requests load independently; a failed pipeline endpoint no longer prevents the inventory directory from rendering.
+- Added static regression coverage for canonical taxonomy, procurement separation, list default and source ID display.
+- Commits: `d9958ee` (taxonomy/list default), `f839b65` (compact list styling), `b3477ff` (independent loading), `8eb0426` (taxonomy tests), `d60eedd` (procurement classification priority).
+- Validation intentionally deferred at the user's request. No build, test or browser result is claimed for this pass.
+
 ### Installation directory next pass — 22 December 2026
 
 - Added independent Aviation / Naval / Public directory and Verified / Unverified filters.
