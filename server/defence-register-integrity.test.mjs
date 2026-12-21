@@ -95,3 +95,15 @@ test("aircraft showcase uses distinct attributable programme imagery and opens a
   assert.match(showcase, /setProfileOpen\(true\)/);
   assert.doesNotMatch(showcase, /raksha-aerospace-bg\.webp/);
 });
+
+test("equipment catalogue groups synonymous source categories into a canonical taxonomy and defaults to list view", () => {
+  const catalogue = fs.readFileSync(path.join(root, "src/features/catalogue/DefenceCatalogue.tsx"), "utf8");
+  assert.match(catalogue, /const canonicalCategory = \(raw: string\)/);
+  for (const category of ["Combat aircraft","Support & surveillance aircraft","Helicopters","Uncrewed systems","Naval combatants","Submarines","Naval support & auxiliary","Land vehicles & armour","Artillery & fires","Weapons & munitions","Air defence, sensors & EW","Space systems"]) {
+    assert.ok(catalogue.includes(category), "canonical group missing: " + category);
+  }
+  assert.match(catalogue, /useState<"grid" \| "list">\("list"\)/);
+  assert.match(catalogue, /canonicalCategory\(item\.category\) === category/);
+  assert.match(catalogue, /Promise\.allSettled\(/);
+  assert.match(catalogue, /Source ID: \{selectedItem\.sourceId/);
+});
