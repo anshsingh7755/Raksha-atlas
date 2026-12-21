@@ -5,7 +5,7 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 > **Project handoff:** This README is a concise project overview. For detailed implementation status, validation gaps and next steps, read [README-HANDOFF.md](README-HANDOFF.md) and the [delivery roadmap](docs/roadmap/README.md). Check the current Git branch and worktree before relying on any status summary.
 
 
-- **Inventory directory upgrade (2026-12-22):** platform cards now open sourced profiles; inventory is phase-grouped with duplicate-aware known current/ordered counts; key aircraft data/images and credits were refreshed; Tejas Mk1A contracts (83 + 97 = 180 total: 141 fighters + 39 trainers) are separated from the reported 120-aircraft Tejas Mk2 planning baseline; public Air Force/Naval base records expanded. PostgreSQL migration `002` remains staged, not applied.
+- **Inventory directory upgrade (2026-12-22):** platform cards open sourced profiles; catalogue is phase-grouped with separate official/reported current and contract rollups; duplicate tranches are excluded; verified Tejas Mk1A (83 + 97 = 180: 141 fighters + 39 trainers) is kept separate from the reported 120-aircraft Tejas Mk2 planning baseline; Army/Navy platform imagery and source-backed Arjun, T-90, K9, Pinaka and base records were enriched. PostgreSQL migration `002` remains staged, not applied.
 
 ## Project at a glance
 
