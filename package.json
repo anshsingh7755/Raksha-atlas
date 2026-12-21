@@ -23,7 +23,8 @@
     "build:next": "npm run build --prefix frontend",
     "start:next": "npm run start --prefix frontend",
     "db:import:platforms": "node scripts/import-normalized-platform-register.mjs",
-    "db:reconcile:inventory": "node scripts/reconcile-inventory-register.mjs"
+    "db:reconcile:inventory": "node scripts/reconcile-inventory-register.mjs",
+    "data:audit:inventory-taxonomy": "node scripts/audit-inventory-taxonomy.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
