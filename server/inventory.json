@@ -15,7 +15,18 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-ins-vikrant-commission",
-    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1856230&lang=2&reg=48"
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1856230&lang=2&reg=48",
+    "capabilitySummary": "Indigenous STOBAR aircraft carrier. Public specifications state an endurance of 7,500 nautical miles; this is a published design figure, not a live operating radius.",
+    "technicalProfile": {
+      "platformType": "STOBAR aircraft carrier",
+      "manufacturer": "Cochin Shipyard Limited",
+      "length": "262.5 m",
+      "displacement": "Approximately 43,000 tonnes",
+      "maximumSpeed": "28 knots",
+      "range": "7,500 nautical miles (published endurance)",
+      "airWingCapacity": "Designed to operate an air wing of about 30 aircraft"
+    },
+    "dataLimitations": "Range and air-wing capacity are published design specifications. Actual operating profile, embarked aircraft at a given time and deployment location are not represented."
   },
   {
     "id": "ins-vikramaditya",
@@ -33,7 +44,18 @@
     "confidence": "high",
     "verificationStatus": "official",
     "sourceId": "pib-two-carrier-force",
-    "sourceUrl": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=154353&lang=1&reg=3"
+    "sourceUrl": "https://indiannavy.gov.in/content/ins-vikramaditya",
+    "capabilitySummary": "STOBAR aircraft carrier acquired from Russia and commissioned into the Indian Navy in 2013. The Indian Navy publishes a range of over 7,000 nautical miles.",
+    "technicalProfile": {
+      "platformType": "STOBAR aircraft carrier",
+      "manufacturer": "Sevmash (refit and conversion)",
+      "length": "Approximately 284 m",
+      "displacement": "Approximately 44,500 tonnes",
+      "maximumSpeed": "Over 30 knots",
+      "range": "Over 7,000 nautical miles (published endurance)",
+      "airWingCapacity": "Designed to operate more than 30 aircraft"
+    },
+    "dataLimitations": "Range and aircraft capacity are published platform specifications, not a statement of current embarked aircraft or operational availability."
   },
   {
     "id": "project-75-kalvari",
@@ -67,7 +89,19 @@
     "definition": "Public class-level count; individual platform status should be checked against Navy releases.",
     "confidence": "medium",
     "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "sourceId": "wikipedia-indian-armed-forces",
+    "capabilitySummary": "Kolkata-class guided-missile destroyers built by Mazagon Dock Shipbuilders Limited. Public yard specifications list approximately 7,450 tonnes displacement and a top speed of 30 knots.",
+    "technicalProfile": {
+      "platformType": "Guided-missile destroyer",
+      "manufacturer": "Mazagon Dock Shipbuilders Limited",
+      "length": "163.95 m",
+      "breadth": "17.71 m",
+      "displacement": "7,450 tonnes",
+      "maximumSpeed": "30 knots",
+      "range": "Not stated in the linked MDL class specification"
+    },
+    "sourceUrl": "https://mazagondock.in/english/pages/destroyer",
+    "dataLimitations": "The linked MDL specification does not provide a range figure. No range is inferred from another class or propulsion configuration."
   },
   {
     "id": "shivalik-frigate-class",
@@ -84,7 +118,18 @@
     "definition": "Public class-level count; not a complete frigate inventory.",
     "confidence": "medium",
     "verificationStatus": "verified",
-    "sourceId": "wikipedia-indian-armed-forces"
+    "sourceId": "wikipedia-indian-armed-forces",
+    "capabilitySummary": "Shivalik-class stealth guided-missile frigates. Published reference specifications describe a range in excess of 5,000 nautical miles at 18 knots.",
+    "technicalProfile": {
+      "platformType": "Stealth guided-missile frigate",
+      "manufacturer": "Mazagon Dock Shipbuilders Limited",
+      "length": "144 m",
+      "displacement": "Approximately 6,200 tonnes full load",
+      "maximumSpeed": "32 knots",
+      "range": "Over 5,000 nautical miles at 18 knots"
+    },
+    "sourceUrl": "https://www.usni.org/magazines/proceedings/2025/december/indias-stealthy-shivalik-and-nilgiri-class-frigates",
+    "dataLimitations": "Range is a published reference figure at the stated speed; real-world endurance varies with load, sea state and operating profile."
   },
   {
     "id": "anti-submarine-shallow-water-craft",
