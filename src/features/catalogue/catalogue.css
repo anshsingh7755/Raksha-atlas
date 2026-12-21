@@ -187,13 +187,13 @@ html[data-theme="light"] .platform-profile-stats>div,html[data-theme="light"] .p
 @media(max-width:720px){.platform-profile-modal{grid-template-columns:1fr;max-height:90vh}.platform-profile-visual,.platform-profile-visual img{min-height:220px;max-height:260px}.platform-profile-body{padding:24px 18px}}
 
 
-.catalogue-service-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+ .catalogue-service-totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
 .catalogue-service-totals>div{display:flex;flex-direction:column;gap:5px;padding:7px 12px;border-right:1px solid var(--line)}
 .catalogue-service-totals>div:last-child{border-right:0}
 .catalogue-service-totals span{font:9px "DM Mono";letter-spacing:.08em;color:var(--muted)}
 .catalogue-service-totals strong{font:600 26px "Space Grotesk";color:var(--text)}
 .catalogue-service-totals small{font-size:10px;line-height:1.45;color:var(--muted)}
-@media(max-width:700px){.catalogue-service-totals{grid-template-columns:1fr}.catalogue-service-totals>div{border-right:0;border-bottom:1px solid var(--line)}.catalogue-service-totals>div:last-child{border-bottom:0}}
+@media(max-width:950px){.catalogue-service-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:700px){.catalogue-service-totals{grid-template-columns:1fr}.catalogue-service-totals>div{border-right:0;border-bottom:1px solid var(--line)}.catalogue-service-totals>div:last-child{border-bottom:0}}
 
 /* Phase-based equipment directory */
 .catalogue-inventory-groups{display:grid;gap:30px}
