@@ -154,8 +154,8 @@ async function applyPlan(pool, plan) {
           capability_profile=EXCLUDED.capability_profile,
           data_limitations=EXCLUDED.data_limitations, updated_at=NOW()`,
         [row.variantId, row.platformId, row.variantName, row.categoryId, row.serviceId,
-          row.lifecycleStatus, row.inductedYear ? `${row.inductedYear}-01-01` : null,
-          JSON.stringify({ role: row.role, sourceRecordId: row.sourceRecordId }),
+          row.lifecycleStatus, null,
+          JSON.stringify({ role: row.role, sourceRecordId: row.sourceRecordId, inductedYear: row.inductedYear }),
           "Counts are source-reported class-level figures; no readiness or deployment inference."],
       );
 
@@ -186,7 +186,7 @@ async function applyPlan(pool, plan) {
           `INSERT INTO inventory_ledger_events
             (id, variant_id, service_id, event_type, quantity, as_of_date,
              verification_status, source_evidence_id, notes)
-           VALUES ($1,$2,$3,$4,$5,CURRENT_DATE,$6,$7,$8)
+           VALUES ($1,$2,$3,$4,$5,NULL,$6,$7,$8)
            ON CONFLICT (id) DO UPDATE SET quantity=EXCLUDED.quantity,
             event_type=EXCLUDED.event_type, verification_status=EXCLUDED.verification_status,
             source_evidence_id=EXCLUDED.source_evidence_id, notes=EXCLUDED.notes`,
