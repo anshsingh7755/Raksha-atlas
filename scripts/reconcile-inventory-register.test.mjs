@@ -61,6 +61,34 @@ test("normalizes INS prefixes and class suffixes without collapsing model varian
     { id: "ship", service: "Navy", platform: "INS Visakhapatnam", sourceId: "s1" },
     { id: "fighter", service: "Air Force", platform: "Tejas Mk1A", sourceId: "s2" },
   ], register);
-  assert.equal(report.exactMatches, 2);
-  assert.deepEqual(report.rows.map((row) => row.matchedRegisterId), ["visakhapatnam", "tejas-mk1a"]);
+  assert.equal(report.exactMatches, 1);
+  assert.equal(report.individualToClassCandidates, 1);
+  assert.equal(report.rows[0].matchStatus, "individual_to_class_candidate");
+  assert.equal(report.rows[0].matchedRegisterId, null);
+  assert.equal(report.rows[0].candidateRegisterId, "visakhapatnam");
+  assert.equal(report.rows[1].matchedRegisterId, "tejas-mk1a");
+});
+
+test("flags quantity and lifecycle conflicts without overwriting either register", () => {
+  const report = buildReconciliation([{
+    id: "m777", service: "Army", platform: "M777",
+    quantity: 145, quantityStatus: "in_service", sourceId: "s3",
+  }], [{
+    id: "m777-register", service: "Army", className: "M777",
+    count: 145, status: "ordered",
+  }]);
+  assert.equal(report.exactMatches, 1);
+  assert.ok(report.rows[0].issues.includes("lifecycle_conflict"));
+  assert.ok(!report.rows[0].issues.includes("quantity_conflict"));
+  assert.equal(report.rows[0].quantityStatus, "in_service");
+});
+
+test("flags quantity disagreement while retaining the candidate register ID", () => {
+  const report = buildReconciliation([{
+    id: "ship-class", service: "Navy", platform: "Kamorta",
+    quantity: 3, quantityStatus: "in_service", sourceId: "s4",
+  }], [{ id: "kamorta-register", service: "Navy", className: "Kamorta class", count: 4, status: "in_service" }]);
+  assert.ok(report.rows[0].issues.includes("quantity_conflict"));
+  assert.equal(report.rows[0].matchedRegisterId, "kamorta-register");
+  assert.equal(report.rows[0].quantity, 3);
 });
