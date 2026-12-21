@@ -13,6 +13,12 @@ Raksha Atlas is still running on the root **React + TypeScript + Vite frontend**
 
 The work in this pass is a **targeted audit and partial implementation**, not completion of the entire master prompt. Detailed evidence and gaps are in [the 22 December defence data audit](docs/audits/2026-12-22-defence-data-audit.md).
 
+### Latest follow-on changes — 22 December 2026
+
+- Inventory directory now supports a compact list layout alongside the card grid, per-category collapse/expand controls, and a one-click reset for search/category/lifecycle filters.
+- Platform imagery quality: removed ten known mismatched images from the platform register (including wrong aircraft, ship-class and vehicle photos). Where an exact image could not be confidently matched, the catalogue falls back to its platform-specific reference or neutral placeholder rather than presenting an incorrect vehicle as fact.
+- These GitHub commits are implementation changes only. The new UI has **not yet been confirmed by CI or a live browser session**; check the workflow for the latest branch HEAD before treating it as validated.
+
 ### Changes committed in this pass
 
 | Area | Change |
