@@ -3,7 +3,7 @@
 > **Last documentation update: 22 December 2026**  
 > **Repository:** `anshsingh7755/Raksha-atlas`  
 > **Active branch:** `work/inventory-programmes-bases-redesign`  
-> **Latest confirmed GitHub HEAD at handoff preparation:** `42863881543e5721d479b027bd27c29b6eb0e495`  
+> **Latest implementation commit:** `74a46ed2a781a38de3e68c283cbda45e5042e8b6` (inventory, programme, base-directory and README changes are on this branch)  
 > **Purpose of this file:** the authoritative restart point for a new ChatGPT conversation. Read this file, then inspect the actual Git branch/status before editing code.
 
 ## Current position — 22 December 2026
@@ -60,7 +60,7 @@ The TypeScript newline correction was also committed as `1b8e46f` earlier in thi
 - Bases: added selectable Air Force and Navy public-reference directories inside Inventory. They appear only after selecting the matching service and opening Base directory. Current unit-level aircraft assignments are deliberately not displayed; runway / ICAO fields remain unfilled unless independently verified.
 - Theatre Atlas: removed only the procurement panel and its extra procurement requests. The map, layout, map controls, state selection, range profiles and scenario interactions are retained. Recheck visually to confirm no regression.
 - Data limitation: the new base directory is an initial curated subset (26 Air Force stations and 16 naval establishments), not a verified exhaustive national list. Do not describe it as all 82 air bases. Some records rely on public secondary directories; strengthen primary-source verification before production publication.
-- Validation: source updates were committed on `work/inventory-programmes-bases-redesign`; a local npm build, tests, Docker run and browser review have **not** been executed from this environment. Do not claim the website is running or deployment is complete.
+- Validation: Vercel preview build for `74a46ed2a781a38de3e68c283cbda45e5042e8b6` reached **READY** at `https://raksha-atlas-git-work-inventory-84d356-anshsingh7755s-projects.vercel.app`. Build log shows `tsc -b && vite build` passed. Browser-level visual checks and automated test suite have not yet been run. Production remains unchanged.
 
 ## Repository and architecture reference
 
