@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Installation directory UI (2026-12-22):** the existing Air & Naval Bases page now loads the 82 aviation and 15 naval source rows alongside the existing 18 public city-reference entries. It displays supplied runway/year/association fields, preserves unknowns, and labels source rows unverified; no unverified coordinates are mapped.
+
 - **Military installation source register (2026-12-22):** imported all 82 supplied aviation-installation rows and 15 naval-installation rows into `server/installation-source-register.json`, preserving source values, unknowns and association suffixes. All remain explicitly unverified with null coordinates; no facility coordinates or missing aircraft names are inferred. Added read-only `GET /api/installations`, `GET /api/installations/:id`, and regression tests. Existing 18-record approximate-city Theatre Atlas register is unchanged.
 
 - **Inventory taxonomy audit (2026-12-22):** added a read-only audit command to classify the existing 365 inventory rows into broad review groups, separate procurement/modernisation and capability records from physical holdings, and list categories requiring human decisions. No source inventory rows or quantities are changed. Run `npm run data:audit:inventory-taxonomy`; regression tests cover classification and read-only behavior.
