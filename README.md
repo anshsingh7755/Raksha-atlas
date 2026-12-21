@@ -6,6 +6,8 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 
 ## Latest UI update — 22 December 2026
 
+- **Latest implementation commit:** `780892177eebe2d7af900b3e1f2e22dd536fbc67` · **Preview:** https://raksha-atlas-apse8uldv-anshsingh7755s-projects.vercel.app
+
 - Inventory now uses a compact equipment register with expandable evidence/details; hardcoded Tejas/AMCA/IMRH feature cards have been removed. Public range/specification details were added for INS Vikrant, INS Vikramaditya, Kolkata class and Shivalik class.
 - Naval/space procurement is shown in Programmes, not inside Theatre Atlas. Air and naval base directories are selectable only after choosing Air Force or Navy in Inventory.
 - Base coverage is an initial public-source index, not a complete list; live unit-level aircraft assignments are intentionally excluded. Vercel preview build passed on the working branch; browser-level visual review and the full test suite remain.
