@@ -1,3 +1,14 @@
+### Primary-source verification tranche — 22 December 2026
+
+- Added three official Ministry of Defence / PIB entries to `server/sources.json`: Project 75 submarine commissioning milestones, INS Arighaat commissioning and INS Tushil commissioning.
+- Updated eight inventory rows from `reported` to `official` with direct source links and high confidence for the narrow claims of platform identity and commissioning: INS Kalvari, INS Khanderi, INS Karanj, INS Vela, INS Vagir, INS Vagsheer, INS Arighaat and INS Tushil.
+- The official Project 75 source confirms the six boats and their commissioning months/years. Separate PIB releases confirm Arighaat and Tushil commissioning.
+- Did not promote INS Arihant, INS Aridhaman, Pinaka current launcher quantity or Tejas current fleet quantity because the sources inspected in this tranche did not establish those specific claims.
+- No operational readiness, availability, patrol status, deployment, classified characteristics or inventory totals were inferred.
+- Updated `server/inventory-quality-audit.json` with the tranche and counts; added static integrity coverage.
+- Commits: `33cf2e2` (source register), `fe273ff` (inventory), `95b9f98` (audit), `e4f3dac` (coverage), plus README/handoff commits.
+- No build, tests or browser validation run; validation remains deferred.
+
 ### Cross-service inventory reconciliation — 22 December 2026
 
 - Added `server/inventory-quality-audit.json` as a source-preserving audit of the 365-row inventory snapshot.
