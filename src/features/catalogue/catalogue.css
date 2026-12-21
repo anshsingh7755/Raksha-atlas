@@ -227,7 +227,6 @@ html[data-theme="light"] .platform-profile-stats>div,html[data-theme="light"] .p
 .catalogue-category-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
 .catalogue-collapse-button{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:9px "DM Mono";white-space:nowrap;cursor:pointer}
 .catalogue-collapse-button svg{transition:transform .18s ease}
-.catalogue-category-section:has(.catalogue-collapse-button span:first-child) .catalogue-collapse-button svg{transform:rotate(180deg)}
 .catalogue-card-list{grid-template-columns:1fr;gap:8px}
 .catalogue-card-list .catalogue-platform-card{display:grid;grid-template-columns:minmax(180px,26%) minmax(0,1fr);min-height:154px}
 .catalogue-card-list .platform-card-visual{height:100%;min-height:154px;border:0;border-right:1px solid var(--line)}
