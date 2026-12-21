@@ -21,6 +21,14 @@
 - Added tests for category classification, record preservation and human-review flags. No quantities, lifecycle values, source evidence, or inventory rows were rewritten; this is an audit aid, not source verification.
 - Validation is pending in GitHub Actions; do not treat the taxonomy as migrated or the report as authoritative until reviewed.
 
+### Installation source register and API — 22 December 2026
+
+- Added `server/installation-source-register.json` with all 82 aviation installation rows and 15 naval installation rows transcribed from the user-provided master specification.
+- Source aircraft/vessel associations and unknown values are preserved. These are source-supplied records, not independently verified facility facts; all coordinates remain null and all verification states are unverified.
+- Added read-only `GET /api/installations` with basic query/type/service filters and `GET /api/installations/:id` for an individual source record.
+- Added `server/installation-source-register.test.mjs` for 82/15 counts, source order, null preservation and association suffixes.
+- Existing `server/bases.json` and its 18 approximate-city Theatre Atlas markers are unchanged. Do not map the 97 source rows until locations and installation identities are independently verified.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
