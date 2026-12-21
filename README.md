@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Air Force aircraft dossier register (2026-12-22):** added a source-driven aircraft and aviation-systems directory to the Air Force inventory view. It filters aircraft-related inventory rows from `/api/inventory`, separates operational / ordered-production / pipeline stages, supports search, and opens a dossier with lifecycle, quantity, variant/technical profile, verification, limitations, source and image attribution. No quantities or source rows were changed.
+
 - **Equipment taxonomy and register view (2026-12-22):** the catalogue now consolidates 140+ source category labels into a smaller canonical service taxonomy, separates procurement/development/upgrade rows from physical equipment groups, and opens in compact list mode. Original source category labels remain visible on each equipment row and in its profile; no inventory quantities or source records were rewritten.
 
 > Active branch: `work/vercel-api-adaptation` · Latest implementation commit: `95e35d0bcb72632c00c907ce7045e5c1b3bb3b0c`
