@@ -297,6 +297,9 @@ That successful check preceded the latest frontend and documentation restructuri
 Next work is listed in the current-position section above. Do not treat the V5 schema as a completed database migration, and do not rerun legacy imports without checking target DB state and backups.
 
 ## Git handoff
+
+- Latest source commit after reconciliation-key normalization fix: `afdee16ee605542c14418dd8a99444d2066e3314` (CI pending at handoff).
+
 - Repository: `anshsingh7755/Raksha-atlas`
 - Branch updated by this documentation change: `work/vercel-api-adaptation`
 - Previous code baseline before these handbook commits: `1499cdd7f7c6a6b7add460836dc9b91580e4776d`
