@@ -1,11 +1,13 @@
 
 ### Aircraft showcase imagery and profile pass — 22 December 2026
 
+Latest validation/documentation update commit is pending.
+
 - Replaced the one-image-for-three-programmes showcase with separate Tejas Mk1A, Tejas Mk2 and ADA AMCA model references. The AMCA asset is explicitly identified as an early programme model, not an aircraft in service or a final configuration.
 - Added visible image attribution, linked programme references, separate programme status labels and a responsive click-to-open dossier modal with aircraft-specific summary/specification fields.
 - Added an integrity test for distinct source-image references, attribution links and modal accessibility hooks.
 - Commits: `3adc7c1` (profile data and modal), `7a0d368` (responsive styles), `6be6d30` (regression test).
-- Validation is pending: no local browser session was run in this pass. Await GitHub Actions for the test/build result; external image host availability should be checked in browser.
+- **Validation passed:** GitHub Actions run [50922495203](https://github.com/anshsingh7755/Raksha-atlas/actions/runs/50922495203) completed `npm ci`, `npm test` and `npm run build` successfully for the aircraft showcase commits. No local browser session was run; verify external image host availability and modal behavior in a live browser before release.
 
 # Raksha Atlas — Living Project Handoff
 
