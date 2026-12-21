@@ -131,3 +131,17 @@ test("Navy fleet register is sourced from the Navy inventory and exposes ship an
   assert.match(register, /sourceUrl/);
   assert.match(catalogue, /service === "Navy" && mode === "inventory" && <MaritimeFleetRegister \/>/);
 });
+
+test("Army equipment register is source-driven and exposes land-system dossiers", () => {
+  const register = fs.readFileSync(path.join(root, "src/features/army/ArmyEquipmentRegister.tsx"), "utf8");
+  const catalogue = fs.readFileSync(path.join(root, "src/features/catalogue/DefenceCatalogue.tsx"), "utf8");
+  assert.match(register, /apiGet<\{items\?:ArmyRecord\[\]\}>\("\/api\/inventory\?service=Army"\)/);
+  assert.match(register, /tank\|armou\?red\|infantry fighting/);
+  assert.match(register, /artillery\|howitzer\|rocket\|missile/);
+  assert.match(register, /air defence\|air defense\|radar/);
+  assert.match(register, /technicalProfile/);
+  assert.match(register, /verificationStatus/);
+  assert.match(register, /dataLimitations/);
+  assert.match(register, /sourceUrl/);
+  assert.match(catalogue, /service === "Army" && mode === "inventory" && <ArmyEquipmentRegister \/>/);
+});
