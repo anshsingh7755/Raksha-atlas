@@ -45,6 +45,36 @@ const visualReferences: Array<{ match: RegExp; src: string; alt: string }> = [
 const imageForPlatform = (item: InventoryItem) =>
   item.imageUrl || visualReferences.find(({ match }) => match.test([item.platform,item.category,item.role,item.variant || ""].join(" ")))?.src;
 
+const canonicalCategory = (raw: string) => {
+  const value = raw.toLowerCase();
+  if (/fighter|multirole fighter|light combat aircraft|strike aircraft/.test(value)) return "Combat aircraft";
+  if (/trainer aircraft|trainer$|transport aircraft|tanker|refuelling|aerial refuelling|aew|early warning|awacs|maritime patrol|reconnaissance aircraft|vip transport/.test(value)) return "Support & surveillance aircraft";
+  if (/helicopter/.test(value)) return "Helicopters";
+  if (/uav|ucav|uncrewed|unmanned|rpas|loitering munition|high-altitude pseudo-satellite/.test(value)) return "Uncrewed systems";
+  if (/submarine|midget submarine/.test(value)) return "Submarines";
+  if (/carrier|destroyer|frigate|corvette|anti-submarine warfare craft|fast attack craft|interceptor craft/.test(value)) return "Naval combatants";
+  if (/vessel|ship|craft|tug|landing craft|amphibious|survey|replenishment|mine countermeasure|diving support/.test(value)) return "Naval support & auxiliary";
+  if (/tank|armour|armored|armoured|infantry fighting|ifv|personnel carrier|mobility vehicle|utility vehicle|logistics vehicle|mine-clearing|mine-laying|bridging vehicle|recovery vehicle|ambulance|motorcycle|pickup|staff transport|minibus/.test(value)) return "Land vehicles & armour";
+  if (/artillery|howitzer|rocket launcher|rocket artillery|mortar|guided rocket/.test(value)) return "Artillery & fires";
+  if (/missile|torpedo|mine|munition|ammunition|weapon|naval gun|precision guidance/.test(value)) return "Weapons & munitions";
+  if (/air defence|air defense|radar|counter-uas|electronic warfare|electronic intelligence|acoustic|surveillance|fire-control|weapon sight|cbrn/.test(value)) return "Air defence, sensors & EW";
+  if (/satellite|space/.test(value)) return "Space systems";
+  if (/communications|command|capability|infrastructure|test infrastructure|simulator|training|power generation|propulsion|engine|safety system|protective equipment|bridging equipment/.test(value)) return "Support, C4ISR & infrastructure";
+  if (/procurement|programme|program|upgrade|overhaul|modernization|modernisation|development/.test(value)) return "Programmes & upgrades";
+  return "Other equipment";
+};
+const canonicalCategoryOrder = [
+  "Combat aircraft","Support & surveillance aircraft","Helicopters","Uncrewed systems",
+  "Naval combatants","Submarines","Naval support & auxiliary",
+  "Land vehicles & armour","Artillery & fires","Weapons & munitions",
+  "Air defence, sensors & EW","Space systems","Support, C4ISR & infrastructure",
+  "Programmes & upgrades","Other equipment"
+];
+const categoryRank = (value: string) => {
+  const index = canonicalCategoryOrder.indexOf(value);
+  return index < 0 ? 999 : index;
+};
+
 export default function DefenceCatalogue() {
   const [mode, setMode] = useState<Mode>("inventory");
   const [service, setService] = useState<Service>("All");
@@ -56,7 +86,7 @@ export default function DefenceCatalogue() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
-  const [layout, setLayout] = useState<"grid" | "list">("grid");
+  const [layout, setLayout] = useState<"grid" | "list">("list");
   const [collapsedCategories, setCollapsedCategories] = useState<string[]>([]);
   useEffect(() => { if (!selectedItem) return; const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedItem(null); }; window.addEventListener("keydown", closeOnEscape); return () => window.removeEventListener("keydown", closeOnEscape); }, [selectedItem]);
 
@@ -76,27 +106,22 @@ export default function DefenceCatalogue() {
     return () => { alive = false; };
   }, []);
 
-  const categoryOrder = [
-    "Fighter aircraft","Multirole fighter","Light combat aircraft","Strike aircraft","Fighter aircraft procurement","Multirole fighter procurement",
-    "AEW&C / AWACS","AEW&C aircraft","Airborne early warning and control aircraft","Aerial refuelling","Aerial refuelling aircraft","Tanker / refueller",
-    "Transport aircraft","Strategic transport aircraft","Tactical transport aircraft","Light transport aircraft","VIP transport aircraft",
-    "Trainer aircraft","Basic trainer aircraft","Fighter trainer","Maritime patrol aircraft","Reconnaissance aircraft","Attack helicopter","Light combat helicopter","Utility helicopter","Transport helicopter","Naval helicopter","Light utility helicopter","UAV","UCAV","Remotely piloted aircraft","Uncrewed aerial system",
-    "Aircraft carrier","Destroyer","Frigate","Corvette","Submarine","Attack submarine","Diesel-electric attack submarine","Ballistic missile submarine","Nuclear ballistic missile submarine","Nuclear-powered attack submarine","Amphibious assault ship","Amphibious transport dock","Landing ship tank","Fleet replenishment ship","Patrol vessel","Shallow water vessel","Survey vessel","Mine countermeasure vessel",
-    "Tank","Main battle tank","Light tank","Tracked IFV","Tracked infantry fighting vehicle","Wheeled IFV","Armoured personnel carrier","Artillery","Self-propelled artillery","Towed artillery","Ultra-light howitzer","Rocket artillery","Multiple rocket launcher",
-    "Air defence system","Air defence missile system","Air defence missile","Air defence radar","Air surveillance radar","Radar system","Missile","Anti-ship missile","Air-to-air missile","Anti-tank guided missile","Surface-to-surface missile","Heavyweight torpedo","Small arms"
-  ];
-  const categoryRank = (value: string) => { const i = categoryOrder.findIndex(x => x.toLowerCase() === value.toLowerCase()); return i < 0 ? 999 : i; };
-  const categories = useMemo(() => ["All categories", ...new Set(inventory.filter(x => service === "All" || x.service.toLowerCase() === service.toLowerCase()).map(x => x.category).filter(Boolean))].sort((a,b) => a === "All categories" ? -1 : b === "All categories" ? 1 : categoryRank(a)-categoryRank(b) || a.localeCompare(b)), [inventory, service]);
+  const categories = useMemo(() => [
+    "All categories",
+    ...new Set(inventory
+      .filter(item => service === "All" || item.service.toLowerCase() === service.toLowerCase())
+      .map(item => canonicalCategory(item.category)))
+  ].sort((a,b) => a === "All categories" ? -1 : b === "All categories" ? 1 : categoryRank(a)-categoryRank(b) || a.localeCompare(b)), [inventory, service]);
   const statuses = useMemo(() => ["All statuses", ...new Set(inventory.map(x => x.quantityStatus).filter(Boolean).sort())], [inventory]);
   const visibleInventory = useMemo(() => inventory.filter(item =>
     (service === "All" || item.service.toLowerCase() === service.toLowerCase()) &&
-    (category === "All categories" || item.category === category) &&
+    (category === "All categories" || canonicalCategory(item.category) === category) &&
     (status === "All statuses" || item.quantityStatus === status) &&
     (!query || [item.platform,item.category,item.service,item.role,item.variant || "",item.manufacturer || "",item.originCountry,item.capabilitySummary || ""].join(" ").toLowerCase().includes(query.toLowerCase()))
-  ).sort((a,b) => categoryRank(a.category)-categoryRank(b.category) || a.platform.localeCompare(b.platform)), [inventory, service, category, status, query]);
+  ).sort((a,b) => categoryRank(canonicalCategory(a.category))-categoryRank(canonicalCategory(b.category)) || a.platform.localeCompare(b.platform)), [inventory, service, category, status, query]);
   const inventoryGroups = useMemo(() => {
     const grouped = new Map<string, InventoryItem[]>();
-    for (const item of visibleInventory) grouped.set(item.category, [...(grouped.get(item.category) ?? []), item]);
+    for (const item of visibleInventory) { const name = canonicalCategory(item.category); grouped.set(name, [...(grouped.get(name) ?? []), item]); }
     return [...grouped.entries()].sort(([a],[b]) => categoryRank(a)-categoryRank(b) || a.localeCompare(b)).map(([name,items]) => ({name,items}));
   }, [visibleInventory]);
   const summarizeRows = (rows: InventoryItem[]) => {
@@ -198,7 +223,7 @@ export default function DefenceCatalogue() {
     {error && <div className="catalogue-error" role="alert">{error} Check that the API is running.</div>}
     {mode === "inventory" ? <><div className="catalogue-inventory-groups">
       {inventoryGroups.map((group,index) => { const totals = summarizeRows(group.items); const collapsed = collapsedCategories.includes(group.name); return <section className="catalogue-category-section" key={group.name}>
-        <header className="catalogue-category-heading"><button type="button" className="catalogue-category-toggle" aria-expanded={!collapsed} onClick={() => setCollapsedCategories(current => collapsed ? current.filter(name => name !== group.name) : [...current, group.name])}><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} catalogue records</small></button><div className="catalogue-category-actions"><div className="catalogue-category-totals"><span><b>{totals.currentOfficial.toLocaleString("en-IN")}</b> official current</span><span><b>{totals.currentReported.toLocaleString("en-IN")}</b> reported current</span><span><b>{totals.orderedOfficial.toLocaleString("en-IN")}</b> official ordered</span><span><b>{totals.orderedReported.toLocaleString("en-IN")}</b> reported ordered</span></div><button type="button" className="catalogue-collapse-button" onClick={() => setCollapsedCategories(current => collapsed ? current.filter(name => name !== group.name) : [...current, group.name])}><ChevronDown size={15}/><span>{collapsed ? "Expand" : "Collapse"}</span></button></div></header>
+        <header className="catalogue-category-heading"><button type="button" className="catalogue-category-toggle" aria-expanded={!collapsed} onClick={() => setCollapsedCategories(current => collapsed ? current.filter(name => name !== group.name) : [...current, group.name])}><span className="catalogue-eyebrow">PHASE {String(index+1).padStart(2,"0")} / EQUIPMENT CATEGORY</span><h3>{label(group.name)}</h3><small>{group.items.length} equipment records</small></button><div className="catalogue-category-actions"><div className="catalogue-category-totals"><span><b>{totals.currentOfficial.toLocaleString("en-IN")}</b> official current</span><span><b>{totals.currentReported.toLocaleString("en-IN")}</b> reported current</span><span><b>{totals.orderedOfficial.toLocaleString("en-IN")}</b> official ordered</span><span><b>{totals.orderedReported.toLocaleString("en-IN")}</b> reported ordered</span></div><button type="button" className="catalogue-collapse-button" onClick={() => setCollapsedCategories(current => collapsed ? current.filter(name => name !== group.name) : [...current, group.name])}><ChevronDown size={15}/><span>{collapsed ? "Expand" : "Collapse"}</span></button></div></header>
         {!collapsed && <div className={layout === "grid" ? "catalogue-card-grid" : "catalogue-card-grid catalogue-card-list"}>
         {group.items.map(item => <article className="catalogue-platform-card catalogue-platform-card-clickable" key={item.id} role="button" tabIndex={0} aria-label={`Open ${item.platform} profile`} onClick={() => setSelectedItem(item)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedItem(item); } }}>
           <div className="platform-card-visual">
@@ -238,11 +263,11 @@ export default function DefenceCatalogue() {
       <section className="platform-profile-modal" role="dialog" aria-modal="true" aria-labelledby="platform-profile-title">
         <button type="button" className="platform-profile-close" onClick={() => setSelectedItem(null)} aria-label="Close platform profile">×</button>
         <div className="platform-profile-visual">{imageForPlatform(selectedItem) ? <img src={imageForPlatform(selectedItem)} alt={selectedItem.platform} referrerPolicy="no-referrer"/> : <Crosshair size={54}/>}<span>{selectedItem.service} / {selectedItem.category}</span></div>
-        <div className="platform-profile-body"><span className="catalogue-eyebrow">PLATFORM PROFILE / PUBLIC RECORD</span><h2 id="platform-profile-title">{selectedItem.platform}</h2>
+        <div className="platform-profile-body"><span className="catalogue-eyebrow">PLATFORM PROFILE / PUBLIC RECORD</span><span className="platform-profile-category">{canonicalCategory(selectedItem.category)} · {selectedItem.category}</span><h2 id="platform-profile-title">{selectedItem.platform}</h2>
           <p>{selectedItem.capabilitySummary || selectedItem.definition || "Public platform record."}</p>{selectedItem.rollupReason && <p className="platform-profile-limitation">Excluded from roll-up: {selectedItem.rollupReason}</p>}
-          <div className="platform-profile-stats"><div><span>Listed quantity</span><strong>{selectedItem.quantity == null ? "Not stated" : selectedItem.quantity.toLocaleString("en-IN")}</strong></div><div><span>Lifecycle</span><strong>{label(selectedItem.quantityStatus)}</strong></div><div><span>Inducted</span><strong>{selectedItem.inductedYear || "Not stated"}</strong></div><div><span>Origin</span><strong>{selectedItem.originCountry || "Not stated"}</strong></div><div><span>Manufacturer</span><strong>{selectedItem.manufacturer || selectedItem.technicalProfile?.manufacturer || "Not stated"}</strong></div><div><span>Role</span><strong>{selectedItem.role || "Not stated"}</strong></div></div>
+          <div className="platform-profile-stats"><div><span>Listed quantity</span><strong>{selectedItem.quantity == null ? "Not stated" : selectedItem.quantity.toLocaleString("en-IN")}</strong></div><div><span>Lifecycle</span><strong>{label(selectedItem.quantityStatus)}</strong></div><div><span>Inducted</span><strong>{selectedItem.inductedYear || "Not stated"}</strong></div><div><span>Origin</span><strong>{selectedItem.originCountry || "Not stated"}</strong></div><div><span>Procurement year</span><strong>{selectedItem.procurementYear || "Not stated"}</strong></div><div><span>Variant</span><strong>{selectedItem.variant || "Not stated"}</strong></div><div><span>Manufacturer</span><strong>{selectedItem.manufacturer || selectedItem.technicalProfile?.manufacturer || "Not stated"}</strong></div><div><span>Role</span><strong>{selectedItem.role || "Not stated"}</strong></div></div>
           {selectedItem.technicalProfile && <><h3>Technical profile</h3><div className="platform-profile-tech">{Object.entries(selectedItem.technicalProfile).map(([key,value]) => <div key={key}><span>{label(key)}</span><strong>{String(value)}</strong></div>)}</div></>}
-          <div className="platform-profile-evidence"><span className={"catalogue-verification " + statusTone(selectedItem.verificationStatus)}>{label(selectedItem.verificationStatus)} · {selectedItem.confidence} confidence</span><span>As of {selectedItem.asOfDate || "date not stated"}</span>{selectedItem.sourceUrl && <a href={selectedItem.sourceUrl} target="_blank" rel="noreferrer">Open evidence source <ArrowUpRight size={13}/></a>}{selectedItem.imageAttribution && <span className="platform-image-credit">Image: {selectedItem.imageAttribution}{selectedItem.imageAttributionUrl && <> · <a href={selectedItem.imageAttributionUrl} target="_blank" rel="noreferrer">Credit / licence</a></>}</span>}</div>
+          <div className="platform-profile-evidence"><span className={"catalogue-verification " + statusTone(selectedItem.verificationStatus)}>{label(selectedItem.verificationStatus)} · {selectedItem.confidence} confidence</span><span>As of {selectedItem.asOfDate || "date not stated"}</span><span>Source ID: {selectedItem.sourceId || "Not assigned"}</span>{selectedItem.sourceUrl && <a href={selectedItem.sourceUrl} target="_blank" rel="noreferrer">Open primary evidence <ArrowUpRight size={13}/></a>}{selectedItem.imageAttribution && <span className="platform-image-credit">Image: {selectedItem.imageAttribution}{selectedItem.imageAttributionUrl && <> · <a href={selectedItem.imageAttributionUrl} target="_blank" rel="noreferrer">Credit / licence</a></>}</span>}</div>
           {selectedItem.dataLimitations && <p className="platform-profile-limitation">{selectedItem.dataLimitations}</p>}
         </div>
       </section>
