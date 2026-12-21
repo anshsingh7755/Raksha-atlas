@@ -100,6 +100,26 @@ export default function BasesDirectory() {
         <div className="base-note">{x.dataLimitations || "Public reference only. No operational deployment details are represented."}</div>
         <a href={x.sourceUrl} target="_blank" rel="noreferrer">{x.sourceName || "Open source"} <ArrowUpRight size={13}/></a>
       </>}
+      <details className="base-profile-details">
+        <summary>Open installation profile <ArrowUpRight size={13}/></summary>
+        {"installationDomain" in x ? <dl>
+          <div><dt>Source register ID</dt><dd>{x.id}</dd></div>
+          <div><dt>Source designation</dt><dd>{x.sourceDesignation || x.name}</dd></div>
+          <div><dt>Installation type</dt><dd>{x.sourceClassification || x.installationType.replace(/_/g," ")}</dd></div>
+          <div><dt>Establishment year (supplied)</dt><dd>{x.sourceEstablishedYear ?? "Unknown"}</dd></div>
+          {x.installationDomain === "aviation" ? <div><dt>Runway count (supplied)</dt><dd>{x.sourceRunwayCount ?? "Unknown"}</dd></div> : null}
+          <div><dt>Associated aircraft</dt><dd>{x.sourceAssociatedAircraft || "Not specified in supplied row"}</dd></div>
+          <div><dt>Associated vessels</dt><dd>{x.sourceAssociatedVessels || "Not specified in supplied row"}</dd></div>
+          <div><dt>Location / state</dt><dd>{x.city || "Not independently verified"}{x.state ? ", " + x.state : ""}</dd></div>
+          <div><dt>Verification</dt><dd>{statusLabel(x.verificationStatus)} · {x.confidence}</dd></div>
+          <div><dt>Data limitations</dt><dd>{x.dataLimitations}</dd></div>
+        </dl> : <dl>
+          <div><dt>Role</dt><dd>{x.role}</dd></div>
+          <div><dt>Command</dt><dd>{x.command || "Not stated"}</dd></div>
+          <div><dt>Source</dt><dd><a href={x.sourceUrl} target="_blank" rel="noreferrer">{x.sourceName || "Open source"} <ArrowUpRight size={12}/></a></dd></div>
+          <div><dt>Data limitations</dt><dd>{x.dataLimitations}</dd></div>
+        </dl>}
+      </details>
     </article>)}</div>
     <p className="bases-disclaimer">The supplied 82 aviation and 15 naval rows are preserved as an unverified source register. They are shown separately from the existing public-source directory; blank locations and coordinates are not inferred. Map placement requires independent public verification. Exact facility coordinates, unit deployments, force readiness, aircraft dispositions and security-sensitive details are deliberately excluded.</p>
   </section>;
