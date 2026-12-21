@@ -933,9 +933,9 @@
     "verificationStatus": "verified",
     "sourceId": "drdo",
     "sourceUrl": "https://www.drdo.gov.in/",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
-    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
+    "imageAttribution": "Jjamwal · CC BY 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg"
   },
   {
     "id": "brahmos-army",
@@ -4405,14 +4405,10 @@
       "commissioningYear": "2014",
       "displacementTonnes": "7400"
     },
-    "dataLimitations": "The attached image is of the related Visakhapatnam-class destroyer, not INS Kolkata; replace with an exact Kolkata-class image before claiming a platform-specific photo.",
     "confidence": "medium",
     "verificationStatus": "reported",
     "sourceId": "wikipedia-active-navy-ships-2026",
-    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/INS%20Visakhapatnam.jpg?width=1600",
-    "imageAttribution": "Government of India · Wikimedia Commons",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:INS_Visakhapatnam.jpg"
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_active_Indian_Navy_ships"
   },
   {
     "id": "ins-kochi",
@@ -9361,9 +9357,9 @@
     "verificationStatus": "reported",
     "sourceId": "wikipedia-army-full-2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indian_Army",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
-    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
+    "imageAttribution": "Jjamwal · CC BY 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg"
   },
   {
     "id": "smerch-mbrl-wiki",
@@ -10486,8 +10482,8 @@
     "asOfDate": "2020-08-31",
     "definition": "The 2020 MoD contract covered six Pinaka regiments comprising 114 launchers with automated gun-aiming and positioning systems, 45 command posts and 330 vehicles.",
     "dataLimitations": "114 is the contracted launcher count, not a current operational total. The six-regiment contract is not interchangeable with later guided rocket ammunition orders.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BRAHMOS%20Launcher.JPG?width=1600",
-    "imageAttribution": "Hemantphoto79 · CC BY-SA 3.0",
-    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:BRAHMOS_Launcher.JPG"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinaka%20MBRL.jpg?width=1600",
+    "imageAttribution": "Jjamwal · CC BY 3.0",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Pinaka_MBRL.jpg"
   }
 ]
