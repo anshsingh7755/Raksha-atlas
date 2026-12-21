@@ -13,10 +13,6 @@ type EquipmentPlacement = { id: string; catalogueId: string; lat: number; lng: n
 type SavedScenario = { name: string; placements: EquipmentPlacement[]; savedAt: string };
 type PalettePointerDrag = { catalogueId: string; startX: number; startY: number; dragging: boolean };
 type ApiList<T> = { items?: T[]; asOf?: string };
-type ProcurementItem = {
- id:string; service:string; system:string; quantityText?:string; stage:string; stageDate?:string;
- deliveryWindow?:string; verificationStatus?:string; sourceUrl?:string; notes?:string;
-};
 declare global { interface Window { L?: any } }
 let leafletPromise:Promise<any>|null=null;
 function loadLeaflet(){
@@ -42,13 +38,6 @@ const fallbackPlaces:Place[] = [
  {id:"sabang",name:"Sabang",country:"Indonesia",kind:"Maritime access / port cooperation",status:"Cooperation / access discussions",detail:"Publicly reported maritime cooperation and access discussions. Not represented as a permanently based Indian naval force.",source:"https://www.mea.gov.in/bilateral-documents.htm",sourceLabel:"Ministry of External Affairs",lat:5.89,lng:95.32,group:"partner"},
  {id:"seychelles",name:"Port Victoria",country:"Seychelles",kind:"Partner port / naval visits",status:"Port calls and maritime cooperation",detail:"Indian naval and Coast Guard deployments have made public port calls in Seychelles. A port call or EEZ mission is not a listening post or permanent base.",source:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2126198&lang=2&reg=48",sourceLabel:"PIB — IOS SAGAR, May 2025",lat:-4.62,lng:55.45,group:"partner"},
  {id:"bagram",name:"Bagram Air Base",country:"Afghanistan",kind:"External reference / not an Indian facility",status:"Not an Indian base",detail:"Shown only as an excluded external reference. It is not listed as an Indian overseas base.",source:"https://factcheck.afp.com/doc.afp.com.39VY2ZP",sourceLabel:"AFP Fact Check",lat:34.94,lng:69.26,group:"partner"}
-];
-const platformProfiles = [
- { id:"rafale", name:"Dassault Rafale", service:"AIR FORCE", range:"Air superiority / strike", summary:"A 36-aircraft Indian Air Force programme. Public references associate the fleet with Ambala and Hashimara; this map does not depict individual aircraft or current movements.", locations:"Ambala · Hashimara", capacity:"36 contracted" },
- { id:"p8i", name:"Boeing P-8I", service:"NAVY", range:"Long-range maritime patrol", summary:"Indian Navy maritime patrol aircraft with public references to fleet operations from naval air stations on both coasts. Location markers are intentionally city-level.", locations:"Goa · Tamil Nadu · Andaman", capacity:"Public fleet > 12" },
- { id:"c17", name:"Boeing C-17", service:"AIR FORCE", range:"Strategic airlift", summary:"Heavy-lift transport aircraft operated by the Indian Air Force. The public profile is a capability view, not a live fleet-position tracker.", locations:"Hindon · Panagarh", capacity:"11 in fleet" },
- { id:"s400", name:"S-400 Triumf", service:"AIR DEFENCE", range:"Reported engagement coverage up to 400 km", summary:"Long-range surface-to-air missile system. Specific unit locations and readiness are not shown. The range is a system capability, not a live defended-zone map.", locations:"North · west · east reporting", capacity:"Programme deliveries" },
- { id:"warships", name:"Surface fleet", service:"NAVY", range:"Coastal and blue-water operations", summary:"Browse destroyers, frigates, corvettes and carriers through the defence catalogue. The map remains a command and region reference rather than a fleet deployment view.", locations:"Mumbai · Visakhapatnam · Kochi", capacity:"See catalogue" },
 ];
 const layers=["All locations","Indian commands","Indian infrastructure","Partner access, ports & exclusions"];
 
@@ -110,7 +99,6 @@ export default function TheatreAtlas(){
  const [registerAsOf,setRegisterAsOf]=useState<string|null>(null);
  const [registerPolicy,setRegisterPolicy]=useState("");
  const [selectedRegion,setSelectedRegion]=useState("Gujarat");
- const [selectedPlatform,setSelectedPlatform]=useState(platformProfiles[0].id);
  const [placements,setPlacements]=useState<EquipmentPlacement[]>([]);
  const [placementsLoaded,setPlacementsLoaded]=useState(false);
  const [savedScenarios,setSavedScenarios]=useState<SavedScenario[]>([]);
@@ -122,7 +110,6 @@ export default function TheatreAtlas(){
  const [armedEquipmentId,setArmedEquipmentId]=useState("");
  const [selectedPlacementId,setSelectedPlacementId]=useState("");
  const [navalSpaceProfiles,setNavalSpaceProfiles]=useState<ReturnType<typeof mapNavalSpaceInventory>>([]);
- const [navalProcurement,setNavalProcurement]=useState<ProcurementItem[]>([]);
  const [navalDataLoaded,setNavalDataLoaded]=useState(false);
  const [navalDataError,setNavalDataError]=useState("");
  const [carrierGroupArmed,setCarrierGroupArmed]=useState(false);
@@ -159,16 +146,13 @@ export default function TheatreAtlas(){
   );
   Promise.all([
    request<InventoryRecord>("/api/inventory?service=Navy"),
-   request<InventoryRecord>("/api/inventory?service=Space"),
-   request<ProcurementItem>("/api/future-procurement?service=Navy"),
-   request<ProcurementItem>("/api/future-procurement?service=Space")
-  ]).then(([navy,space,navalOrders,spaceOrders])=>{
+   request<InventoryRecord>("/api/inventory?service=Space")
+  ]).then(([navy,space])=>{
    if(!active)return;
    const inventory=[...(navy.value?.items||[]),...(space.value?.items||[])];
    setNavalSpaceProfiles(mapNavalSpaceInventory(inventory));
-   setNavalProcurement([...(navalOrders.value?.items||[]),...(spaceOrders.value?.items||[])]);
-   const failed=[navy,space,navalOrders,spaceOrders].filter(result=>result.error);
-   if(failed.length)setNavalDataError(`Some naval/space records could not be loaded (${failed.length} request${failed.length===1?"":"s"} failed). ${failed[0].error}`);
+   const failed=[navy,space].filter(result=>result.error);
+   if(failed.length)setNavalDataError(`Some naval/space inventory records could not be loaded (${failed.length} request${failed.length===1?"":"s"} failed). ${failed[0].error}`);
    setNavalDataLoaded(true);
   });
   return()=>{active=false;};
@@ -372,7 +356,6 @@ export default function TheatreAtlas(){
  };
  const selectedProfiles=selectedRange?equipmentCatalogue.filter(item=>item.systemId===selectedRange.systemId):[];
  const selectedTechnicalProfile=Object.entries(selectedRange?.details?.technicalProfile||{}).filter(([,value])=>value!==null&&value!==undefined&&value!=="").slice(0,10);
- const matchingProcurement=navalProcurement.filter(item=>`${item.system} ${item.stage} ${item.service}`.toLowerCase().includes(equipmentQuery.toLowerCase()));
  return <section className="page-section theatre-atlas-page">
   <div className="section-heading"><div><span className="section-kicker">GEOGRAPHY / COMMANDS / MARITIME ACCESS</span><h2>India & the Indian Ocean</h2><p>Explore public command and infrastructure references, then place equipment profiles on the same geographic map to compare their stated ranges.</p></div></div>
   <div className="theatre-atlas-toolbar">
@@ -409,17 +392,6 @@ export default function TheatreAtlas(){
     </div>
    </div>}
   </section>
-  {navalProcurement.length>0&&<section className="theatre-procurement-panel">
-   <header><div><span className="section-kicker">NAVAL / SPACE PIPELINE</span><h3>Procurement & programme status</h3></div><span>{navalProcurement.length} records · stage labels preserved</span></header>
-   <p>These are pipeline records, not active inventory. AoN, RFP, signed contracts, construction and reported proposals remain distinct; quantities and delivery windows are shown only as stated by the cited record.</p>
-   <div className="theatre-procurement-grid">{matchingProcurement.map(item=><article key={item.id}>
-    <small>{item.service}{item.stageDate?` · ${item.stageDate}`:""}</small><strong>{item.system}</strong>
-    {item.quantityText&&<span>{item.quantityText}</span>}<b>{item.stage}</b>
-    {item.deliveryWindow&&<p>{item.deliveryWindow}</p>}{item.notes&&<p>{item.notes}</p>}
-    {item.sourceUrl&&<a href={item.sourceUrl} target="_blank" rel="noreferrer">Source · {item.verificationStatus||"status not specified"} <ArrowUpRight size={12}/></a>}
-   </article>)}
-   {!matchingProcurement.length&&<p className="theatre-equipment-empty">No naval or space procurement records match this search.</p>}</div>
-  </section>}
   <div className="theatre-atlas-grid">
    <div className="theatre-map-card">
     <div className="theatre-map-legend"><span><i className="india-dot"/> Indian public command / location</span><span><i className="partner-dot"/> Partner / access</span><span><i style={{background:"#79d7b0"}}/> Geodesic equipment range</span><span className="map-live-indicator">{mapReady?"MAP READY":"LOADING MAP"}</span></div>
@@ -479,17 +451,6 @@ export default function TheatreAtlas(){
       })}
      </div>
     </section>
-    <div className="platform-map-panel">
-     <span className="section-kicker">PLATFORM PROFILE / PUBLIC RECORD</span>
-     <div className="platform-map-tabs">
-      {platformProfiles.map(profile=><button key={profile.id} className={selectedPlatform===profile.id?"active":""} onClick={()=>setSelectedPlatform(profile.id)}>{profile.name}</button>)}
-     </div>
-     {platformProfiles.filter(profile=>profile.id===selectedPlatform).map(profile=><article className="platform-map-profile" key={profile.id}>
-      <div><small>{profile.service}</small><strong>{profile.name}</strong></div>
-      <p>{profile.summary}</p>
-      <dl><div><dt>Range / role</dt><dd>{profile.range}</dd></div><div><dt>Public context</dt><dd>{profile.locations}</dd></div><div><dt>Stated profile</dt><dd>{profile.capacity}</dd></div></dl>
-     </article>)}
-    </div>
     <div className="theatre-region-profile"><span className="section-kicker">REGIONAL COMMAND REFERENCE</span><h3>{selectedRegion}</h3><p>Publicly documented command headquarters associated with this state/region. This is a reference association, not a live deployment or exact operational-area map.</p>{(regionCommands[selectedRegion]||[]).length?regionCommands[selectedRegion].map((item,index)=><article className="theatre-region-command" key={item.service+index}><small>{item.service}</small><strong>{item.command}</strong><span>HQ · {item.headquarters}</span><p>{item.note}</p><a href={item.source} target="_blank" rel="noreferrer">Reference source <ArrowUpRight size={12}/></a></article>):<p className="theatre-region-empty">No state-specific command mapping is published in this reference yet. Select another state or use the established command markers.</p>}</div><div className="theatre-place-list">{visible.map(p=><button key={p.id} className={selected===p.id?"selected":""} onClick={()=>focus(p)}><span className={p.group==="india"?"place-symbol india":"place-symbol partner"}>{p.group==="india"?<Shield size={14}/>:<Anchor size={14}/>}</span><span><strong>{p.name}</strong><small>{p.country} · {p.kind}</small></span></button>)}</div>
     {active&&<div className="theatre-place-detail"><button className="theatre-detail-close" onClick={()=>setSelected("")} aria-label="Close detail"><X size={14}/></button><span className="section-kicker">LOCATION PROFILE</span><h3>{active.name}</h3><p className="place-status">{active.status}</p><p>{active.detail}</p><p className="place-status">Evidence: {(active.evidenceStatus||"source-linked").replace(/_/g," ")} · {active.coordinatePrecision?.replace(/_/g," ")||"approximate public marker"}{active.lastReviewed?` · reviewed ${active.lastReviewed}`:""}</p><a href={active.source} target="_blank" rel="noreferrer">Source: {active.sourceLabel} <ArrowUpRight size={13}/></a></div>}
    </aside>
