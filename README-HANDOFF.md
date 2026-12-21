@@ -47,6 +47,10 @@
 - The public directory and supplied source register now load with independent settled results. If one endpoint fails, the other dataset still renders and the error identifies the unavailable source.
 - Summary totals now distinguish supplied rows from public-directory records and count verified public records separately. Search remains across names, places, roles, commands, types and source association fields.
 
+### Installation API filter correction — 22 December 2026
+
+- Corrected `GET /api/installations` so service and type filters search the explicit `installationDomain` (aviation/naval) as well as source classification/type fields. This avoids empty results when the specific installation type is still unverified.
+
 # Raksha Atlas — Living Project Handoff
 
 > **Last documentation update: 22 December 2026**  
