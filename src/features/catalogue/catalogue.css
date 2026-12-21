@@ -211,3 +211,5 @@ html[data-theme="light"] .platform-profile-stats>div,html[data-theme="light"] .p
 .platform-open-profile{pointer-events:none}
 .platform-image-credit{flex-basis:100%;line-height:1.5;color:#aab6ca}
 @media(max-width:650px){.catalogue-category-heading{align-items:flex-start;flex-direction:column}.catalogue-category-totals{justify-content:flex-start}.catalogue-category-totals span{white-space:normal}}
+
+.catalogue-summary-note{margin:12px 0 30px;color:var(--muted);font-size:10px;line-height:1.7}
