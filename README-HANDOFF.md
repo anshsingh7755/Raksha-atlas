@@ -18,6 +18,15 @@
 
 ## Current position — 22 December 2026
 
+### Next milestone — PostgreSQL migration validation — 22 December 2026
+
+- Extended the active `.github/workflows/ci.yml` with Java 21 / Maven integration tests before Node tests and production build.
+- Extended `BackendIntegrationTest` to assert Flyway V5 succeeds on a fresh disposable PostgreSQL 17 Testcontainers database, all 11 normalized defence tables exist, and all 62 initial equipment categories are seeded.
+- This validates migrations V1–V5 in a clean database during CI. It does **not** apply migrations to the user's local or production database, nor does it import or reconcile platform records.
+- Commits: `78cbaf1` (CI job), `30bae72` (migration integration assertion). Await the resulting GitHub Actions run before treating the gate as passed.
+- Next after CI: inspect and repair the normalized importer; implement dry-run reporting for platform / variant / source-evidence mapping; keep all inserts disabled unless an explicit `--apply` is supplied and duplicate/ambiguous rows are reported.
+
+
 Raksha Atlas is still running on the root **React + TypeScript + Vite frontend** and **Node.js API**. The Next.js, Spring Boot and FastAPI directories remain migration/support components; they have not replaced the active website request path.
 
 The work in this pass is a **targeted audit and partial implementation**, not completion of the entire master prompt. Detailed evidence and gaps are in [the 22 December defence data audit](docs/audits/2026-12-22-defence-data-audit.md).
