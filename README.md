@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Inventory reconciliation report (2026-12-22):** added `npm run db:reconcile:inventory` to compare the 365-row inventory with the 16-row platform register using exact normalized service/name keys. The report preserves quantities and evidence, flags unmatched/ambiguous rows, and performs no database writes.
+
 - **Importer source-resolution QA (2026-12-22):** fixed article-to-publisher matching to accept a unique registered publisher homepage when the exact article URL is not stored; ambiguous same-host source entries remain blocked. Added regression coverage. No import executed.
 
 - **Normalized platform importer (2026-12-22):** added `npm run db:import:platforms` for a conservative dry-run plan from `server/platform-register.json`; it maps platform/variant/category/source/lifecycle data, preserves unknown quantities as `NULL`, and blocks ambiguous source/category mappings. `--apply` is explicit, transactional, and requires preflight checks against existing database source IDs. No import has been applied.
