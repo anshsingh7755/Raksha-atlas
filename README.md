@@ -4,6 +4,12 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 
 > **Project handoff:** This README is a concise project overview. For detailed implementation status, validation gaps and next steps, read [README-HANDOFF.md](README-HANDOFF.md) and the [delivery roadmap](docs/roadmap/README.md). Check the current Git branch and worktree before relying on any status summary.
 
+## Latest UI update — 22 December 2026
+
+- Inventory now uses a compact equipment register with expandable evidence/details; hardcoded Tejas/AMCA/IMRH feature cards have been removed.
+- Naval/space procurement is shown in Programmes, not inside Theatre Atlas. Air and naval base directories are selectable only after choosing Air Force or Navy in Inventory.
+- Base coverage is an initial public-source index, not a complete list; live unit-level aircraft assignments are intentionally excluded. Build/browser validation is still required on the working branch.
+
 ## Project at a glance
 
 - **Current product:** React + TypeScript + Vite website with a Node.js API, maintained at the repository root.
