@@ -18,6 +18,17 @@
 
 ## Current position — 22 December 2026
 
+### Next milestone — normalized platform import planner — 22 December 2026
+
+- Added `scripts/import-normalized-platform-register.mjs` and `npm run db:import:platforms`.
+- Default execution is read-only dry-run. It maps the 16-row platform register to normalized platform and variant IDs, service/category IDs, registered sources, lifecycle events and evidence payloads.
+- Unknown quantities remain `NULL`; a lifecycle ledger event is planned only when a source register supplies an integer quantity. No readiness or deployment inference is made.
+- Ambiguous/unregistered sources, unknown categories, unsupported lifecycle states and duplicate normalized keys block `--apply`. Apply mode additionally verifies referenced source IDs exist in the database, then writes within one transaction.
+- Added unit tests for successful mappings, null quantities, blocked ambiguous mappings and duplicate normalized keys in `scripts/import-normalized-platform-register.test.mjs`.
+- Commits: `b2eb182` (planner/importer), `dcec0fb` (tests), `bd97d8b` (database source preflight), plus package/docs updates.
+- **No database writes were executed.** The next gate is CI plus a real dry-run report against the checked-in JSON registers and a disposable migrated PostgreSQL database. Review blocked mappings before considering `--apply`.
+
+
 ### Next milestone — PostgreSQL migration validation — 22 December 2026
 
 - Extended the active `.github/workflows/ci.yml` with Java 21 / Maven integration tests before Node tests and production build.
