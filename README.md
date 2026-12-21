@@ -1,5 +1,7 @@
 # Raksha Atlas
 
+- **Aircraft register typography refinement (2026-12-22):** corrected the search-field font declaration in the new Air Force dossier panel.
+
 - **Air Force aircraft dossier register (2026-12-22):** added a source-driven aircraft and aviation-systems directory to the Air Force inventory view. It filters aircraft-related inventory rows from `/api/inventory`, separates operational / ordered-production / pipeline stages, supports search, and opens a dossier with lifecycle, quantity, variant/technical profile, verification, limitations, source and image attribution. No quantities or source rows were changed.
 
 - **Equipment taxonomy and register view (2026-12-22):** the catalogue now consolidates 140+ source category labels into a smaller canonical service taxonomy, separates procurement/development/upgrade rows from physical equipment groups, and opens in compact list mode. Original source category labels remain visible on each equipment row and in its profile; no inventory quantities or source records were rewritten.
