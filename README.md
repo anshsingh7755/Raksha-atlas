@@ -5,7 +5,8 @@ Raksha Atlas is a public-information project for exploring Indian defence equipm
 > **Project handoff:** This README is a concise project overview. For detailed implementation status, validation gaps and next steps, read [README-HANDOFF.md](README-HANDOFF.md) and the [delivery roadmap](docs/roadmap/README.md). Check the current Git branch and worktree before relying on any status summary.
 
 
-- **Inventory directory upgrade (2026-12-22):** platform cards open sourced profiles; service-wide official/reported totals now appear at the end of each filtered register; catalogue is phase-grouped with separate official/reported current and contract rollups; duplicate tranches are excluded; verified Tejas Mk1A (83 + 97 = 180: 141 fighters + 39 trainers) is kept separate from the reported 120-aircraft Tejas Mk2 planning baseline; Army/Navy platform imagery and source-backed Arjun, T-90, K9, Pinaka and base records were enriched. Added visible platform-register API errors, responsive CSS fix and GitHub Actions CI (`npm test` + production build); PostgreSQL migration `002` remains staged, not applied. Vercel's configured production branch is still `main`; the latest production release was explicitly deployed from `work/vercel-api-adaptation`, so future commits to the default branch need an explicit production deploy until Vercel's production branch is aligned.
+- **Defence data architecture pass (2026-12-22):** added Flyway V5 normalized platform/variant, source evidence, lifecycle-ledger, engine, programme-milestone and public-installation tables (not applied); added 62 service/category seeds; moved Naval/Space procurement into Programmes; integrated the 18 current public base records as city-level Theatre Atlas layers; added data-integrity tests and an audit report. Build/CI and live database validation remain pending.
+- **Inventory directory upgrade (2026-12-22):** platform cards open sourced profiles; service-wide official/reported totals now appear at the end of each filtered register; catalogue is phase-grouped with separate official/reported current and contract rollups; duplicate tranches are excluded; verified Tejas Mk1A (83 + 97 = 180: 141 fighters + 39 trainers) is kept separate from the reported 120-aircraft Tejas Mk2 planning baseline; Army/Navy platform imagery and source-backed Arjun, T-90, K9, Pinaka and base records were enriched. Added visible platform-register API errors, responsive CSS fix and GitHub Actions CI (`npm test` + production build); Flyway V5 adds a normalized defence data model but remains unapplied; no defence DB import or cutover was performed. Vercel's configured production branch is still `main`; the latest production release was explicitly deployed from `work/vercel-api-adaptation`, so future commits to the default branch need an explicit production deploy until Vercel's production branch is aligned.
 
 ## Project at a glance
 
@@ -22,7 +23,7 @@ The current product brings together these public-information areas:
 - **Defence catalogue:** equipment and platform records organized by service, type and other available attributes.
 - **Programmes and procurement:** programme dossiers, acquisition context, milestones and related procurement records.
 - **Timelines:** dated events connected to programmes and other public sources where the relationship is clear.
-- **Theatre Atlas:** shared interactive map experience with map controls, state/UT interaction, public regional references and naval/space inventory layers.
+- **Theatre Atlas:** shared map with state/UT interaction, public command references and separate Air Force / Navy base layers using approximate city references; equipment range-placement tools remain. Procurement pipeline records now live in Programmes.
 - **Commands and organizational references:** public descriptions and command-related information, with proposals distinguished from established organizations.
 - **News, briefs and documents:** source-led material and document research workflows.
 - **Search and AI assistance:** ways to discover relevant records and ask questions across supported project content.
@@ -34,7 +35,7 @@ The presence of a feature does not mean every record is complete or independentl
 ### Implemented foundations
 
 - The core website and Node API are present and remain the active application.
-- The Theatre Atlas map systems are implemented, including interactive controls, state/UT selection, public command references and naval/space inventory displayed through the shared map.
+- The Theatre Atlas retains interactive controls, state/UT selection, public command references, and API-backed Air Force / Navy base layers at city-level precision. Naval / space procurement is now shown in Programmes.
 - Core catalogue, programme, timeline, search, news, document and assistant experiences are represented in the application and project roadmap.
 - A longer-term migration and deployment roadmap is documented.
 
@@ -123,7 +124,7 @@ Check the current project handoff for environment-specific setup and validation 
 Copy this prompt into a new conversation and provide the current repository state:
 
 ```text
-Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the current branch and git status, and preserve all existing local changes. The active product is the root Vite/React website with the Node.js API. Prioritize website content and Phase 0 validation. Theatre Atlas core map systems are implemented, but verify map data and behavior before calling them complete. Do not assume migrations, tests, deployment or cutover have passed. Make only the requested changes, run the relevant checks, and update the handoff with verified results.
+Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the current branch and git status, and preserve all existing local changes. The active product is the root Vite/React website with the Node.js API. Prioritize website content and Phase 0 validation. Theatre Atlas map layers now include public Air Force / Navy base records at approximate city-level precision; verify browser behavior before calling the map complete. Flyway V5 is added but unapplied, and data imports, tests, deployment and cutover must not be assumed to have passed. Make only the requested changes, run the relevant checks, and update the handoff with verified results.
 ```
 
 ## Project references
@@ -132,5 +133,6 @@ Continue Raksha Atlas from README.md and README-HANDOFF.md. First inspect the cu
 - [Delivery roadmap and acceptance criteria](docs/roadmap/README.md)
 - [Architecture overview](ARCHITECTURE.md)
 - [Inventory data notes](INVENTORY-DATA.md)
+- [Defence data and architecture audit — 22 December 2026](docs/audits/2026-12-22-defence-data-audit.md)
 - [News pipeline](NEWS-PIPELINE.md)
 - [Telegram intelligence intake](apps/telegram-intel/README.md)
