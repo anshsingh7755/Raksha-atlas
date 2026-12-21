@@ -13,10 +13,6 @@ type EquipmentPlacement = { id: string; catalogueId: string; lat: number; lng: n
 type SavedScenario = { name: string; placements: EquipmentPlacement[]; savedAt: string };
 type PalettePointerDrag = { catalogueId: string; startX: number; startY: number; dragging: boolean };
 type ApiList<T> = { items?: T[]; asOf?: string };
-type ProcurementItem = {
- id:string; service:string; system:string; quantityText?:string; stage:string; stageDate?:string;
- deliveryWindow?:string; verificationStatus?:string; sourceUrl?:string; notes?:string;
-};
 declare global { interface Window { L?: any } }
 let leafletPromise:Promise<any>|null=null;
 function loadLeaflet(){
@@ -122,7 +118,6 @@ export default function TheatreAtlas(){
  const [armedEquipmentId,setArmedEquipmentId]=useState("");
  const [selectedPlacementId,setSelectedPlacementId]=useState("");
  const [navalSpaceProfiles,setNavalSpaceProfiles]=useState<ReturnType<typeof mapNavalSpaceInventory>>([]);
- const [navalProcurement,setNavalProcurement]=useState<ProcurementItem[]>([]);
  const [navalDataLoaded,setNavalDataLoaded]=useState(false);
  const [navalDataError,setNavalDataError]=useState("");
  const [carrierGroupArmed,setCarrierGroupArmed]=useState(false);
@@ -159,15 +154,12 @@ export default function TheatreAtlas(){
   );
   Promise.all([
    request<InventoryRecord>("/api/inventory?service=Navy"),
-   request<InventoryRecord>("/api/inventory?service=Space"),
-   request<ProcurementItem>("/api/future-procurement?service=Navy"),
-   request<ProcurementItem>("/api/future-procurement?service=Space")
-  ]).then(([navy,space,navalOrders,spaceOrders])=>{
+   request<InventoryRecord>("/api/inventory?service=Space")
+  ]).then(([navy,space])=>{
    if(!active)return;
    const inventory=[...(navy.value?.items||[]),...(space.value?.items||[])];
    setNavalSpaceProfiles(mapNavalSpaceInventory(inventory));
-   setNavalProcurement([...(navalOrders.value?.items||[]),...(spaceOrders.value?.items||[])]);
-   const failed=[navy,space,navalOrders,spaceOrders].filter(result=>result.error);
+   const failed=[navy,space].filter(result=>result.error);
    if(failed.length)setNavalDataError(`Some naval/space records could not be loaded (${failed.length} request${failed.length===1?"":"s"} failed). ${failed[0].error}`);
    setNavalDataLoaded(true);
   });
@@ -372,7 +364,6 @@ export default function TheatreAtlas(){
  };
  const selectedProfiles=selectedRange?equipmentCatalogue.filter(item=>item.systemId===selectedRange.systemId):[];
  const selectedTechnicalProfile=Object.entries(selectedRange?.details?.technicalProfile||{}).filter(([,value])=>value!==null&&value!==undefined&&value!=="").slice(0,10);
- const matchingProcurement=navalProcurement.filter(item=>`${item.system} ${item.stage} ${item.service}`.toLowerCase().includes(equipmentQuery.toLowerCase()));
  return <section className="page-section theatre-atlas-page">
   <div className="section-heading"><div><span className="section-kicker">GEOGRAPHY / COMMANDS / MARITIME ACCESS</span><h2>India & the Indian Ocean</h2><p>Explore public command and infrastructure references, then place equipment profiles on the same geographic map to compare their stated ranges.</p></div></div>
   <div className="theatre-atlas-toolbar">
@@ -409,17 +400,6 @@ export default function TheatreAtlas(){
     </div>
    </div>}
   </section>
-  {navalProcurement.length>0&&<section className="theatre-procurement-panel">
-   <header><div><span className="section-kicker">NAVAL / SPACE PIPELINE</span><h3>Procurement & programme status</h3></div><span>{navalProcurement.length} records · stage labels preserved</span></header>
-   <p>These are pipeline records, not active inventory. AoN, RFP, signed contracts, construction and reported proposals remain distinct; quantities and delivery windows are shown only as stated by the cited record.</p>
-   <div className="theatre-procurement-grid">{matchingProcurement.map(item=><article key={item.id}>
-    <small>{item.service}{item.stageDate?` · ${item.stageDate}`:""}</small><strong>{item.system}</strong>
-    {item.quantityText&&<span>{item.quantityText}</span>}<b>{item.stage}</b>
-    {item.deliveryWindow&&<p>{item.deliveryWindow}</p>}{item.notes&&<p>{item.notes}</p>}
-    {item.sourceUrl&&<a href={item.sourceUrl} target="_blank" rel="noreferrer">Source · {item.verificationStatus||"status not specified"} <ArrowUpRight size={12}/></a>}
-   </article>)}
-   {!matchingProcurement.length&&<p className="theatre-equipment-empty">No naval or space procurement records match this search.</p>}</div>
-  </section>}
   <div className="theatre-atlas-grid">
    <div className="theatre-map-card">
     <div className="theatre-map-legend"><span><i className="india-dot"/> Indian public command / location</span><span><i className="partner-dot"/> Partner / access</span><span><i style={{background:"#79d7b0"}}/> Geodesic equipment range</span><span className="map-live-indicator">{mapReady?"MAP READY":"LOADING MAP"}</span></div>
